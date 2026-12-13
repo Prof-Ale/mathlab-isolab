@@ -1,6 +1,6 @@
 {
   "contrato": "mathlab.isolab-catalogo/1",
-  "versaoIsoLab": "0.10.0",
+  "versaoIsoLab": "0.10.1",
   "contratoCena": "mathlab.iso/1",
   "urlBase": "https://prof-ale.github.io/mathlab-isolab/",
   "totalCenas": 60,

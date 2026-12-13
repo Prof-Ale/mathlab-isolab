@@ -384,7 +384,11 @@ test("árvore publicada: nenhum binário, tudo UTF-8 válido (push UTF-8)", () =
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = join(dir, entry.name);
       if (entry.isDirectory()) {
-        if (path !== join(root, ".github")) walk(path);
+        // .git/node_modules não são árvore publicada: no CI o checkout
+        // traz .git/index binário e a varredura derrubava a suíte
+        // (falha da v0.10.0, Actions #12) sem nenhum binário real.
+        if (![".github", ".git", "node_modules"].includes(entry.name))
+          walk(path);
       } else files.push(path);
     }
   };
@@ -441,7 +445,8 @@ test("alias de id: mecanismo vazio hoje, router resolve aposentado", () => {
 
 test("catalogo.json: esquema da spec nas 60 cenas, sem vínculo inventado", () => {
   const catalog = JSON.parse(readFileSync(join(root, "catalogo.json"), "utf8"));
-  assert.equal(catalog.versaoIsoLab, "0.10.0");
+  assert.equal(catalog.versaoIsoLab,
+    JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
   assert.equal(catalog.totalCenas, 60);
   assert.equal(catalog.cenas.length, 60);
   assert.match(catalog.hashManifesto, /^[0-9a-f]{64}$/);

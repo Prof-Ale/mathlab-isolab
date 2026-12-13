@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.10.1 — 2026-12-13
+
+Correção urgente da v0.10.0, que falhou em duas frentes apesar dos
+testes locais verdes:
+
+- **CI vermelho (Actions #12):** o teste de árvore UTF-8 varria o
+  repositório inteiro e, no checkout do CI, encontrava `.git/index`
+  (binário) — localmente, sem `.git`, passava. A varredura agora
+  exclui `.git`/`node_modules`/`.github`, que não são árvore
+  publicada.
+- **Deep-link "inativo" no site:** o navegador serviu `index.html` e
+  `catalogo.json` novos com `src/app.js` antigo (v0.9.1) em cache —
+  hash não era lido nem escrito. O script agora carrega com
+  cache-busting versionado (`src/app.js?v=0.10.1`), cobrado por
+  teste contra a versão do `package.json`.
+- **Regressão:** novo `tests/boot.test.mjs` executa o boot real do
+  `app.js` com hash (cena/passo/clamp/toast), cobra o cache-busting
+  e verifica que todo import relativo de `src/` resolve para arquivo
+  presente. Nenhuma cena alterada; os 60 módulos permanecem.
+
 ## v0.10.0 — 2026-12-13
 
 Fase 0 da integração IsoLab ↔ MathLab Aulas Visuais (autorizada pelo
