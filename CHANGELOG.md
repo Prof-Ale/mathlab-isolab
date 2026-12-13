@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.3.0 — 2026-12-13
+
+Lote de 8 cenas novas (12 no total), mirando temas recorrentes de ENEM,
+vestibulares, concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA.
+Roteiro completo em `docs/roteiro-lotes.md`.
+
+- Matemática/Área e perímetro: placa quadriculada, comprimento/largura
+  ajustáveis, `A = a·b` em u² contra `P = 2(a+b)` em u — área ≠ perímetro.
+- Matemática/Pitágoras: quadrados sobre os lados do triângulo retângulo,
+  catetos ajustáveis, `a² = b² + c²` (3-4-5 e hipotenusa não inteira).
+- Matemática/Porcentagem: grade 10×10 de blocos, percentual e total
+  ajustáveis, `p% = p/100 = decimal` aplicado ao total.
+- Matemática/Potenciação: base/expoente ajustáveis, quadrado e cubo de
+  cubinhos, multiplicação repetida explícita, expoente 0 = 1, expoente 4
+  representado sem desenhar base⁴ cubos.
+- Física/Densidade: massa/volume ajustáveis, `d = m/V` em g/cm³,
+  flutua/afunda comparando com a água (1,0 g/cm³).
+- Física/Empuxo: bloco mergulhando no tanque, volume deslocado e massa
+  ajustáveis, `E = ρ·V·g`, peso aparente no dinamômetro (g = 9,8 m/s²).
+- Física/Alavanca e torque: gangorra isométrica, massas/distâncias
+  ajustáveis, equilíbrio `m₁d₁ = m₂d₂` e inclinação no desequilíbrio.
+- Física/Velocidade média: pista com marcos, distância/tempo ajustáveis,
+  `v = Δs/Δt` em m/s e km/h com a conversão ×3,6 explícita.
+- Navegação para 12 cenas agrupadas por área (faixas roláveis no mobile).
+- `docs/roteiro-lotes.md`: próximos lotes na ordem do Professor Alê
+  (v0.4 Álgebra + Geometria; depois Física Mecânica, Óptica, Eletricidade),
+  critério de entrada de cena e aprovação editorial.
+- Testes: 23/23 (8 novos, um por cena; manifesto validado com 12 cenas).
+- Capturas de conferência das 12 cenas (inicial/final, desktop e mobile)
+  com títulos livres de sobreposição.
+
 ## v0.2.0 — 2026-12-13
 
 Segunda dupla de cenas, sem reescrever o motor.

@@ -10,14 +10,26 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.2.0
+## Cenas da v0.3.0 (12 cenas em lotes)
+
+O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
+concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
+[roteiro de lotes](docs/roteiro-lotes.md).
 
 | Área | Cena | O que mostra |
 |---|---|---|
 | Matemática | **Volume** | Cubos unitários em camadas; dimensões ajustáveis; `V = a × b × c` em u³ |
 | Matemática | **Frações** | Placas isométricas; numerador, denominador e subdivisão ajustáveis; `a/b = (a·k)/(b·k)` com a mesma área pintada |
+| Matemática | **Área e perímetro** | Placa quadriculada; comprimento e largura ajustáveis; `A = a·b` em u² contra `P = 2(a+b)` em u |
+| Matemática | **Pitágoras** | Quadrados sobre os lados do triângulo retângulo; catetos ajustáveis; `a² = b² + c²` |
+| Matemática | **Porcentagem** | Grade 10×10 de blocos; percentual e total ajustáveis; `p% = p/100` aplicado ao total |
+| Matemática | **Potenciação** | Base e expoente ajustáveis; quadrado e cubo de cubinhos; multiplicação repetida explícita |
 | Física | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
 | Física | **Energia** | Carrinho descendo rampa sem atrito; massa e altura ajustáveis; `Ep = mgh`, `Ec = ½mv²`, `v = √(2gh)` em J e m/s |
+| Física | **Densidade** | Massa e volume ajustáveis; `d = m/V` em g/cm³ e flutua/afunda vs. água |
+| Física | **Empuxo** | Bloco mergulhando no tanque; volume deslocado e massa ajustáveis; `E = ρ·V·g` e peso aparente |
+| Física | **Alavanca** | Gangorra isométrica; massas e distâncias ajustáveis; equilíbrio `m₁d₁ = m₂d₂` |
+| Física | **Velocidade** | Pista com marcos; distância e tempo ajustáveis; `v = Δs/Δt` em m/s e km/h (×3,6) |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -65,10 +77,14 @@ manifesto. Veja [como pedir e criar um assunto novo](docs/autoria-cenas.md).
 
 ## Roteiro
 
+Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
+
 - **v0.1 — Fundação:** motor modular, Volume + Pressão, testes, CI.
-- **v0.2 — Segunda dupla** (esta versão): Frações equivalentes + Energia na rampa, navegação agrupada por área.
-- **v0.3 — Autoria e exportação:** validador de cenas, quadro final para imprimir, estudo de vídeo.
-- **v1.0 — Integração** ao MathLab Aulas Visuais, por contrato e com autorização editorial.
+- **v0.2 — Segunda dupla:** Frações equivalentes + Energia na rampa, navegação agrupada por área, correção da faixa segura do título.
+- **v0.3 — Lote de 8 cenas** (esta versão): Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
+- **v0.4 — Álgebra + Geometria** (próximo lote).
+- **Depois:** Física Mecânica, Óptica e Eletricidade, em lotes.
+- **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença
 

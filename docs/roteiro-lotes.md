@@ -1,0 +1,94 @@
+# Roteiro de lotes — MathLab IsoLab
+
+O IsoLab cresce **em lotes de cenas**, na ordem definida pelo Professor Alê,
+mirando os temas recorrentes em concursos públicos, vestibulares, ENEM,
+vestibulinhos, SARESP, SAEB, OBMEP e PISA. "Recorrente" aqui é uma
+classificação editorial qualitativa — **sem estatísticas de incidência**:
+não afirmamos percentuais nem rankings de prova sem fonte verificada.
+Quando um lote for planejado, a seleção final de temas é do Alê.
+
+## Lotes entregues
+
+### v0.1.0 — Fundação
+- Matemática: Volume com cubos unitários.
+- Física: Pressão hidrostática no tanque.
+
+### v0.2.0 — Segunda dupla + correção de renderização
+- Matemática: Frações equivalentes.
+- Física: Energia potencial/cinética na rampa.
+- Faixa segura de título e enquadramento por cena (nenhum desenho sobre o
+  título), verificado com capturas desktop e mobile.
+
+### v0.3.0 — Lote de 8 cenas (Matemática + Física)
+- Matemática: Área e perímetro · Teorema de Pitágoras · Porcentagem ·
+  Potenciação.
+- Física: Densidade · Empuxo · Alavanca e torque · Velocidade média.
+
+## Próximos lotes (ordem do Alê)
+
+### v0.4 — Álgebra + Geometria
+Temas recorrentes candidatos (seleção final do Alê):
+- Álgebra: equação do 1º grau como balança; sistemas de equações;
+  função afim (reta, coeficiente angular); função quadrática (parábola,
+  vértice, raízes); produtos notáveis como áreas; razão e proporção /
+  regra de três; sequências (PA e PG); juros simples e compostos.
+- Geometria: ângulos e retas paralelas; triângulos (semelhança, área);
+  circunferência e círculo (comprimento, área, setores); polígonos
+  (diagonais, ângulos internos); sólidos (prismas, cilindro, cone, esfera:
+  área e volume); planificações; coordenadas cartesianas e distância entre
+  pontos; trigonometria no triângulo retângulo (seno, cosseno, tangente).
+
+### Depois — Física: Mecânica
+Temas recorrentes candidatos:
+- Vetores e decomposição de forças; leis de Newton (resultante, atrito);
+  plano inclinado; movimento uniformemente variado e queda livre;
+  lançamento horizontal/oblíquo; trabalho e potência; quantidade de
+  movimento e colisões; gravitação (órbitas, lei de Kepler em maquete);
+  estática (torque já entregue na v0.3; centro de massa).
+
+### Depois — Física: Óptica
+Temas recorrentes candidatos:
+- Reflexão e espelhos planos (formação de imagem); espelhos esféricos;
+  refração e lei de Snell; lentes convergentes/divergentes e formação de
+  imagem; olho humano e defeitos da visão; dispersão da luz e cores;
+  sombra, penumbra e eclipses em maquete.
+
+### Depois — Física: Eletricidade
+Temas recorrentes candidatos:
+- Carga elétrica e lei de Coulomb; campo elétrico; potencial e diferença
+  de potencial; corrente, tensão e lei de Ohm; resistores em série e em
+  paralelo; potência elétrica e consumo (kWh); capacitores (placas
+  paralelas); magnetismo e força magnética; indução eletromagnética.
+
+Lotes seguintes podem revisitar Matemática (estatística e probabilidade,
+matemática financeira, funções exponencial/logarítmica) e Física
+(termologia, ondas e acústica, física moderna) conforme a prioridade do
+Alê — sempre em lotes, sem misturar integração com outros projetos.
+
+## Critério de entrada de uma cena
+
+Uma cena só entra num lote se cumprir todos os itens:
+
+1. **Tema recorrente** nas provas-alvo (ENEM, vestibulares, concursos,
+   vestibulinhos, SARESP, SAEB, OBMEP, PISA) ou pedido direto do Alê —
+   sem estatística inventada.
+2. **Ideia visual isométrica clara**: a maquete mostra a relação, não só
+   ilustra o texto (blocos contáveis, tanque, gangorra, pista, circuito…).
+3. **Contrato `mathlab.iso/1`**: 4 passos, parâmetros ajustáveis com
+   unidade, fórmula ao vivo em pt-BR, legenda e descrição acessível.
+4. **Fórmula testada**: função de cálculo pura com teste automatizado de
+   valores conferíveis à mão; constantes e hipóteses declaradas na cena
+   (ex.: g = 9,8 m/s², sem atrito).
+5. **Renderização verificada**: capturas desktop (1366×768) e mobile
+   (390×844) do passo final, título livre de sobreposição e etiquetas
+   dentro da tela.
+6. **Aprovação editorial do Alê** antes de a cena ser considerada material
+   didático pronto — publicação técnica não substitui a revisão dele.
+7. Sem chamadas externas, sem API paga, sem dados pessoais e sem texto
+   protegido; crédito à inspiração visual (Lemomo) preservado.
+
+## Fora de escopo até nova autorização
+
+- Integração com o MathLab Aulas Visuais (só por contrato, em branch
+  própria e desligável, quando o Alê autorizar).
+- Qualquer dependência de API paga ou cobrança automática.

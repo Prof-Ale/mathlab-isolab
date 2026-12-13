@@ -45,11 +45,13 @@ de projeção, e fica disponível para todas as cenas.
 - [ ] Sem chamadas externas, sem dados pessoais, sem texto protegido.
 - [ ] `npm test` verde, incluindo o validador do contrato.
 
-## Roteiro de assuntos sugeridos
+## Roteiro de assuntos
 
-- Matemática: área e perímetro, sólidos e planificações,
-  coordenadas no espaço, Teorema de Pitágoras, porcentagem, potências de 10.
-- Física: forças e vetores, circuitos, ondas,
-  calor e mudanças de estado, movimento uniformemente variado.
-- Já publicadas: Volume, Frações equivalentes (Matemática);
-  Pressão, Energia na rampa (Física).
+O crescimento é em lotes, na ordem do Professor Alê — veja
+[roteiro-lotes.md](roteiro-lotes.md) para os lotes entregues, os próximos
+(v0.4 Álgebra + Geometria; depois Física Mecânica, Óptica, Eletricidade) e
+o critério de entrada de uma cena.
+
+- Já publicadas (v0.3.0): Volume, Frações equivalentes, Área e perímetro,
+  Pitágoras, Porcentagem, Potenciação (Matemática); Pressão, Energia na
+  rampa, Densidade, Empuxo, Alavanca, Velocidade média (Física).

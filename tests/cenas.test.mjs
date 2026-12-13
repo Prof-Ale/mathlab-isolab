@@ -7,6 +7,14 @@ import { computeVolume, volumeScene } from "../src/scenes/matematica/volume.js";
 import { computePressure, RHO, G, P0_KPA } from "../src/scenes/fisica/pressao.js";
 import { computeFraction, normalizeFractionParams } from "../src/scenes/matematica/fracoes.js";
 import { computeEnergy, energyAt, G as G_ENERGIA } from "../src/scenes/fisica/energia.js";
+import { computeAreaPerimeter } from "../src/scenes/matematica/area-perimetro.js";
+import { computePythagoras } from "../src/scenes/matematica/pitagoras.js";
+import { computePercent } from "../src/scenes/matematica/porcentagem.js";
+import { computePower } from "../src/scenes/matematica/potenciacao.js";
+import { computeDensity } from "../src/scenes/fisica/densidade.js";
+import { computeBuoyancy, G as G_EMPUXO, RHO_WATER } from "../src/scenes/fisica/empuxo.js";
+import { computeLever } from "../src/scenes/fisica/alavanca.js";
+import { computeAverageSpeed } from "../src/scenes/fisica/velocidade.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,7 +38,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 4);
+  assert.equal(SCENES.length, 12);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -124,4 +132,93 @@ test("volume: legenda lista só as camadas existentes", () => {
   assert.equal(volumeScene.legendFor({ a: 4, b: 3, c: 3 }).length, 3);
   assert.equal(volumeScene.legendFor({ a: 4, b: 3, c: 1 })[0].label, "camada 1");
   assert.equal(volumeScene.legendFor({ a: 5, b: 4, c: 4 }).length, 4);
+});
+
+test("área e perímetro: A = a·b (u²) ≠ P = 2(a+b) (u)", () => {
+  assert.deepEqual(computeAreaPerimeter(5, 3), { area: 15, perimeter: 16 });
+  assert.deepEqual(computeAreaPerimeter(8, 2), { area: 16, perimeter: 20 });
+  assert.deepEqual(computeAreaPerimeter(5, 5), { area: 25, perimeter: 20 });
+  // Mesmo perímetro, áreas diferentes: área e perímetro são grandezas distintas.
+  assert.equal(computeAreaPerimeter(8, 2).perimeter,
+    computeAreaPerimeter(5, 5).perimeter);
+  assert.notEqual(computeAreaPerimeter(8, 2).area,
+    computeAreaPerimeter(5, 5).area);
+});
+
+test("Pitágoras: a² = b² + c² (3-4-5 e hipotenusa não inteira)", () => {
+  assert.deepEqual(computePythagoras(3, 4),
+    { legB2: 9, legC2: 16, hyp2: 25, hyp: 5 });
+  assert.deepEqual(computePythagoras(6, 8),
+    { legB2: 36, legC2: 64, hyp2: 100, hyp: 10 });
+  const naoInteira = computePythagoras(3, 5);
+  assert.equal(naoInteira.hyp2, 34);
+  assert.ok(Math.abs(naoInteira.hyp - Math.sqrt(34)) < 1e-12);
+  assert.ok(Math.abs(naoInteira.hyp - 5.83) < 0.01);
+});
+
+test("porcentagem: p% = p/100 aplicado ao total", () => {
+  const p = computePercent(35, 200);
+  assert.ok(Math.abs(p.fraction - 0.35) < 1e-12);
+  assert.ok(Math.abs(p.decimal - 0.35) < 1e-12);
+  assert.ok(Math.abs(p.value - 70) < 1e-9);
+  assert.ok(Math.abs(computePercent(0, 500).value - 0) < 1e-9);
+  assert.ok(Math.abs(computePercent(100, 500).value - 500) < 1e-9);
+  assert.ok(Math.abs(computePercent(25, 1000).value - 250) < 1e-9);
+  assert.ok(Math.abs(computePercent(10, 50).value - 5) < 1e-9);
+});
+
+test("potenciação: multiplicação repetida, expoente 0 vale 1", () => {
+  assert.deepEqual(computePower(2, 3), { value: 8, factors: [2, 2, 2] });
+  assert.deepEqual(computePower(5, 0), { value: 1, factors: [] });
+  assert.deepEqual(computePower(3, 1), { value: 3, factors: [3] });
+  assert.deepEqual(computePower(5, 2), { value: 25, factors: [5, 5] });
+  assert.equal(computePower(5, 4).value, 625);
+  assert.equal(computePower(2, 4).value, 16);
+});
+
+test("densidade: d = m/V e flutua/afunda vs. água (1,0 g/cm³)", () => {
+  const afunda = computeDensity(120, 100);
+  assert.ok(Math.abs(afunda.densityGcm3 - 1.2) < 1e-12);
+  assert.equal(afunda.floatsInWater, false);
+  const flutua = computeDensity(60, 100);
+  assert.ok(Math.abs(flutua.densityGcm3 - 0.6) < 1e-12);
+  assert.equal(flutua.floatsInWater, true);
+  assert.ok(Math.abs(computeDensity(200, 200).densityGcm3 - 1) < 1e-12);
+  assert.ok(Math.abs(computeDensity(400, 50).densityGcm3 - 8) < 1e-12);
+});
+
+test("empuxo: E = ρ·V·g e peso aparente = P − E", () => {
+  assert.equal(G_EMPUXO, 9.8);
+  assert.equal(RHO_WATER, 1000);
+  const e = computeBuoyancy(0.010, 12); // 10 L deslocados, bloco de 12 kg
+  assert.ok(Math.abs(e.buoyancyN - 98) < 1e-9);
+  assert.ok(Math.abs(e.weightN - 117.6) < 1e-9);
+  assert.ok(Math.abs(e.apparentWeightN - 19.6) < 1e-9);
+  // 1 litro deslocado = 9,8 N de empuxo; sem mergulhar, aparente = peso.
+  assert.ok(Math.abs(computeBuoyancy(0.001, 1).buoyancyN - 9.8) < 1e-9);
+  assert.ok(Math.abs(computeBuoyancy(0, 5).apparentWeightN - 49) < 1e-9);
+  // Empuxo maior que o peso: aparente negativo (tenderia a subir).
+  assert.ok(computeBuoyancy(0.020, 2).apparentWeightN < 0);
+});
+
+test("alavanca: equilíbrio quando m₁d₁ = m₂d₂", () => {
+  assert.deepEqual(computeLever(6, 2, 4, 3),
+    { torque1: 12, torque2: 12, balanced: true, heavierSide: 0 });
+  const esquerda = computeLever(12, 4, 2, 1);
+  assert.equal(esquerda.balanced, false);
+  assert.equal(esquerda.heavierSide, 1);
+  const direita = computeLever(2, 1, 12, 4);
+  assert.equal(direita.balanced, false);
+  assert.equal(direita.heavierSide, 2);
+  assert.equal(computeLever(4, 1.5, 3, 2).balanced, true);
+});
+
+test("velocidade média: v = Δs/Δt em m/s e km/h (×3,6)", () => {
+  const v = computeAverageSpeed(200, 40);
+  assert.ok(Math.abs(v.speedMs - 5) < 1e-12);
+  assert.ok(Math.abs(v.speedKmh - 18) < 1e-9);
+  assert.ok(Math.abs(computeAverageSpeed(500, 50).speedMs - 10) < 1e-12);
+  assert.ok(Math.abs(computeAverageSpeed(500, 50).speedKmh - 36) < 1e-9);
+  assert.ok(Math.abs(computeAverageSpeed(50, 100).speedMs - 0.5) < 1e-12);
+  assert.ok(Math.abs(computeAverageSpeed(50, 100).speedKmh - 1.8) < 1e-9);
 });

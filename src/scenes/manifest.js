@@ -3,12 +3,27 @@
 // player não mudam. Veja docs/autoria-cenas.md.
 import { volumeScene } from "./matematica/volume.js";
 import { fractionsScene } from "./matematica/fracoes.js";
+import { areaPerimeterScene } from "./matematica/area-perimetro.js";
+import { pythagorasScene } from "./matematica/pitagoras.js";
+import { percentScene } from "./matematica/porcentagem.js";
+import { powerScene } from "./matematica/potenciacao.js";
 import { pressureScene } from "./fisica/pressao.js";
 import { energyScene } from "./fisica/energia.js";
+import { densityScene } from "./fisica/densidade.js";
+import { buoyancyScene } from "./fisica/empuxo.js";
+import { leverScene } from "./fisica/alavanca.js";
+import { velocityScene } from "./fisica/velocidade.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
-export const SCENES = [volumeScene, fractionsScene, pressureScene, energyScene];
+// Ordem de exibição: agrupadas por área, na ordem dos lotes
+// (v0.1, v0.2, v0.3). Veja docs/roteiro-lotes.md.
+export const SCENES = [
+  volumeScene, fractionsScene, areaPerimeterScene, pythagorasScene,
+  percentScene, powerScene,
+  pressureScene, energyScene, densityScene, buoyancyScene,
+  leverScene, velocityScene,
+];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.
  *  Retorna lista de erros (vazia = válida). Usado nos testes e pode ser
