@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.6.0 (36 cenas em lotes)
+## Cenas da v0.7.0 (44 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -55,6 +55,14 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Física · Óptica | **Dispersão** | Prisma abrindo luz branca em espectro; violeta desvia mais que o vermelho |
 | Física · Óptica | **Sombra e penumbra** | Fonte extensa, objeto e anteparo; umbra e penumbra por semelhança; eclipse |
 | Física · Óptica | **Câmara escura** | Caixa com orifício; imagem invertida; `i/o = p′/p` |
+| Física · Eletricidade | **Lei de Coulomb** | Duas cargas em trilho isométrico; q₁, q₂ (μC) e d ajustáveis; `F = k₀|q₁q₂|/d²`, atração/repulsão pelos sinais |
+| Física · Eletricidade | **Campo elétrico** | Linhas radiais da carga fonte e carga de prova; `E = k₀|Q|/d²`, `F = qE` |
+| Física · Eletricidade | **Potencial e DDP** | Equipotenciais e prova viajando de A para B; `V = k₀Q/d`, `τ = q(VA − VB)` |
+| Física · Eletricidade | **Lei de Ohm** | Circuito bateria–resistor–lâmpada; U e R ajustáveis; `i = U/R` |
+| Física · Eletricidade | **Resistores** | Série/paralelo alternável; R₁, R₂ e U ajustáveis; Req, corrente total e divisão |
+| Física · Eletricidade | **Potência e consumo** | Aparelho genérico e medidor; P, horas/dia e dias ajustáveis; `E = P·t` em kWh, sem tarifa inventada |
+| Física · Eletricidade | **Capacitores** | Placas paralelas ±Q e bateria; C e U ajustáveis; `Q = C·U`, `E = C·U²/2` |
+| Física · Eletricidade | **Indução** | Ímã entrando/saindo da bobina e galvanômetro; `ε = ΔΦ/Δt`, sentido por Lenz |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -109,8 +117,9 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.3 — Lote de 8 cenas**: Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
 - **v0.4 — Álgebra + Geometria**: Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
 - **v0.5 — Física Mecânica**: Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
-- **v0.6 — Física Óptica** (esta versão): Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
-- **Depois:** Física Eletricidade, em lote.
+- **v0.6 — Física Óptica**: Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
+- **v0.7 — Física Eletricidade** (esta versão): Lei de Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores, Potência e consumo, Capacitores, Indução — 44 cenas no total, nova subárea Física · Eletricidade.
+- **Depois:** Matemática (estatística/probabilidade, financeira, funções exponencial/logarítmica) e Física (termologia, ondas e acústica, física moderna), conforme a prioridade do Professor Alê.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença

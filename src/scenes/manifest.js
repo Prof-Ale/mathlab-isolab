@@ -37,12 +37,20 @@ import { eyeScene } from "./fisica/olho-humano.js";
 import { dispersionScene } from "./fisica/dispersao.js";
 import { shadowScene } from "./fisica/sombra-penumbra.js";
 import { pinholeScene } from "./fisica/camara-escura.js";
+import { coulombScene } from "./fisica/coulomb.js";
+import { electricFieldScene } from "./fisica/campo-eletrico.js";
+import { potentialScene } from "./fisica/potencial-ddp.js";
+import { ohmScene } from "./fisica/lei-de-ohm.js";
+import { resistorsScene } from "./fisica/resistores.js";
+import { consumptionScene } from "./fisica/potencia-consumo.js";
+import { capacitorScene } from "./fisica/capacitores.js";
+import { inductionScene } from "./fisica/inducao.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
 // Ordem de exibição: por subárea (campo group de cada cena) —
 // Matemática · Números, Álgebra e Geometria; Física · Mecânica e
-// Fluidos e energia e Óptica. Veja docs/roteiro-lotes.md.
+// Fluidos e energia, Óptica e Eletricidade. Veja docs/roteiro-lotes.md.
 export const SCENES = [
   fractionsScene, percentScene, powerScene,
   equationScene, affineScene, notableProductScene, ruleOfThreeScene,
@@ -54,6 +62,8 @@ export const SCENES = [
   pressureScene, energyScene, densityScene, buoyancyScene,
   planeMirrorScene, sphericalMirrorScene, snellScene, lensScene,
   eyeScene, dispersionScene, shadowScene, pinholeScene,
+  coulombScene, electricFieldScene, potentialScene, ohmScene,
+  resistorsScene, consumptionScene, capacitorScene, inductionScene,
 ];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.

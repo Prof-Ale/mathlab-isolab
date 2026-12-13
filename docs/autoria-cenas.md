@@ -49,10 +49,10 @@ de projeção, e fica disponível para todas as cenas.
 
 O crescimento é em lotes, na ordem do Professor Alê — veja
 [roteiro-lotes.md](roteiro-lotes.md) para os lotes entregues, os próximos
-(depois Física Eletricidade) e
+(próximos lotes propostos) e
 o critério de entrada de uma cena.
 
-- Já publicadas (v0.6.0, 36 cenas): Volume, Frações equivalentes, Área e
+- Já publicadas (v0.7.0, 44 cenas): Volume, Frações equivalentes, Área e
   perímetro, Pitágoras, Porcentagem, Potenciação, Equação do 1º grau,
   Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas,
   Semelhança, Circunferência e círculo, Trigonometria (Matemática);
@@ -61,4 +61,6 @@ o critério de entrada de uma cena.
   movimento, Gravitação, Alavanca (Física · Mecânica); Pressão, Energia
   na rampa, Densidade, Empuxo (Física · Fluidos e energia); Espelho
   plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano,
-  Dispersão, Sombra e penumbra, Câmara escura (Física · Óptica).
+  Dispersão, Sombra e penumbra, Câmara escura (Física · Óptica); Lei de
+  Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores,
+  Potência e consumo, Capacitores, Indução (Física · Eletricidade).

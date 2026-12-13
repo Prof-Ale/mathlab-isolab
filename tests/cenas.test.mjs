@@ -39,6 +39,14 @@ import { computeEye } from "../src/scenes/fisica/olho-humano.js";
 import { computeDispersion } from "../src/scenes/fisica/dispersao.js";
 import { computeShadow } from "../src/scenes/fisica/sombra-penumbra.js";
 import { computePinhole } from "../src/scenes/fisica/camara-escura.js";
+import { computeCoulomb } from "../src/scenes/fisica/coulomb.js";
+import { computeElectricField } from "../src/scenes/fisica/campo-eletrico.js";
+import { computePotential } from "../src/scenes/fisica/potencial-ddp.js";
+import { computeOhm } from "../src/scenes/fisica/lei-de-ohm.js";
+import { computeResistors } from "../src/scenes/fisica/resistores.js";
+import { computeConsumption } from "../src/scenes/fisica/potencia-consumo.js";
+import { computeCapacitor } from "../src/scenes/fisica/capacitores.js";
+import { computeInduction } from "../src/scenes/fisica/inducao.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -62,7 +70,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 36);
+  assert.equal(SCENES.length, 44);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -530,4 +538,92 @@ test("câmara escura: i/o = p'/p, imagem invertida (razão 1/2 → i = 10 cm)", 
   assert.equal(c.magnification, -0.5);
   assert.equal(c.inverted, true);
   assert.equal(computePinhole(10, 20, 40).imageCm, 20);
+});
+
+test("coulomb: F = k|q1q2|/d², k0=9×10⁹, μC→C (3 e −2 μC a 0,3 m → 0,6 N)", () => {
+  const c = computeCoulomb(3, -2, 0.3);
+  assert.ok(Math.abs(c.forceN - 0.6) < 1e-12);
+  assert.equal(c.attractive, true);
+  assert.ok(Math.abs(c.forceAtDoubleN - 0.15) < 1e-12); // dobrar d → F/4
+  assert.equal(computeCoulomb(2, 2, 0.5).repulsive, true);
+  assert.equal(computeCoulomb(0, 5, 0.5).forceN, 0);
+  // 1 μC × 1 μC a 1 m → 9×10⁻³ N.
+  assert.ok(Math.abs(computeCoulomb(1, 1, 1).forceN - 9e-3) < 1e-15);
+});
+
+test("campo elétrico: E = kQ/d² e F = qE (4 μC a 0,2 m → 9,0×10⁵ N/C)", () => {
+  const e = computeElectricField(4, 0.2, 1);
+  assert.ok(Math.abs(e.fieldNC - 9e5) < 1e-6);
+  assert.ok(Math.abs(e.forceN - 0.9) < 1e-12);
+  assert.equal(e.fieldOutward, true);
+  assert.ok(Math.abs(e.fieldAtDoubleNC - 2.25e5) < 1e-6); // E/4
+  const neg = computeElectricField(-4, 0.2, 1);
+  assert.equal(neg.fieldInward, true);
+  assert.equal(neg.forceInward, true);
+  // Prova neutra: E existe, F = 0.
+  const neutra = computeElectricField(4, 0.2, 0);
+  assert.ok(neutra.fieldNC > 0);
+  assert.equal(neutra.forceN, 0);
+});
+
+test("potencial e DDP: V = kQ/d, τ = q(VA−VB) (180 kV → 90 kV, τ=+0,09 J)", () => {
+  const v = computePotential(4, 0.2, 0.4, 1);
+  assert.ok(Math.abs(v.vA - 180000) < 1e-6);
+  assert.ok(Math.abs(v.vB - 90000) < 1e-6);
+  assert.ok(Math.abs(v.deltaV + 90000) < 1e-6);
+  assert.ok(Math.abs(v.workJ - 0.09) < 1e-12);
+  // Sinais trocados: mesmo trabalho do campo de A para B.
+  const inv = computePotential(-4, 0.2, 0.4, -1);
+  assert.ok(Math.abs(inv.vA + 180000) < 1e-6);
+  assert.ok(Math.abs(inv.workJ - 0.09) < 1e-12);
+});
+
+test("lei de Ohm: i = U/R (12 V / 6 Ω = 2 A, P = 24 W)", () => {
+  const o = computeOhm(12, 6);
+  assert.equal(o.i, 2);
+  assert.equal(o.powerW, 24);
+  assert.equal(computeOhm(24, 6).i, 4); // dobrar U dobra i
+  assert.equal(computeOhm(12, 12).i, 1); // dobrar R divide i
+  assert.equal(computeOhm(0, 6).i, 0);
+});
+
+test("resistores: série Req=9 Ω; paralelo Req=2 Ω (6 Ω e 3 Ω, U=18 V)", () => {
+  const serie = computeResistors(6, 3, 18, 0);
+  assert.equal(serie.req, 9);
+  assert.equal(serie.iTotal, 2);
+  assert.equal(serie.i1, serie.i2);
+  assert.equal(serie.u1, 12);
+  assert.equal(serie.u2, 6);
+  const paralelo = computeResistors(6, 3, 18, 1);
+  assert.equal(paralelo.req, 2);
+  assert.equal(paralelo.iTotal, 9);
+  assert.equal(paralelo.i1, 3);
+  assert.equal(paralelo.i2, 6);
+  assert.equal(paralelo.u1, paralelo.u2);
+});
+
+test("potência e consumo: E = P·t em kWh (100 W × 5 h/dia × 30 dias = 15 kWh)", () => {
+  const c = computeConsumption(100, 5, 30);
+  assert.equal(c.powerKw, 0.1);
+  assert.equal(c.totalHours, 150);
+  assert.equal(c.energyKwh, 15);
+  assert.equal(computeConsumption(5500, 1, 30).energyKwh, 165);
+  assert.equal(computeConsumption(100, 2.5, 30).energyKwh, 7.5);
+});
+
+test("capacitores: Q = C·U e E = C·U²/2 (10 μF, 12 V → 120 μC, 0,72 mJ)", () => {
+  const c = computeCapacitor(10, 12);
+  assert.equal(c.chargeMicroC, 120);
+  assert.ok(Math.abs(c.energyMilliJ - 0.72) < 1e-12);
+  assert.equal(computeCapacitor(10, 24).chargeMicroC, 240);
+  assert.ok(Math.abs(computeCapacitor(10, 24).energyMilliJ - 2.88) < 1e-12);
+});
+
+test("indução: ε = ΔΦ/Δt (50 mWb / 0,1 s = 0,5 V) e Lenz inverte o sentido", () => {
+  const entrando = computeInduction(50, 0.1, 0);
+  assert.ok(Math.abs(entrando.emfV - 0.5) < 1e-12);
+  const saindo = computeInduction(50, 0.1, 1);
+  assert.ok(Math.abs(saindo.emfV - 0.5) < 1e-12);
+  assert.equal(entrando.currentSign, -saindo.currentSign);
+  assert.ok(Math.abs(computeInduction(50, 0.05, 0).emfV - 1) < 1e-12);
 });

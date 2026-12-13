@@ -46,6 +46,15 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
   Câmara escura.
 - Navegação: nova subárea Física · Óptica.
 
+### v0.7.0 — Física Eletricidade (8 cenas, 44 no total)
+- Eletricidade: Lei de Coulomb · Campo elétrico · Potencial e DDP ·
+  Lei de Ohm · Resistores em série e paralelo · Potência elétrica e
+  consumo (kWh, sem tarifa inventada) · Capacitores · Indução
+  eletromagnética (Faraday–Lenz).
+- Navegação: nova subárea Física · Eletricidade.
+- Constantes declaradas: k₀ = 9×10⁹ N·m²/C² (aproximação escolar),
+  cargas em μC com conversão explícita.
+
 ## Próximos lotes (ordem do Alê)
 
 ### Matemática — temas restantes candidatos
@@ -60,17 +69,17 @@ Para lotes futuros de Matemática (seleção final do Alê):
 - Lançamento horizontal; colisões elásticas; centro de massa;
   gravitação (órbitas e leis de Kepler em maquete); movimento circular.
 
-### Depois — Física: Eletricidade
-Temas recorrentes candidatos:
-- Carga elétrica e lei de Coulomb; campo elétrico; potencial e diferença
-  de potencial; corrente, tensão e lei de Ohm; resistores em série e em
-  paralelo; potência elétrica e consumo (kWh); capacitores (placas
-  paralelas); magnetismo e força magnética; indução eletromagnética.
+### Física Eletricidade — temas restantes candidatos
+- Magnetismo e força magnética; geradores e receptores; leis de
+  Kirchhoff; associação de capacitores; campo magnético de fio e
+  solenoide.
 
-Lotes seguintes podem revisitar Matemática (estatística e probabilidade,
-matemática financeira, funções exponencial/logarítmica) e Física
-(termologia, ondas e acústica, física moderna) conforme a prioridade do
-Alê — sempre em lotes, sem misturar integração com outros projetos.
+### Próximos lotes propostos (aguardando prioridade do Alê)
+- Matemática: estatística e probabilidade; matemática financeira;
+  funções exponencial e logarítmica.
+- Física: termologia; ondas e acústica; física moderna.
+
+Sempre em lotes, sem misturar integração com outros projetos.
 
 ## Critério de entrada de uma cena
 

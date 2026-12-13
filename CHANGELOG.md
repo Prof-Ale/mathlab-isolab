@@ -1,5 +1,42 @@
 # Changelog
 
+## v0.7.0 — 2026-12-13
+
+Lote Física Eletricidade: 8 cenas novas (44 no total), mirando temas
+recorrentes de ENEM, vestibulares, concursos, vestibulinhos, SARESP,
+SAEB, OBMEP e PISA. Roteiro em `docs/roteiro-lotes.md`. Constantes
+declaradas em cada cena: k₀ = 9×10⁹ N·m²/C² (aproximação escolar) e
+cargas em μC com conversão explícita (1 μC = 10⁻⁶ C). Consumo em kWh,
+sem tarifa/preço de energia inventado.
+
+- Eletricidade/Lei de Coulomb: duas cargas em trilho isométrico;
+  q₁, q₂ e d ajustáveis; `F = k₀|q₁q₂|/d²` (3 e −2 μC a 0,3 m →
+  0,6 N de atração), dobrar d divide F por 4.
+- Eletricidade/Campo elétrico: linhas radiais e carga de prova;
+  `E = k₀|Q|/d²`, `F = qE` (4 μC a 0,2 m → 9,0×10⁵ N/C, F = 0,9 N).
+- Eletricidade/Potencial e DDP: equipotenciais com referencial
+  V(∞) = 0; `V = k₀Q/d`, `τ = q(VA − VB)` (180 kV → 90 kV,
+  τ = +0,09 J para q = 1 μC).
+- Eletricidade/Lei de Ohm: circuito bateria–resistor–lâmpada;
+  `i = U/R` (12 V / 6 Ω = 2 A), brilho qualitativo declarado.
+- Eletricidade/Resistores: série/paralelo alternável (6 Ω e 3 Ω,
+  U = 18 V → Req = 9 Ω em série, 2 Ω em paralelo).
+- Eletricidade/Potência e consumo: aparelho genérico e medidor;
+  `E = P·t` em kWh (100 W × 5 h/dia × 30 dias = 15 kWh), sem custo
+  em reais por não haver tarifa declarada.
+- Eletricidade/Capacitores: placas paralelas ±Q; `Q = C·U` e
+  `E = C·U²/2` (10 μF, 12 V → 120 μC, 0,72 mJ).
+- Eletricidade/Indução: ímã entrando/saindo da bobina e
+  galvanômetro; `ε = ΔΦ/Δt` (50 mWb / 0,1 s = 0,5 V), sentido da
+  corrente induzida pela lei de Lenz.
+- Navegação: nova subárea Física · Eletricidade (8 cenas), sem mudar ids.
+- Testes: 55/55 (8 novos, um por cena; manifesto com 44 cenas).
+- Capturas de conferência das 44 cenas (inicial/final, desktop e
+  mobile) com títulos livres; correções a partir da conferência:
+  rótulo da bateria cortado na lei de Ohm, equação final larga no
+  potencial, barras E(d)×E(2d) colidindo com o vetor E, geometria
+  mobile do medidor de consumo e rótulos de Coulomb/capacitores/indução.
+
 ## v0.6.0 — 2026-12-13
 
 Lote Física Óptica: 8 cenas novas (36 no total), mirando temas
