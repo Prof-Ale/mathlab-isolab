@@ -18,13 +18,14 @@ const state = {
 };
 
 // Navegação por subáreas: Matemática em Números, Álgebra e Geometria;
-// Física em Mecânica e Fluidos e energia. Ordem fixa de exibição.
+// Física em Mecânica, Fluidos e energia e Óptica. Ordem fixa de exibição.
 const TAB_GROUPS = [
   { area: "Matemática", group: "Números", label: "Matemática · Números" },
   { area: "Matemática", group: "Álgebra", label: "Matemática · Álgebra" },
   { area: "Matemática", group: "Geometria", label: "Matemática · Geometria" },
   { area: "Física", group: "Mecânica", label: "Física · Mecânica" },
   { area: "Física", group: "Fluidos e energia", label: "Física · Fluidos e energia" },
+  { area: "Física", group: "Óptica", label: "Física · Óptica" },
 ];
 
 function buildTabs() {

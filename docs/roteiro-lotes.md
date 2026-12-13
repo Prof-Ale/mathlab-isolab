@@ -39,6 +39,13 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
   (razões relativas, `F ∝ 1/r²`).
 - Navegação: Física · Mecânica e Física · Fluidos e energia.
 
+### v0.6.0 — Física Óptica (8 cenas, 36 no total)
+- Óptica: Espelho plano · Espelhos esféricos (Gauss) · Refração e lei
+  de Snell · Lentes convergente/divergente · Olho humano e defeitos da
+  visão · Dispersão da luz no prisma · Sombra, penumbra e eclipses ·
+  Câmara escura.
+- Navegação: nova subárea Física · Óptica.
+
 ## Próximos lotes (ordem do Alê)
 
 ### Matemática — temas restantes candidatos
@@ -52,13 +59,6 @@ Para lotes futuros de Matemática (seleção final do Alê):
 ### Física Mecânica — temas restantes candidatos
 - Lançamento horizontal; colisões elásticas; centro de massa;
   gravitação (órbitas e leis de Kepler em maquete); movimento circular.
-
-### Depois — Física: Óptica
-Temas recorrentes candidatos:
-- Reflexão e espelhos planos (formação de imagem); espelhos esféricos;
-  refração e lei de Snell; lentes convergentes/divergentes e formação de
-  imagem; olho humano e defeitos da visão; dispersão da luz e cores;
-  sombra, penumbra e eclipses em maquete.
 
 ### Depois — Física: Eletricidade
 Temas recorrentes candidatos:

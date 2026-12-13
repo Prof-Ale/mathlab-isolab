@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.5.0 (28 cenas em lotes)
+## Cenas da v0.6.0 (36 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -46,6 +46,15 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Física · Fluidos e energia | **Empuxo** | Bloco mergulhando no tanque; volume deslocado e massa ajustáveis; `E = ρ·V·g` e peso aparente |
 | Física · Mecânica | **Alavanca** | Gangorra isométrica; massas e distâncias ajustáveis; equilíbrio `m₁d₁ = m₂d₂` |
 | Física · Mecânica | **Velocidade** | Pista com marcos; distância e tempo ajustáveis; `v = Δs/Δt` em m/s e km/h (×3,6) |
+
+| Física · Óptica | **Espelho plano** | Objeto e imagem virtual simétrica; distância e ângulo ajustáveis; `i = r`, `p′ = p`, `A = +1` |
+| Física · Óptica | **Espelhos esféricos** | Côncavo/convexo; `f`, `p` e tipo ajustáveis; Gauss `1/f = 1/p + 1/p′`, `A = −p′/p` |
+| Física · Óptica | **Refração (Snell)** | Raio ar→meio 2; θ₁ e n₂ ajustáveis; `n₁·senθ₁ = n₂·senθ₂`, ângulo limite |
+| Física · Óptica | **Lentes** | Convergente/divergente; `f`, `p` e tipo ajustáveis; Gauss e natureza da imagem |
+| Física · Óptica | **Olho humano** | Miopia e hipermetropia qualitativas; foco antes/depois da retina e lente corretiva |
+| Física · Óptica | **Dispersão** | Prisma abrindo luz branca em espectro; violeta desvia mais que o vermelho |
+| Física · Óptica | **Sombra e penumbra** | Fonte extensa, objeto e anteparo; umbra e penumbra por semelhança; eclipse |
+| Física · Óptica | **Câmara escura** | Caixa com orifício; imagem invertida; `i/o = p′/p` |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -99,8 +108,9 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.2 — Segunda dupla:** Frações equivalentes + Energia na rampa, navegação agrupada por área, correção da faixa segura do título.
 - **v0.3 — Lote de 8 cenas**: Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
 - **v0.4 — Álgebra + Geometria**: Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
-- **v0.5 — Física Mecânica** (esta versão): Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
-- **Depois:** Física Óptica e Eletricidade, em lotes.
+- **v0.5 — Física Mecânica**: Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
+- **v0.6 — Física Óptica** (esta versão): Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
+- **Depois:** Física Eletricidade, em lote.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença

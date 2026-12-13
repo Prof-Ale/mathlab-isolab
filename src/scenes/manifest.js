@@ -29,12 +29,20 @@ import { projectileScene } from "./fisica/lancamento-obliquo.js";
 import { workPowerScene } from "./fisica/trabalho-potencia.js";
 import { momentumScene } from "./fisica/quantidade-movimento.js";
 import { gravityScene } from "./fisica/gravitacao.js";
+import { planeMirrorScene } from "./fisica/espelho-plano.js";
+import { sphericalMirrorScene } from "./fisica/espelhos-esfericos.js";
+import { snellScene } from "./fisica/refracao-snell.js";
+import { lensScene } from "./fisica/lentes.js";
+import { eyeScene } from "./fisica/olho-humano.js";
+import { dispersionScene } from "./fisica/dispersao.js";
+import { shadowScene } from "./fisica/sombra-penumbra.js";
+import { pinholeScene } from "./fisica/camara-escura.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
 // Ordem de exibição: por subárea (campo group de cada cena) —
 // Matemática · Números, Álgebra e Geometria; Física · Mecânica e
-// Fluidos e energia. Veja docs/roteiro-lotes.md.
+// Fluidos e energia e Óptica. Veja docs/roteiro-lotes.md.
 export const SCENES = [
   fractionsScene, percentScene, powerScene,
   equationScene, affineScene, notableProductScene, ruleOfThreeScene,
@@ -44,6 +52,8 @@ export const SCENES = [
   muvScene, projectileScene, workPowerScene, momentumScene,
   gravityScene, leverScene,
   pressureScene, energyScene, densityScene, buoyancyScene,
+  planeMirrorScene, sphericalMirrorScene, snellScene, lensScene,
+  eyeScene, dispersionScene, shadowScene, pinholeScene,
 ];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.

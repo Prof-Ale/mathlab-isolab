@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.6.0 — 2026-12-13
+
+Lote Física Óptica: 8 cenas novas (36 no total), mirando temas
+recorrentes de ENEM, vestibulares, concursos, vestibulinhos, SARESP,
+SAEB, OBMEP e PISA. Roteiro em `docs/roteiro-lotes.md`. Convenções de
+sinais de Gauss e aproximações declaradas em cada cena (raios
+paraxiais, n do ar = 1,0, n da água = 1,33 no valor inicial).
+
+- Óptica/Espelho plano: objeto e imagem virtual simétrica; distância
+  e ângulo ajustáveis; `i = r`, `p′ = p`, `A = +1`.
+- Óptica/Espelhos esféricos: côncavo/convexo com tipo ajustável;
+  Gauss `1/f = 1/p + 1/p′`, `A = −p′/p` (p = 2f → p′ = 2f, A = −1);
+  p = f tratado como imagem no infinito.
+- Óptica/Refração: lei de Snell ar→meio 2; θ₁ e n₂ ajustáveis
+  (30° → θ₂ ≈ 22,1° na água); velocidade como razão `v = c/n` e
+  ângulo limite água→ar ≈ 48,8°.
+- Óptica/Lentes: convergente/divergente; Gauss e natureza da imagem
+  (f = 10, p = 30 → p′ = 15 cm, A = −0,5); p = f sem imagem finita.
+- Óptica/Olho humano: miopia (foco antes da retina, lente divergente)
+  e hipermetropia (depois, convergente), qualitativo, sem dioptrias.
+- Óptica/Dispersão: prisma abrindo a luz branca em espectro ordenado;
+  violeta desvia mais, sem valores de n por cor inventados.
+- Óptica/Sombra e penumbra: fonte extensa e anteparo; umbra e
+  penumbra por semelhança de triângulos, eclipse como aplicação.
+- Óptica/Câmara escura: caixa com orifício e imagem invertida;
+  `i/o = p′/p` (razão 1/2 → i = 10 cm).
+- Navegação: nova subárea Física · Óptica (8 cenas), sem mudar ids.
+- Testes: 47/47 (8 novos, um por cena; manifesto com 36 cenas).
+- Capturas de conferência das 36 cenas (inicial/final, desktop e
+  mobile) com títulos livres; correções a partir da conferência:
+  sinal da altura da imagem nas lentes (ponta abaixo do eixo quando
+  invertida) e rótulos mobile de refração/espelho plano/sombra.
+
 ## v0.5.0 — 2026-12-13
 
 Lote Física Mecânica: 8 cenas novas (28 no total), mirando temas

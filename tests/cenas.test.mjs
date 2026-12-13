@@ -31,6 +31,14 @@ import { computeProjectile, G as G_PROJ } from "../src/scenes/fisica/lancamento-
 import { computeWorkPower } from "../src/scenes/fisica/trabalho-potencia.js";
 import { computeMomentum } from "../src/scenes/fisica/quantidade-movimento.js";
 import { computeGravityRatio } from "../src/scenes/fisica/gravitacao.js";
+import { computePlaneMirror } from "../src/scenes/fisica/espelho-plano.js";
+import { computeSphericalMirror } from "../src/scenes/fisica/espelhos-esfericos.js";
+import { computeSnell, N_AR } from "../src/scenes/fisica/refracao-snell.js";
+import { computeLens } from "../src/scenes/fisica/lentes.js";
+import { computeEye } from "../src/scenes/fisica/olho-humano.js";
+import { computeDispersion } from "../src/scenes/fisica/dispersao.js";
+import { computeShadow } from "../src/scenes/fisica/sombra-penumbra.js";
+import { computePinhole } from "../src/scenes/fisica/camara-escura.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,7 +62,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 28);
+  assert.equal(SCENES.length, 36);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -424,4 +432,102 @@ test("gravitação: F ∝ 1/r² em razões relativas (dobrar r → F/4)", () => 
   assert.ok(Math.abs(computeGravityRatio(3).forceRatio - 1 / 9) < 1e-12);
   assert.ok(Math.abs(computeGravityRatio(4).forceRatio - 1 / 16) < 1e-12);
   assert.equal(computeGravityRatio(2).distanceRatio, 2);
+});
+
+test("espelho plano: i = r, imagem simétrica, mesmo tamanho, virtual", () => {
+  const m = computePlaneMirror(10, 30);
+  assert.equal(m.imageDistanceCm, 10);
+  assert.equal(m.incidenceDeg, 30);
+  assert.equal(m.reflectionDeg, 30);
+  assert.equal(m.magnification, 1);
+  assert.equal(m.isVirtual, true);
+  assert.equal(computePlaneMirror(7, 0).reflectionDeg, 0);
+});
+
+test("espelhos esféricos: Gauss 1/f = 1/p + 1/p' (p = 2f → p' = 2f, A = −1)", () => {
+  const centro = computeSphericalMirror(10, 20, 0);
+  assert.ok(Math.abs(centro.pPrimeCm - 20) < 1e-9);
+  assert.ok(Math.abs(centro.magnification + 1) < 1e-9);
+  const longe = computeSphericalMirror(10, 30, 0);
+  assert.ok(Math.abs(longe.pPrimeCm - 15) < 1e-9);
+  assert.ok(Math.abs(longe.magnification + 0.5) < 1e-9);
+  // Objeto dentro do foco do côncavo: imagem virtual, direita, maior.
+  const lupa = computeSphericalMirror(10, 5, 0);
+  assert.ok(Math.abs(lupa.pPrimeCm + 10) < 1e-9);
+  assert.ok(Math.abs(lupa.magnification - 2) < 1e-9);
+  // No foco: imagem no infinito, sinalizada sem quebrar.
+  assert.equal(computeSphericalMirror(10, 10, 0).atInfinity, true);
+  // Convexo (f < 0): sempre virtual, direita e menor.
+  const convexo = computeSphericalMirror(10, 20, 1);
+  assert.ok(Math.abs(convexo.pPrimeCm + 20 / 3) < 1e-9);
+  assert.ok(Math.abs(convexo.magnification - 1 / 3) < 1e-9);
+});
+
+test("refração: Snell n1·senθ1 = n2·senθ2 (ar→água, 30° → ≈22,1°)", () => {
+  assert.equal(N_AR, 1.0);
+  const s = computeSnell(30, 1.33);
+  assert.ok(Math.abs(s.theta2Deg - 22.1) < 0.05);
+  assert.ok(Math.abs(Math.sin((s.theta2Deg * Math.PI) / 180) - 0.5 / 1.33) < 1e-9);
+  assert.ok(Math.abs(s.speedRatio - 1 / 1.33) < 1e-9);
+  // Ângulo limite água→ar e incidência normal sem desvio.
+  assert.ok(Math.abs(s.criticalAngleDeg - 48.8) < 0.05);
+  assert.ok(Math.abs(computeSnell(0, 1.33).theta2Deg) < 1e-12);
+  // Meio mais refringente aproxima mais da normal.
+  assert.ok(computeSnell(30, 1.6).theta2Deg < s.theta2Deg);
+});
+
+test("lentes: Gauss (f=10, p=30 → p'=15, A=−0,5); divergente virtual menor", () => {
+  const conv = computeLens(10, 30, 0);
+  assert.ok(Math.abs(conv.pPrime - 15) < 1e-9);
+  assert.ok(Math.abs(conv.magnification + 0.5) < 1e-9);
+  assert.equal(conv.real, true);
+  assert.equal(conv.inverted, true);
+  const div = computeLens(10, 30, 1);
+  assert.ok(Math.abs(div.pPrime + 7.5) < 1e-9);
+  assert.ok(Math.abs(div.magnification - 0.25) < 1e-9);
+  assert.equal(div.real, false);
+  // Objeto no foco da convergente: imagem no infinito sinalizada.
+  assert.equal(computeLens(10, 10, 0).atFocus, true);
+});
+
+test("olho humano: foco antes/na/depois da retina e lente corretiva", () => {
+  assert.equal(computeEye(0, 0).focusOffset, 0);
+  assert.equal(computeEye(1, 0).focusOffset, -1); // miopia: antes
+  assert.equal(computeEye(2, 0).focusOffset, 1); // hipermetropia: depois
+  assert.equal(computeEye(1, 1).focusOffset, 0);
+  assert.equal(computeEye(1, 1).lens, "divergente");
+  assert.equal(computeEye(2, 1).focusOffset, 0);
+  assert.equal(computeEye(2, 1).lens, "convergente");
+});
+
+test("dispersão: espectro ordenado, violeta desvia mais que o vermelho", () => {
+  const cores = computeDispersion();
+  assert.equal(cores.length, 7);
+  assert.equal(cores[0].color, "vermelho");
+  assert.equal(cores[6].color, "violeta");
+  for (let i = 1; i < cores.length; i++)
+    assert.ok(cores[i].deviationRank > cores[i - 1].deviationRank);
+});
+
+test("sombra e penumbra: semelhança de triângulos (fonte extensa)", () => {
+  const s = computeShadow(12, 20, 40, 40);
+  assert.equal(s.umbraCm, 28);
+  assert.equal(s.totalCm, 52);
+  assert.equal(s.penumbraEachCm, 12);
+  // Fonte grande e objeto pequeno: a umbra some, sobra penumbra.
+  const semUmbra = computeShadow(40, 10, 40, 80);
+  assert.equal(semUmbra.umbraCm, 0);
+  assert.equal(semUmbra.totalCm, 110);
+  // Fonte pontual (S→0): sombra e total coincidem (sem penumbra).
+  const pontual = computeShadow(0, 20, 40, 40);
+  assert.equal(pontual.umbraCm, pontual.totalCm);
+});
+
+test("câmara escura: i/o = p'/p, imagem invertida (razão 1/2 → i = 10 cm)", () => {
+  const c = computePinhole(20, 40, 20);
+  assert.equal(c.imageCm, 10);
+  assert.equal(c.ratio, 0.5);
+  assert.equal(c.magnification, -0.5);
+  assert.equal(c.inverted, true);
+  assert.equal(computePinhole(10, 20, 40).imageCm, 20);
 });
