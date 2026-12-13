@@ -14,12 +14,12 @@ Um pedido completo tem cinco itens:
 4. **Parâmetros ajustáveis** — o que o aluno pode mudar (dimensões, profundidade, massa…) com faixa e unidade.
 5. **Fórmula e constantes** — com unidades e arredondamento desejado.
 
-Exemplo de pedido pronto:
+Exemplo de pedido pronto (foi assim que a cena de Energia da v0.2 nasceu):
 
 > Nova cena IsoLab: Energia potencial e cinética numa rampa, Física.
 > Carrinho desce a rampa; passos: no topo (só potencial), descendo
 > (conversão), embaixo (só cinética), conservação da energia.
-> Parâmetros: altura 1–5 m, massa 0,5–2 kg. g = 9,8 m/s², energia em joules.
+> Parâmetros: altura 1–8 m, massa 0,5–5 kg. g = 9,8 m/s², energia em joules.
 
 ## Como a cena é criada (para quem programa)
 
@@ -47,7 +47,9 @@ de projeção, e fica disponível para todas as cenas.
 
 ## Roteiro de assuntos sugeridos
 
-- Matemática: frações em blocos, área e perímetro, sólidos e planificações,
+- Matemática: área e perímetro, sólidos e planificações,
   coordenadas no espaço, Teorema de Pitágoras, porcentagem, potências de 10.
-- Física: energia numa rampa, forças e vetores, circuitos, ondas,
+- Física: forças e vetores, circuitos, ondas,
   calor e mudanças de estado, movimento uniformemente variado.
+- Já publicadas: Volume, Frações equivalentes (Matemática);
+  Pressão, Energia na rampa (Física).

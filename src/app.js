@@ -20,21 +20,34 @@ const state = {
 function buildTabs() {
   const tabs = $("tabs");
   tabs.innerHTML = "";
-  for (const scene of SCENES) {
-    const btn = document.createElement("button");
-    btn.className = "tab";
-    btn.type = "button";
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", String(scene === state.scene));
-    btn.textContent = `${scene.area} · ${scene.title}`;
-    btn.onclick = () => setScene(scene);
-    tabs.appendChild(btn);
+  const areas = [...new Set(SCENES.map(s => s.area))];
+  for (const area of areas) {
+    const group = document.createElement("div");
+    group.className = "tab-group";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", `Cenas de ${area}`);
+    const label = document.createElement("span");
+    label.className = "tab-area";
+    label.textContent = area;
+    group.appendChild(label);
+    for (const scene of SCENES.filter(s => s.area === area)) {
+      const btn = document.createElement("button");
+      btn.className = "tab";
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(scene === state.scene));
+      btn.textContent = scene.title;
+      btn.onclick = () => setScene(scene);
+      group.appendChild(btn);
+    }
+    tabs.appendChild(group);
   }
 }
 
 function buildParams() {
   const box = $("params");
   box.innerHTML = "<h3>Parâmetros</h3>";
+  const controls = [];
   for (const p of state.scene.parameters) {
     const label = document.createElement("label");
     const out = document.createElement("output");
@@ -47,15 +60,22 @@ function buildParams() {
       const v = state.params[p.id];
       out.textContent = `${Number.isInteger(p.step) ? v : fmt(v)} ${p.unit}`;
     };
-    input.oninput = () => { state.params[p.id] = Number(input.value); show(); draw(); };
+    controls.push({ p, input, show });
+    input.oninput = () => {
+      state.params[p.id] = Number(input.value);
+      if (state.scene.normalizeParams)
+        state.params = state.scene.normalizeParams(state.params);
+      for (const c of controls) { c.input.value = state.params[c.p.id]; c.show(); }
+      draw();
+    };
     label.append(`${p.label} `, out, input);
     box.appendChild(label);
     show();
   }
-  if (state.scene.id === "fisica-pressao") {
+  if (state.scene.note) {
     const note = document.createElement("p");
     note.className = "note";
-    note.textContent = "Água: ρ = 1000 kg/m³ · g = 9,8 m/s² · pressão atmosférica p₀ = 101,3 kPa.";
+    note.textContent = state.scene.note;
     box.appendChild(note);
   }
 }

@@ -10,12 +10,14 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.1.0
+## Cenas da v0.2.0
 
 | Área | Cena | O que mostra |
 |---|---|---|
 | Matemática | **Volume** | Cubos unitários em camadas; dimensões ajustáveis; `V = a × b × c` em u³ |
+| Matemática | **Frações** | Placas isométricas; numerador, denominador e subdivisão ajustáveis; `a/b = (a·k)/(b·k)` com a mesma área pintada |
 | Física | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
+| Física | **Energia** | Carrinho descendo rampa sem atrito; massa e altura ajustáveis; `Ep = mgh`, `Ec = ½mv²`, `v = √(2gh)` em J e m/s |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -63,8 +65,8 @@ manifesto. Veja [como pedir e criar um assunto novo](docs/autoria-cenas.md).
 
 ## Roteiro
 
-- **v0.1 — Fundação** (esta versão): motor modular, Volume + Pressão, testes, CI.
-- **v0.2 — Segunda dupla:** frações em blocos (Matemática) e energia numa rampa (Física).
+- **v0.1 — Fundação:** motor modular, Volume + Pressão, testes, CI.
+- **v0.2 — Segunda dupla** (esta versão): Frações equivalentes + Energia na rampa, navegação agrupada por área.
 - **v0.3 — Autoria e exportação:** validador de cenas, quadro final para imprimir, estudo de vídeo.
 - **v1.0 — Integração** ao MathLab Aulas Visuais, por contrato e com autorização editorial.
 

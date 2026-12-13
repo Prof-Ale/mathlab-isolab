@@ -2,11 +2,13 @@
 // Assunto novo = novo módulo de cena + uma entrada aqui. O motor e o
 // player não mudam. Veja docs/autoria-cenas.md.
 import { volumeScene } from "./matematica/volume.js";
+import { fractionsScene } from "./matematica/fracoes.js";
 import { pressureScene } from "./fisica/pressao.js";
+import { energyScene } from "./fisica/energia.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
-export const SCENES = [volumeScene, pressureScene];
+export const SCENES = [volumeScene, fractionsScene, pressureScene, energyScene];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.
  *  Retorna lista de erros (vazia = válida). Usado nos testes e pode ser

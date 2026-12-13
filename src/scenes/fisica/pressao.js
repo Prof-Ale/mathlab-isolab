@@ -23,6 +23,7 @@ export const pressureScene = {
   parameters: [
     { id: "h", label: "Profundidade do sensor", min: 0.5, max: 3, step: 0.5, default: 2, unit: "m" },
   ],
+  note: "Água: ρ = 1000 kg/m³ · g = 9,8 m/s² · pressão atmosférica p₀ = 101,3 kPa.",
   steps: [
     { id: "superficie", title: "Na superfície" },
     { id: "descida", title: "Descendo o sensor" },
