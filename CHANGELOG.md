@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.5.0 — 2026-12-13
+
+Lote Física Mecânica: 8 cenas novas (28 no total), mirando temas
+recorrentes de ENEM, vestibulares, concursos, vestibulinhos, SARESP,
+SAEB, OBMEP e PISA. Roteiro em `docs/roteiro-lotes.md`. g = 9,8 m/s² e
+hipóteses declaradas em cada cena.
+
+- Mecânica/Vetores: painel frontal com ângulo verdadeiro; força e θ
+  ajustáveis; `Fx = F·cosθ`, `Fy = F·senθ` (10 N a 60° → Fx = 5,0 N).
+- Mecânica/Newton e atrito: bloco empurrado; massa, força e μ
+  ajustáveis; parado se `F ≤ μN`, senão `a = (F − μN)/m`.
+- Mecânica/Plano inclinado: cunha frontal com θ verdadeiro;
+  decomposição do peso; sem atrito, `a = g·senθ` (30° → 4,9 m/s²).
+- Mecânica/MUV e queda livre: torre com posições em tempos iguais
+  espaçando; `v = v0 + at`, `Δs = v0·t + at²/2`; queda livre como
+  caso a = g, sem resistência do ar.
+- Mecânica/Lançamento oblíquo: parábola verdadeira em painel frontal;
+  `v0` e θ ajustáveis; alcance `R = v0²·sen(2θ)/g`, altura máxima e
+  tempo de voo, sem resistência do ar.
+- Mecânica/Trabalho e potência: bloco empurrado com cota de
+  deslocamento e cronômetro; `τ = F·d`, `P = τ/t` (50 N × 4 m = 200 J).
+- Mecânica/Quantidade de movimento: dois carrinhos em colisão
+  perfeitamente inelástica; `Q` conservado e velocidade final comum.
+- Mecânica/Gravitação: planeta e satélite em anéis de distância;
+  `F ∝ 1/r²` só em razões relativas declaradas (dobrar r → F/4),
+  sem constantes inventadas.
+- Navegação: Física ganha subáreas — Física · Mecânica (10 cenas) e
+  Física · Fluidos e energia (4) — sem mudar os ids existentes.
+- Testes: 39/39 (8 novos, um por cena; manifesto validado com 28 cenas).
+- Capturas de conferência das 28 cenas (inicial/final, desktop e
+  mobile) com títulos livres; correções de rótulos no mobile a partir
+  da conferência (gravitação, lançamento, subtítulos e título longo).
+
 ## v0.4.0 — 2026-12-13
 
 Lote Álgebra + Geometria: 8 cenas novas de Matemática (20 no total),

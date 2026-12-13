@@ -21,19 +21,29 @@ import { densityScene } from "./fisica/densidade.js";
 import { buoyancyScene } from "./fisica/empuxo.js";
 import { leverScene } from "./fisica/alavanca.js";
 import { velocityScene } from "./fisica/velocidade.js";
+import { vectorScene } from "./fisica/vetores.js";
+import { newtonFrictionScene } from "./fisica/newton-atrito.js";
+import { inclineScene } from "./fisica/plano-inclinado.js";
+import { muvScene } from "./fisica/muv-queda-livre.js";
+import { projectileScene } from "./fisica/lancamento-obliquo.js";
+import { workPowerScene } from "./fisica/trabalho-potencia.js";
+import { momentumScene } from "./fisica/quantidade-movimento.js";
+import { gravityScene } from "./fisica/gravitacao.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
 // Ordem de exibição: por subárea (campo group de cada cena) —
-// Matemática · Números, Matemática · Álgebra, Matemática · Geometria
-// e Física. Veja docs/roteiro-lotes.md.
+// Matemática · Números, Álgebra e Geometria; Física · Mecânica e
+// Fluidos e energia. Veja docs/roteiro-lotes.md.
 export const SCENES = [
   fractionsScene, percentScene, powerScene,
   equationScene, affineScene, notableProductScene, ruleOfThreeScene,
   volumeScene, areaPerimeterScene, pythagorasScene, anglesScene,
   similarityScene, circleScene, trigScene,
+  velocityScene, vectorScene, newtonFrictionScene, inclineScene,
+  muvScene, projectileScene, workPowerScene, momentumScene,
+  gravityScene, leverScene,
   pressureScene, energyScene, densityScene, buoyancyScene,
-  leverScene, velocityScene,
 ];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.

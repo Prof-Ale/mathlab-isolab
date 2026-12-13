@@ -23,7 +23,7 @@ export const velocityScene = {
   contract: "mathlab.iso/1",
   id: "fisica-velocidade",
   area: "Física",
-  group: "Física",
+  group: "Mecânica",
   subject: "Cinemática",
   title: "Velocidade",
   subtitle: "velocidade média: Δs dividido por Δt",

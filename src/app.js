@@ -17,13 +17,14 @@ const state = {
   last: 0,
 };
 
-// Navegação por subáreas: Matemática se divide em Números, Álgebra e
-// Geometria; Física permanece um grupo só. Ordem fixa de exibição.
+// Navegação por subáreas: Matemática em Números, Álgebra e Geometria;
+// Física em Mecânica e Fluidos e energia. Ordem fixa de exibição.
 const TAB_GROUPS = [
   { area: "Matemática", group: "Números", label: "Matemática · Números" },
   { area: "Matemática", group: "Álgebra", label: "Matemática · Álgebra" },
   { area: "Matemática", group: "Geometria", label: "Matemática · Geometria" },
-  { area: "Física", group: "Física", label: "Física" },
+  { area: "Física", group: "Mecânica", label: "Física · Mecânica" },
+  { area: "Física", group: "Fluidos e energia", label: "Física · Fluidos e energia" },
 ];
 
 function buildTabs() {

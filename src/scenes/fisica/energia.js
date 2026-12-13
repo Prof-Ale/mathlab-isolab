@@ -58,7 +58,7 @@ export const energyScene = {
   contract: "mathlab.iso/1",
   id: "fisica-energia",
   area: "Física",
-  group: "Física",
+  group: "Fluidos e energia",
   subject: "Energia mecânica",
   title: "Energia",
   subtitle: "potencial virando cinética na rampa",

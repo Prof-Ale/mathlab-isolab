@@ -32,6 +32,13 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
 - Navegação por subáreas: Matemática · Números, Matemática · Álgebra,
   Matemática · Geometria e Física.
 
+### v0.5.0 — Física Mecânica (8 cenas, 28 no total)
+- Mecânica: Vetores e decomposição · Leis de Newton e atrito · Plano
+  inclinado · MUV e queda livre · Lançamento oblíquo · Trabalho e
+  potência · Quantidade de movimento e colisão inelástica · Gravitação
+  (razões relativas, `F ∝ 1/r²`).
+- Navegação: Física · Mecânica e Física · Fluidos e energia.
+
 ## Próximos lotes (ordem do Alê)
 
 ### Matemática — temas restantes candidatos
@@ -42,13 +49,9 @@ Para lotes futuros de Matemática (seleção final do Alê):
   ângulos internos); sólidos (prismas, cilindro, cone, esfera: área e
   volume); planificações; coordenadas cartesianas e distância entre pontos.
 
-### Depois — Física: Mecânica
-Temas recorrentes candidatos:
-- Vetores e decomposição de forças; leis de Newton (resultante, atrito);
-  plano inclinado; movimento uniformemente variado e queda livre;
-  lançamento horizontal/oblíquo; trabalho e potência; quantidade de
-  movimento e colisões; gravitação (órbitas, lei de Kepler em maquete);
-  estática (torque já entregue na v0.3; centro de massa).
+### Física Mecânica — temas restantes candidatos
+- Lançamento horizontal; colisões elásticas; centro de massa;
+  gravitação (órbitas e leis de Kepler em maquete); movimento circular.
 
 ### Depois — Física: Óptica
 Temas recorrentes candidatos:

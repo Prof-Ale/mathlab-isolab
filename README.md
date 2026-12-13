@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.4.0 (20 cenas em lotes)
+## Cenas da v0.5.0 (28 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -32,12 +32,20 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Matemática · Geometria | **Semelhança** | Dois triângulos; razão `k` ajustável; perímetro ×k e área ×k² |
 | Matemática · Geometria | **Circunferência e círculo** | Disco isométrico; raio ajustável; `C = 2πr` e `A = πr²` com π ≈ 3,14 |
 | Matemática · Geometria | **Trigonometria** | Triângulo retângulo; ângulo e hipotenusa ajustáveis; seno, cosseno e tangente como razões |
-| Física | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
-| Física | **Energia** | Carrinho descendo rampa sem atrito; massa e altura ajustáveis; `Ep = mgh`, `Ec = ½mv²`, `v = √(2gh)` em J e m/s |
-| Física | **Densidade** | Massa e volume ajustáveis; `d = m/V` em g/cm³ e flutua/afunda vs. água |
-| Física | **Empuxo** | Bloco mergulhando no tanque; volume deslocado e massa ajustáveis; `E = ρ·V·g` e peso aparente |
-| Física | **Alavanca** | Gangorra isométrica; massas e distâncias ajustáveis; equilíbrio `m₁d₁ = m₂d₂` |
-| Física | **Velocidade** | Pista com marcos; distância e tempo ajustáveis; `v = Δs/Δt` em m/s e km/h (×3,6) |
+| Física · Mecânica | **Vetores** | Painel frontal com ângulo verdadeiro; força e ângulo ajustáveis; `Fx = F·cosθ`, `Fy = F·senθ` |
+| Física · Mecânica | **Newton e atrito** | Bloco empurrado; massa, força e μ ajustáveis; parado se `F ≤ μN`, senão `a = (F − μN)/m` |
+| Física · Mecânica | **Plano inclinado** | Cunha com θ verdadeiro; decomposição do peso; sem atrito, `a = g·senθ` |
+| Física · Mecânica | **MUV e queda livre** | Torre com posições em tempos iguais espaçando; `v = v0 + at`, `Δs = v0·t + at²/2` |
+| Física · Mecânica | **Lançamento oblíquo** | Parábola em painel frontal; `v0` e θ ajustáveis; alcance, altura máxima e tempo de voo |
+| Física · Mecânica | **Trabalho e potência** | Bloco empurrado com cota e cronômetro; `τ = F·d`, `P = τ/t` |
+| Física · Mecânica | **Quantidade de movimento** | Dois carrinhos que grudam; `Q` conservado, velocidade final comum |
+| Física · Mecânica | **Gravitação** | Planeta e satélite em anéis de distância; `F ∝ 1/r²` em razões relativas |
+| Física · Fluidos e energia | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
+| Física · Fluidos e energia | **Energia** | Carrinho descendo rampa sem atrito; massa e altura ajustáveis; `Ep = mgh`, `Ec = ½mv²`, `v = √(2gh)` em J e m/s |
+| Física · Fluidos e energia | **Densidade** | Massa e volume ajustáveis; `d = m/V` em g/cm³ e flutua/afunda vs. água |
+| Física · Fluidos e energia | **Empuxo** | Bloco mergulhando no tanque; volume deslocado e massa ajustáveis; `E = ρ·V·g` e peso aparente |
+| Física · Mecânica | **Alavanca** | Gangorra isométrica; massas e distâncias ajustáveis; equilíbrio `m₁d₁ = m₂d₂` |
+| Física · Mecânica | **Velocidade** | Pista com marcos; distância e tempo ajustáveis; `v = Δs/Δt` em m/s e km/h (×3,6) |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -90,8 +98,9 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.1 — Fundação:** motor modular, Volume + Pressão, testes, CI.
 - **v0.2 — Segunda dupla:** Frações equivalentes + Energia na rampa, navegação agrupada por área, correção da faixa segura do título.
 - **v0.3 — Lote de 8 cenas**: Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
-- **v0.4 — Álgebra + Geometria** (esta versão): Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
-- **Depois:** Física Mecânica, Óptica e Eletricidade, em lotes.
+- **v0.4 — Álgebra + Geometria**: Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
+- **v0.5 — Física Mecânica** (esta versão): Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
+- **Depois:** Física Óptica e Eletricidade, em lotes.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença

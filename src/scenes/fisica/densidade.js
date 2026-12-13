@@ -48,7 +48,7 @@ export const densityScene = {
   contract: "mathlab.iso/1",
   id: "fisica-densidade",
   area: "Física",
-  group: "Física",
+  group: "Fluidos e energia",
   subject: "Propriedades da matéria",
   title: "Densidade",
   subtitle: "massa por volume: flutua ou afunda?",

@@ -17,7 +17,7 @@ export const pressureScene = {
   contract: "mathlab.iso/1",
   id: "fisica-pressao",
   area: "Física",
-  group: "Física",
+  group: "Fluidos e energia",
   subject: "Hidrostática",
   title: "Pressão",
   subtitle: "quanto mais fundo, maior a coluna de água",

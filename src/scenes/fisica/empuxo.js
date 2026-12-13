@@ -39,7 +39,7 @@ export const buoyancyScene = {
   contract: "mathlab.iso/1",
   id: "fisica-empuxo",
   area: "Física",
-  group: "Física",
+  group: "Fluidos e energia",
   subject: "Mecânica dos fluidos",
   title: "Empuxo",
   subtitle: "a água empurra o bloco para cima",

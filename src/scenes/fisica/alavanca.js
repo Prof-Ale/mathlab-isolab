@@ -33,7 +33,7 @@ export const leverScene = {
   contract: "mathlab.iso/1",
   id: "fisica-alavanca",
   area: "Física",
-  group: "Física",
+  group: "Mecânica",
   subject: "Mecânica",
   title: "Alavanca",
   subtitle: "torque dos dois lados da gangorra",

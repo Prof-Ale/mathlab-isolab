@@ -23,6 +23,14 @@ import { computeParallelAngles } from "../src/scenes/matematica/angulos.js";
 import { computeSimilarity } from "../src/scenes/matematica/semelhanca.js";
 import { computeCircle, PI_APPROX } from "../src/scenes/matematica/circunferencia.js";
 import { computeTrig } from "../src/scenes/matematica/trigonometria.js";
+import { computeVector } from "../src/scenes/fisica/vetores.js";
+import { computeNewton, G as G_NEWTON } from "../src/scenes/fisica/newton-atrito.js";
+import { computeIncline, G as G_INCLINE } from "../src/scenes/fisica/plano-inclinado.js";
+import { computeMuv, G as G_MUV } from "../src/scenes/fisica/muv-queda-livre.js";
+import { computeProjectile, G as G_PROJ } from "../src/scenes/fisica/lancamento-obliquo.js";
+import { computeWorkPower } from "../src/scenes/fisica/trabalho-potencia.js";
+import { computeMomentum } from "../src/scenes/fisica/quantidade-movimento.js";
+import { computeGravityRatio } from "../src/scenes/fisica/gravitacao.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -46,7 +54,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 20);
+  assert.equal(SCENES.length, 28);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -314,4 +322,106 @@ test("trigonometria: sen/cos/tg como razões no triângulo retângulo", () => {
   assert.ok(Math.abs(computeTrig(60, 8).cosine - 0.5) < 1e-12);
   // Pitágoras nos catetos calculados.
   assert.ok(Math.abs(t30.opposite ** 2 + t30.adjacent ** 2 - 100) < 1e-9);
+});
+
+test("vetores: Fx = F·cosθ e Fy = F·senθ (10 N a 60° → Fx = 5,0 N)", () => {
+  const v = computeVector(10, 60);
+  assert.ok(Math.abs(v.fx - 5) < 1e-9);
+  assert.ok(Math.abs(v.fy - 8.6602540378) < 1e-9);
+  assert.ok(Math.abs(v.magnitude - 10) < 1e-12);
+  assert.ok(Math.abs(computeVector(10, 0).fy) < 1e-12);
+  assert.ok(Math.abs(computeVector(10, 90).fx) < 1e-9);
+  assert.ok(Math.abs(computeVector(20, 45).fx - computeVector(20, 45).fy) < 1e-12);
+  // Recompor: √(Fx² + Fy²) = F para qualquer ângulo.
+  for (const a of [0, 15, 30, 45, 60, 75, 90]) {
+    const c = computeVector(14, a);
+    assert.ok(Math.abs(Math.hypot(c.fx, c.fy) - 14) < 1e-9, `θ=${a}`);
+  }
+});
+
+test("Newton e atrito: parado se F ≤ μN; senão a = (F − μN)/m", () => {
+  assert.equal(G_NEWTON, 9.8);
+  const anda = computeNewton(5, 40, 0.4);
+  assert.ok(Math.abs(anda.weightN - 49) < 1e-9);
+  assert.ok(Math.abs(anda.normalN - 49) < 1e-9);
+  assert.ok(Math.abs(anda.frictionMaxN - 19.6) < 1e-9);
+  assert.ok(Math.abs(anda.netN - 20.4) < 1e-9);
+  assert.ok(Math.abs(anda.accelMs2 - 4.08) < 1e-9);
+  assert.equal(anda.moving, true);
+  const parado = computeNewton(5, 10, 0.4);
+  assert.equal(parado.moving, false);
+  assert.ok(Math.abs(parado.frictionN - 10) < 1e-9);
+  assert.equal(parado.netN, 0);
+  assert.equal(parado.accelMs2, 0);
+  // No limite exato F = μN continua parado; sem atrito, a = F/m.
+  assert.equal(computeNewton(5, 19.6, 0.4).moving, false);
+  assert.ok(Math.abs(computeNewton(2, 10, 0).accelMs2 - 5) < 1e-12);
+});
+
+test("plano inclinado sem atrito: a = g·senθ (θ=30° → 4,9 m/s²)", () => {
+  assert.equal(G_INCLINE, 9.8);
+  const p = computeIncline(4, 30);
+  assert.ok(Math.abs(p.weightN - 39.2) < 1e-9);
+  assert.ok(Math.abs(p.parallelN - 19.6) < 1e-9);
+  assert.ok(Math.abs(p.perpendicularN - 39.2 * Math.cos(Math.PI / 6)) < 1e-9);
+  assert.ok(Math.abs(p.normalN - p.perpendicularN) < 1e-12);
+  assert.ok(Math.abs(p.accelMs2 - 4.9) < 1e-9);
+  // Aceleração independe da massa; componentes recompõem o peso.
+  assert.ok(Math.abs(computeIncline(10, 30).accelMs2 - 4.9) < 1e-9);
+  assert.ok(Math.abs(Math.hypot(p.parallelN, p.perpendicularN) - 39.2) < 1e-9);
+});
+
+test("MUV e queda livre: v = v0 + at, Δs = v0·t + at²/2", () => {
+  assert.equal(G_MUV, 9.8);
+  const queda = computeMuv(0, 9.8, 3);
+  assert.ok(Math.abs(queda.speedMs - 29.4) < 1e-9);
+  assert.ok(Math.abs(queda.displacementM - 44.1) < 1e-9);
+  const comV0 = computeMuv(5, 2, 4);
+  assert.ok(Math.abs(comV0.speedMs - 13) < 1e-12);
+  assert.ok(Math.abs(comV0.displacementM - 36) < 1e-12);
+  // Sem aceleração, volta ao movimento uniforme.
+  assert.ok(Math.abs(computeMuv(7, 0, 3).displacementM - 21) < 1e-12);
+});
+
+test("lançamento oblíquo: R = v0²·sen(2θ)/g, H = vy²/(2g), T = 2vy/g", () => {
+  assert.equal(G_PROJ, 9.8);
+  const l = computeProjectile(20, 45);
+  assert.ok(Math.abs(l.rangeM - 400 / 9.8) < 1e-9);
+  assert.ok(Math.abs(l.rangeM - 40.8) < 0.05);
+  assert.ok(Math.abs(l.maxHeightM - 10.2) < 0.05);
+  assert.ok(Math.abs(l.flightTimeS - 2.9) < 0.05);
+  assert.ok(Math.abs(l.vx - l.vy) < 1e-12);
+  // Ângulos complementares têm o mesmo alcance; 45° é o máximo.
+  assert.ok(Math.abs(computeProjectile(20, 30).rangeM -
+    computeProjectile(20, 60).rangeM) < 1e-9);
+  assert.ok(computeProjectile(20, 45).rangeM > computeProjectile(20, 30).rangeM);
+});
+
+test("trabalho e potência: τ = F·d e P = τ/t (50 N × 4 m = 200 J)", () => {
+  assert.deepEqual(computeWorkPower(50, 4, 5), { workJ: 200, powerW: 40 });
+  assert.deepEqual(computeWorkPower(100, 10, 1), { workJ: 1000, powerW: 1000 });
+  // Mesmo trabalho em metade do tempo: potência dobra.
+  assert.equal(computeWorkPower(50, 4, 2.5).powerW, 80);
+  assert.ok(Math.abs(computeWorkPower(10, 1, 20).powerW - 0.5) < 1e-12);
+});
+
+test("quantidade de movimento: Q conservado na colisão inelástica", () => {
+  const c = computeMomentum(2, 6, 4, 0);
+  assert.equal(c.q1, 12);
+  assert.equal(c.q2, 0);
+  assert.equal(c.qTotal, 12);
+  assert.equal(c.finalSpeedMs, 2);
+  // Q depois = (m1+m2)·v' = Q antes, também com os dois em movimento.
+  const dois = computeMomentum(3, 8, 1, 4);
+  assert.equal(dois.qTotal, 28);
+  assert.equal(dois.finalSpeedMs, 7);
+  assert.ok(Math.abs((3 + 1) * dois.finalSpeedMs - dois.qTotal) < 1e-12);
+});
+
+test("gravitação: F ∝ 1/r² em razões relativas (dobrar r → F/4)", () => {
+  assert.equal(computeGravityRatio(1).forceRatio, 1);
+  assert.equal(computeGravityRatio(2).forceRatio, 0.25);
+  assert.ok(Math.abs(computeGravityRatio(3).forceRatio - 1 / 9) < 1e-12);
+  assert.ok(Math.abs(computeGravityRatio(4).forceRatio - 1 / 16) < 1e-12);
+  assert.equal(computeGravityRatio(2).distanceRatio, 2);
 });

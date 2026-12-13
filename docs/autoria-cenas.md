@@ -49,12 +49,14 @@ de projeção, e fica disponível para todas as cenas.
 
 O crescimento é em lotes, na ordem do Professor Alê — veja
 [roteiro-lotes.md](roteiro-lotes.md) para os lotes entregues, os próximos
-(depois Física Mecânica, Óptica, Eletricidade) e
+(depois Física Óptica, Eletricidade) e
 o critério de entrada de uma cena.
 
-- Já publicadas (v0.4.0, 20 cenas): Volume, Frações equivalentes, Área e
+- Já publicadas (v0.5.0, 28 cenas): Volume, Frações equivalentes, Área e
   perímetro, Pitágoras, Porcentagem, Potenciação, Equação do 1º grau,
   Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas,
   Semelhança, Circunferência e círculo, Trigonometria (Matemática);
-  Pressão, Energia na rampa, Densidade, Empuxo, Alavanca, Velocidade
-  média (Física).
+  Velocidade média, Vetores, Newton e atrito, Plano inclinado, MUV e
+  queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de
+  movimento, Gravitação, Alavanca (Física · Mecânica); Pressão, Energia
+  na rampa, Densidade, Empuxo (Física · Fluidos e energia).
