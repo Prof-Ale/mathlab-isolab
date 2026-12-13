@@ -1,0 +1,82 @@
+<p align="center">
+  <img src="assets/brand/logotipo.svg" alt="MathLab — Matemática em Investigação" width="420">
+</p>
+
+# MathLab IsoLab
+
+Infográficos isométricos animados de **Matemática** e **Física**: uma maquete
+em blocos de cor sobre um tabuleiro, com etiquetas, números construídos
+visualmente e explicação em 4 passos.
+
+**Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
+
+## Cenas da v0.1.0
+
+| Área | Cena | O que mostra |
+|---|---|---|
+| Matemática | **Volume** | Cubos unitários em camadas; dimensões ajustáveis; `V = a × b × c` em u³ |
+| Física | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
+
+Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
+parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
+navegação por teclado, respeito a `prefers-reduced-motion`, layout responsivo
+e exportação do quadro em PNG.
+
+## Como rodar localmente
+
+Sem dependências e sem build. Sirva a pasta com qualquer servidor estático:
+
+```bash
+npm run serve        # python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+> Abrir o `index.html` direto do disco (`file://`) não funciona porque o
+> navegador bloqueia módulos ES locais; use o servidor acima ou o GitHub Pages.
+
+Testes (Node ≥ 20, sem instalar nada):
+
+```bash
+npm test
+```
+
+## Arquitetura
+
+```text
+index.html                  página (identidade azul-marinho/dourado)
+assets/css/app.css          estilos
+assets/brand/               logos oficiais MathLab (SVG otimizado)
+src/iso-engine.js           motor isométrico Canvas 2D (projeção 30°, três tons)
+src/player.js               lógica pura dos 4 passos
+src/app.js                  liga motor, player e cenas à página
+src/scenes/manifest.js      registro de cenas + validador do contrato
+src/scenes/matematica/      cenas de Matemática
+src/scenes/fisica/          cenas de Física
+schema/                     JSON Schema do contrato mathlab.iso/1
+docs/                       contrato, guia de autoria, decisões técnicas
+tests/                      node:test — projeção, fórmulas, contrato, sem URLs externas
+```
+
+**Assunto novo não exige reescrever o motor:** cada cena é um módulo que segue
+o contrato [`mathlab.iso/1`](docs/contrato-mathlab-iso-1.md) + uma entrada no
+manifesto. Veja [como pedir e criar um assunto novo](docs/autoria-cenas.md).
+
+## Roteiro
+
+- **v0.1 — Fundação** (esta versão): motor modular, Volume + Pressão, testes, CI.
+- **v0.2 — Segunda dupla:** frações em blocos (Matemática) e energia numa rampa (Física).
+- **v0.3 — Autoria e exportação:** validador de cenas, quadro final para imprimir, estudo de vídeo.
+- **v1.0 — Integração** ao MathLab Aulas Visuais, por contrato e com autorização editorial.
+
+## Créditos e licença
+
+Gramática visual inspirada no projeto **Isometric Infographic**, de
+**Lemomo (LemoLab)**, licença CC-BY-NC-4.0
+(<https://github.com/lemomo-ai/lemo-opuscar>). Motor, paleta, cenas e textos
+deste repositório são originais do MathLab; nenhum código ou arquivo do
+projeto original foi copiado ou instalado.
+
+- **Código:** licença [MIT](LICENSE).
+- **Marca e logos MathLab:** todos os direitos reservados ao MathLab Educação;
+  a licença MIT **não** cobre a marca, os logos em `assets/brand/` nem o nome
+  MathLab. Veja [NOTICE.md](NOTICE.md).
