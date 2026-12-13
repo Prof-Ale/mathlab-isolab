@@ -70,6 +70,7 @@ export const pressureScene = {
     const { h } = params;
     const { totalKpa } = computePressure(h);
     r.title("PRESSÃO NO TANQUE", "quanto mais fundo, maior a coluna de água");
+    r.fit(-6.1, 4.4, 6.6);
     r.board(8.2, 6.4, "#d8e2df");
     r.box(-2.55, -1.75, 0, 5.1, 3.5, 0.16, "#8fa6ad");
     r.box(-2.35, -1.55, 0.16, 4.7, 3.1, 3.0, "#2f7fc4", 0.96);
@@ -100,7 +101,7 @@ export const pressureScene = {
     const sp = r.P(sx, sy, sz), surface = r.P(sx, sy, 3.16);
     r.line([surface[0], surface[1] - 54], sp, "#0a2342", 2.2);
     r.box(sx - 0.55, sy - 0.15, 3.55, 1.1, 0.3, 0.48, "#0a2342");
-    r.text("sensor", r.P(sx, sy, 4.03)[0], r.P(sx, sy, 4.03)[1] - 8, 12, "center", 850, "#ffffff");
+    r.textPlain("sensor", r.P(sx, sy, 4.03)[0], r.P(sx, sy, 4.03)[1] - 8, 12, "center", 850, "#ffffff");
 
     if (progress > 0.42) {
       const len = 18 + sensorDepth * 9;
@@ -116,7 +117,7 @@ export const pressureScene = {
 
     r.pin(-2.35, -0.4, 3.16, "superfície · p₀", -104, -42, "right");
     if (progress > 0.35) {
-      const bx = sp[0] + 92;
+      const bx = Math.min(sp[0] + 92, r.width - 108);
       r.line([bx, surface[1]], [bx, sp[1]], "#0a2342", 2);
       r.line([bx - 7, surface[1]], [bx + 7, surface[1]], "#0a2342", 2);
       r.line([bx - 7, sp[1]], [bx + 7, sp[1]], "#0a2342", 2);

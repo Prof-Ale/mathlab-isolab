@@ -27,12 +27,11 @@ export const volumeScene = {
     { id: "camadas", title: "Empilhando camadas" },
     { id: "formula", title: "A fórmula nasce da contagem" },
   ],
-  legend: [
-    { color: "#159a8c", label: "camada 1" },
-    { color: "#e9b44c", label: "camada 2" },
-    { color: "#ef6f5c", label: "camada 3" },
-    { color: "#2f7fc4", label: "camada 4" },
-  ],
+  legend: LAYER_COLORS.map((color, i) => ({ color, label: `camada ${i + 1}` })),
+  legendFor(params) {
+    return LAYER_COLORS.slice(0, params.c)
+      .map((color, i) => ({ color, label: `camada ${i + 1}` }));
+  },
   stepContent(params, i) {
     const { a, b, c } = params;
     const { base, total } = computeVolume(a, b, c);
@@ -68,6 +67,7 @@ export const volumeScene = {
     const { a, b, c } = params;
     const { total } = computeVolume(a, b, c);
     r.title("VOLUME EM CUBOS", "cada cubo vale 1 unidade cúbica");
+    r.fit(-(a + b) / 4 - c - 0.4, (a + b + 5) / 4 + 0.7, (a + b + 5) * 0.45);
     r.board(a + 2.5, b + 2.5);
     r.box(-a / 2, -b / 2, 0, a, b, 0.09, "#f3e2ba");
     const visible = easeOutCubic(clamp((progress - 0.05) / 0.82, 0, 1)) * total;

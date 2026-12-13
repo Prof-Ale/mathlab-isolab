@@ -31,6 +31,9 @@ export function fmt(n, digits = 1) {
 export function createIsoRenderer(canvas) {
   const ctx = canvas.getContext("2d");
   let W = 900, H = 560, K = 54, OX = 450, OY = 150;
+  let pendingTitle = null;
+  // Faixa reservada no topo do canvas: nenhum desenho da cena entra nela.
+  const titleSafe = () => (W < 560 ? 80 : 92);
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -40,9 +43,9 @@ export function createIsoRenderer(canvas) {
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    K = Math.min(W / 12.2, H / 8.7);
+    K = Math.min(W / 15, (H - titleSafe() - 52) / 11);
     OX = W / 2;
-    OY = H * 0.24;
+    OY = titleSafe() + K * 6.3;
   }
 
   const P = (x, y, z = 0) => projectPoint(x, y, z, K, OX, OY);
@@ -75,9 +78,9 @@ export function createIsoRenderer(canvas) {
 
   function board(w, d, color = "#e8d9b8") {
     ctx.save();
-    ctx.fillStyle = "rgba(10,35,66,.16)";
+    ctx.fillStyle = "rgba(10,35,66,.12)";
     ctx.beginPath();
-    ctx.ellipse(OX, OY + (w + d) * 0.25 * K + 34, K * 4.6, K * 0.62, 0, 0, Math.PI * 2);
+    ctx.ellipse(OX, OY + (w + d) * 0.25 * K + 16, K * 4.2, K * 0.42, 0, 0, Math.PI * 2);
     ctx.fill(); ctx.restore();
     box(-w / 2, -d / 2, -0.58, w, d, 0.58, color);
     ctx.fillStyle = "rgba(10,35,66,.16)";
@@ -100,7 +103,13 @@ export function createIsoRenderer(canvas) {
 
   /** Etiqueta com pino: ponto no mundo → linha-guia → texto. */
   function pin(x, y, z, label, dx, dy, align = "left") {
-    const a = P(x, y, z), b = [a[0] + dx, a[1] + dy];
+    const a = P(x, y, z);
+    const scale = W < 560 ? 0.52 : 1; // etiquetas cabem no mobile
+    const margin = W < 560 ? 122 : 150;
+    const bx = align === "right"
+      ? clamp(a[0] + dx * scale, margin, W - 16)
+      : clamp(a[0] + dx * scale, 16, W - margin);
+    const b = [bx, a[1] + dy * scale];
     line(a, [b[0], a[1]], "rgba(10,35,66,.72)", 1.7);
     line([b[0], a[1]], b, "rgba(10,35,66,.72)", 1.7);
     ctx.beginPath(); ctx.arc(a[0], a[1], 4.5, 0, Math.PI * 2);
@@ -109,9 +118,40 @@ export function createIsoRenderer(canvas) {
     text(label, b[0] + (align === "left" ? 7 : -7), b[1], W < 560 ? 12 : 15, align);
   }
 
-  function title(str, sub) {
-    text(str, 28, 34, W < 560 ? 20 : 28, "left", 900);
-    text(sub, 28, 63, W < 560 ? 12 : 14, "left", 650, "#5b6b7a");
+  /** Texto sem halo, para sobre fundos escuros (medidores, caixas). */
+  function textPlain(str, x, y, size = 14, align = "center", weight = 850, color = "#ffffff") {
+    ctx.save();
+    ctx.font = `${weight} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    ctx.textAlign = align; ctx.textBaseline = "middle";
+    ctx.fillStyle = color; ctx.fillText(str, x, y);
+    ctx.restore();
+  }
+
+  /** Enquadra a cena: top/bottom são os extremos verticais projetados
+   *  (em unidades, relativos à origem) e halfWidth a meia-largura projetada.
+   *  Garante cena inteira abaixo da faixa do título e acima da equação final. */
+  function fit(top, bottom, halfWidth) {
+    const topSafe = titleSafe(), bottomSafe = 52;
+    K = Math.min((W - 40) / (2 * halfWidth), (H - topSafe - bottomSafe) / (bottom - top));
+    OX = W / 2;
+    OY = topSafe - top * K;
+  }
+
+  /** Título diferido: registrado aqui, desenhado por flushTitle() depois
+   *  de toda a cena — nunca fica embaixo de blocos ou etiquetas. */
+  function title(str, sub) { pendingTitle = [str, sub]; }
+
+  function flushTitle() {
+    if (!pendingTitle) return;
+    const [str, sub] = pendingTitle;
+    pendingTitle = null;
+    // Fundo da faixa segura, para o título ler sobre qualquer resíduo.
+    ctx.save();
+    ctx.fillStyle = "rgba(251,246,233,.94)";
+    ctx.fillRect(0, 0, W, titleSafe());
+    ctx.restore();
+    text(str, 24, W < 560 ? 28 : 34, W < 560 ? 19 : 28, "left", 900);
+    text(sub, 24, W < 560 ? 54 : 64, W < 560 ? 11.5 : 14, "left", 650, "#5b6b7a");
   }
 
   function circle(cx, cy, r, fill, stroke, width = 2) {
@@ -121,12 +161,13 @@ export function createIsoRenderer(canvas) {
   }
 
   function begin(bg = "#fbf6e9") {
+    pendingTitle = null;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   }
 
   return {
-    canvas, ctx, resize, begin, P, poly, line, box, board, text, pin, title, circle,
+    canvas, ctx, resize, begin, fit, titleSafe, P, poly, line, box, board, text, textPlain, pin, title, flushTitle, circle,
     get width() { return W; }, get height() { return H; }, get scale() { return K; },
   };
 }

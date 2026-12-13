@@ -106,18 +106,20 @@ export const fractionsScene = {
     const { a, b, k } = normalizeFractionParams(params);
     const f = computeFraction(a, b, k);
     r.title("FRAÇÕES EQUIVALENTES", "a mesma área, contada em partes menores");
+    r.fit(-4.4, 5.0, 7.5);
     r.board(11.4, 5.6);
 
     const divide = easeOutCubic(clamp((progress - 0.14) / 0.24, 0, 1));
     const paint = easeOutCubic(clamp((progress - 0.38) / 0.34, 0, 1));
     const equiv = easeOutCubic(clamp((progress - 0.72) / 0.28, 0, 1));
 
-    // Placa original (esquerda). Antes da divisão, é um inteiro só.
+    // Placa original: centrada no início, desliza p/ esquerda na comparação.
+    const xOrig = -2.2 - equiv * 2.7;
     if (divide < 1) {
-      r.box(-4.9, -1.1, 0, 4.4, 2.2, 0.26, PLATE);
-      r.box(-4.9, -1.1, 0.26, 4.4, 2.2, 0.1, UNPAINTED, 1 - divide);
+      r.box(xOrig, -1.1, 0, 4.4, 2.2, 0.26, PLATE);
+      r.box(xOrig, -1.1, 0.26, 4.4, 2.2, 0.1, UNPAINTED, 1 - divide);
     }
-    if (divide > 0) drawPlate(r, -4.9, b, a, paint, 1);
+    if (divide > 0) drawPlate(r, xOrig, b, a, paint, 1);
 
     // Placa equivalente (direita): desliza para o lugar no último passo.
     if (equiv > 0) {
@@ -125,11 +127,11 @@ export const fractionsScene = {
       drawPlate(r, 0.5 + slide, f.equivalentDenominator, f.equivalentNumerator, 1, k);
     }
 
-    if (progress < 0.3) r.pin(-2.7, 0, 0.4, "inteiro = 1", -70, -58, "right");
+    if (progress < 0.3) r.pin(0, 0, 0.4, "inteiro = 1", -70, -88, "right");
     if (progress > 0.3 && progress < 0.62)
-      r.pin(-4.9 + 4.4 / b / 2, -1.1, 0.4, `1/${b}`, -76, -52, "right");
+      r.pin(xOrig + 4.4 / b / 2, -1.1, 0.4, `1/${b}`, -76, -52, "right");
     if (progress > 0.58)
-      r.pin(-4.9 + (a / b) * 2.2, 1.1, 0.45, `${a}/${b}`, -64, 46, "right");
+      r.pin(xOrig + (a / b) * 2.2, 1.1, 0.45, `${a}/${b}`, -64, 46, "right");
     if (progress > 0.8)
       r.pin(0.5 + (f.equivalentNumerator / f.equivalentDenominator) * 2.2, 1.1, 0.45,
         `${f.equivalentNumerator}/${f.equivalentDenominator}`, 64, 46);

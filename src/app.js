@@ -91,7 +91,7 @@ function updatePanel() {
   $("stepCount").textContent = `${i + 1} / ${state.scene.steps.length}`;
   $("seek").value = Math.round(state.progress * 1000);
   $("live").textContent = `Passo ${i + 1} de ${state.scene.steps.length}: ${content.title}. ${content.text}`;
-  $("legend").innerHTML = state.scene.legend
+  $("legend").innerHTML = (state.scene.legendFor?.(state.params) ?? state.scene.legend)
     .map(l => `<span><i class="chip" style="background:${l.color}"></i>${l.label}</span>`)
     .join("");
   document.querySelectorAll(".step-chip").forEach((chip, j) =>
@@ -114,6 +114,7 @@ function buildStepChips() {
 function draw() {
   renderer.begin();
   state.scene.draw(renderer, state.params, state.progress);
+  renderer.flushTitle();
   updatePanel();
 }
 

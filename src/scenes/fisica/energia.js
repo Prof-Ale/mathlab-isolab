@@ -33,7 +33,7 @@ const EC_COLOR = "#e9a90c";
 function energyBars(r, potentialJ, kineticJ) {
   const total = Math.max(potentialJ + kineticJ, 1e-9);
   const w = r.width < 560 ? 128 : 168;
-  const x = r.width - w - 26, y = 92, barH = 20, gap = 34;
+  const x = r.width - w - 26, y = r.titleSafe() + 10, barH = 20, gap = 34;
   const rows = [
     ["Ep", potentialJ, EP_COLOR],
     ["Ec", kineticJ, EC_COLOR],
@@ -49,7 +49,7 @@ function energyBars(r, potentialJ, kineticJ) {
     r.ctx.strokeRect(x, by, w, barH);
     r.ctx.restore();
     r.text(label, x - 8, by + barH / 2, 14, "right", 900);
-    r.text(`${fmt(value, 0)} J`, x + w / 2, by + barH / 2, 13, "center", 850,
+    r.textPlain(`${fmt(value, 0)} J`, x + w / 2, by + barH / 2, 13, "center", 850,
       value / total > 0.42 ? "#ffffff" : "#0a2342");
   });
 }
@@ -113,6 +113,7 @@ export const energyScene = {
     const { m, h } = params;
     const e = computeEnergy(m, h);
     r.title("ENERGIA NA RAMPA", "potencial virando cinética, sem atrito");
+    r.fit(-6.4, 5.1, 7.7);
     r.board(11.4, 6.2, "#d8e2df");
 
     const xTop = -3.9, xBase = 2.1, y0 = -1.25, y1 = 1.25;
@@ -135,7 +136,7 @@ export const energyScene = {
     r.line([bx, topP[1]], [bx, baseP[1]], "#0a2342", 2);
     r.line([bx - 7, topP[1]], [bx + 7, topP[1]], "#0a2342", 2);
     r.line([bx - 7, baseP[1]], [bx + 7, baseP[1]], "#0a2342", 2);
-    r.text(`h = ${fmt(h)} m`, bx - 10, (topP[1] + baseP[1]) / 2, 15, "right", 900);
+    r.text(`h = ${fmt(h)} m`, Math.max(bx - 10, 88), (topP[1] + baseP[1]) / 2, 15, "right", 900);
 
     // Carrinho descendo (fração do caminho) e rolando no plano no fim.
     const f = easeOutCubic(clamp((progress - 0.1) / 0.68, 0, 1));

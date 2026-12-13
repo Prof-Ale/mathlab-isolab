@@ -16,6 +16,12 @@ Segunda dupla de cenas, sem reescrever o motor.
 - Notas de cena genéricas no painel de parâmetros (constantes/hipóteses).
 - Testes: 14/14 (4 novos — equivalência e normalização de frações,
   conservação e velocidade na energia; manifesto validado com 4 cenas).
+- Correção de renderização (defeito visto na v0.1.0 publicada): faixa segura
+  reservada para o título do canvas, enquadramento por cena (`fit`) com
+  escala/origem recalculadas, título desenhado por cima de toda a cena,
+  etiquetas contidas na tela no mobile e legenda de camadas do Volume
+  refletindo a altura escolhida. Verificado com capturas das 4 cenas
+  (inicial/final, desktop e mobile).
 
 ## v0.1.0 — 2026-12-12
 

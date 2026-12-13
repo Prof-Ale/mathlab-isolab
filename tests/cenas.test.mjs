@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { computeVolume } from "../src/scenes/matematica/volume.js";
+import { computeVolume, volumeScene } from "../src/scenes/matematica/volume.js";
 import { computePressure, RHO, G, P0_KPA } from "../src/scenes/fisica/pressao.js";
 import { computeFraction, normalizeFractionParams } from "../src/scenes/matematica/fracoes.js";
 import { computeEnergy, energyAt, G as G_ENERGIA } from "../src/scenes/fisica/energia.js";
@@ -118,4 +118,10 @@ test("energia: durante a descida Ep + Ec é constante", () => {
   const meio = energyAt(2, 5, 0.5);
   assert.ok(Math.abs(meio.potentialJ - 49) < 1e-9);
   assert.ok(Math.abs(meio.kineticJ - 49) < 1e-9);
+});
+
+test("volume: legenda lista só as camadas existentes", () => {
+  assert.equal(volumeScene.legendFor({ a: 4, b: 3, c: 3 }).length, 3);
+  assert.equal(volumeScene.legendFor({ a: 4, b: 3, c: 1 })[0].label, "camada 1");
+  assert.equal(volumeScene.legendFor({ a: 5, b: 4, c: 4 }).length, 4);
 });
