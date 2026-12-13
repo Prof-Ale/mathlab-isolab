@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.4.0 — 2026-12-13
+
+Lote Álgebra + Geometria: 8 cenas novas de Matemática (20 no total),
+mirando temas recorrentes de ENEM, vestibulares, concursos,
+vestibulinhos, SARESP, SAEB, OBMEP e PISA. Roteiro em
+`docs/roteiro-lotes.md`.
+
+- Álgebra/Equação do 1º grau: balança isométrica, `a`, `b`, `c`
+  ajustáveis; retirar `b` dos dois lados, dividir por `a`, igualdade
+  preservada (2x + 3 = 11 → x = 4).
+- Álgebra/Função afim: plano com reta, coeficientes `m` e `b` e ponto
+  `x` ajustáveis; `f(x) = mx + b`, intercepto, raiz e
+  crescimento/decrescimento.
+- Álgebra/Produtos notáveis: quadrado de lado `a+b` decomposto em
+  áreas; `(a+b)² = a² + 2ab + b²` com os dois retângulos `ab` visíveis.
+- Álgebra/Regra de três: proporção direta e inversa com contextos
+  declarados; multiplicação cruzada e conferência.
+- Geometria/Ângulos e paralelas: paralelas cortadas por transversal,
+  ângulo ajustável; correspondentes, alternos internos, opostos pelo
+  vértice e suplementares somando 180°.
+- Geometria/Semelhança: dois triângulos retângulos, razão `k`
+  ajustável; lados e perímetro ×k, área ×k².
+- Geometria/Circunferência e círculo: disco isométrico, raio
+  ajustável; `C = 2πr` e `A = πr²` com π ≈ 3,14 declarado.
+- Geometria/Trigonometria: triângulo retângulo, ângulo e hipotenusa
+  ajustáveis; seno, cosseno e tangente como razões (sen 30° = 0,5).
+- Navegação para 20 cenas por subáreas: Matemática · Números,
+  Matemática · Álgebra, Matemática · Geometria e Física (faixas
+  roláveis no mobile).
+- Testes: 31/31 (8 novos, um por cena; manifesto validado com 20 cenas).
+- Capturas de conferência das cenas novas (inicial/final, desktop e
+  mobile) com títulos livres de sobreposição.
+
 ## v0.3.0 — 2026-12-13
 
 Lote de 8 cenas novas (12 no total), mirando temas recorrentes de ENEM,

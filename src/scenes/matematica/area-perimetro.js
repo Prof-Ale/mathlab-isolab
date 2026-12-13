@@ -18,6 +18,7 @@ export const areaPerimeterScene = {
   contract: "mathlab.iso/1",
   id: "matematica-area-perimetro",
   area: "Matemática",
+  group: "Geometria",
   subject: "Geometria plana",
   title: "Área e perímetro",
   subtitle: "contar quadradinhos × medir o contorno",

@@ -13,6 +13,7 @@ export const volumeScene = {
   contract: "mathlab.iso/1",
   id: "matematica-volume",
   area: "Matemática",
+  group: "Geometria",
   subject: "Geometria",
   title: "Volume",
   subtitle: "contando cubos unitários",

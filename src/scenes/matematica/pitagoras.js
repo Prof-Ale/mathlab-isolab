@@ -29,6 +29,7 @@ export const pythagorasScene = {
   contract: "mathlab.iso/1",
   id: "matematica-pitagoras",
   area: "Matemática",
+  group: "Geometria",
   subject: "Geometria plana",
   title: "Pitágoras",
   subtitle: "o quadrado da hipotenusa é a soma dos outros dois",

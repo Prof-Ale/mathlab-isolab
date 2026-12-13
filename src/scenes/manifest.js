@@ -7,6 +7,14 @@ import { areaPerimeterScene } from "./matematica/area-perimetro.js";
 import { pythagorasScene } from "./matematica/pitagoras.js";
 import { percentScene } from "./matematica/porcentagem.js";
 import { powerScene } from "./matematica/potenciacao.js";
+import { equationScene } from "./matematica/equacao.js";
+import { affineScene } from "./matematica/funcao-afim.js";
+import { notableProductScene } from "./matematica/produtos-notaveis.js";
+import { ruleOfThreeScene } from "./matematica/regra-de-tres.js";
+import { anglesScene } from "./matematica/angulos.js";
+import { similarityScene } from "./matematica/semelhanca.js";
+import { circleScene } from "./matematica/circunferencia.js";
+import { trigScene } from "./matematica/trigonometria.js";
 import { pressureScene } from "./fisica/pressao.js";
 import { energyScene } from "./fisica/energia.js";
 import { densityScene } from "./fisica/densidade.js";
@@ -16,11 +24,14 @@ import { velocityScene } from "./fisica/velocidade.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
-// Ordem de exibição: agrupadas por área, na ordem dos lotes
-// (v0.1, v0.2, v0.3). Veja docs/roteiro-lotes.md.
+// Ordem de exibição: por subárea (campo group de cada cena) —
+// Matemática · Números, Matemática · Álgebra, Matemática · Geometria
+// e Física. Veja docs/roteiro-lotes.md.
 export const SCENES = [
-  volumeScene, fractionsScene, areaPerimeterScene, pythagorasScene,
-  percentScene, powerScene,
+  fractionsScene, percentScene, powerScene,
+  equationScene, affineScene, notableProductScene, ruleOfThreeScene,
+  volumeScene, areaPerimeterScene, pythagorasScene, anglesScene,
+  similarityScene, circleScene, trigScene,
   pressureScene, energyScene, densityScene, buoyancyScene,
   leverScene, velocityScene,
 ];
@@ -32,7 +43,7 @@ export function validateScene(scene) {
   const errors = [];
   if (!scene || typeof scene !== "object") return ["cena não é um objeto"];
   if (scene.contract !== CONTRACT) errors.push(`contract deve ser "${CONTRACT}"`);
-  for (const field of ["id", "area", "subject", "title", "subtitle"])
+  for (const field of ["id", "area", "group", "subject", "title", "subtitle"])
     if (typeof scene[field] !== "string" || !scene[field]) errors.push(`campo "${field}" ausente`);
   if (!Array.isArray(scene.parameters) || scene.parameters.length === 0)
     errors.push("parameters deve ser uma lista não vazia");

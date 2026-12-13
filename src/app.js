@@ -17,20 +17,30 @@ const state = {
   last: 0,
 };
 
+// Navegação por subáreas: Matemática se divide em Números, Álgebra e
+// Geometria; Física permanece um grupo só. Ordem fixa de exibição.
+const TAB_GROUPS = [
+  { area: "Matemática", group: "Números", label: "Matemática · Números" },
+  { area: "Matemática", group: "Álgebra", label: "Matemática · Álgebra" },
+  { area: "Matemática", group: "Geometria", label: "Matemática · Geometria" },
+  { area: "Física", group: "Física", label: "Física" },
+];
+
 function buildTabs() {
   const tabs = $("tabs");
   tabs.innerHTML = "";
-  const areas = [...new Set(SCENES.map(s => s.area))];
-  for (const area of areas) {
+  for (const { area, group: groupName, label: labelText } of TAB_GROUPS) {
+    const scenes = SCENES.filter(s => s.area === area && (s.group ?? s.area) === groupName);
+    if (!scenes.length) continue;
     const group = document.createElement("div");
     group.className = "tab-group";
     group.setAttribute("role", "group");
-    group.setAttribute("aria-label", `Cenas de ${area}`);
+    group.setAttribute("aria-label", `Cenas de ${labelText}`);
     const label = document.createElement("span");
     label.className = "tab-area";
-    label.textContent = area;
+    label.textContent = labelText;
     group.appendChild(label);
-    for (const scene of SCENES.filter(s => s.area === area)) {
+    for (const scene of scenes) {
       const btn = document.createElement("button");
       btn.className = "tab";
       btn.type = "button";

@@ -50,6 +50,7 @@ export const fractionsScene = {
   contract: "mathlab.iso/1",
   id: "matematica-fracoes",
   area: "Matemática",
+  group: "Números",
   subject: "Frações equivalentes",
   title: "Frações",
   subtitle: "a mesma área, contada em partes menores",

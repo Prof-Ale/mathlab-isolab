@@ -18,7 +18,7 @@ h1 .gold{color:var(--gold-2)}
 .subtitle{color:#d7e3f2;font-size:16.5px;max-width:640px;margin:0;line-height:1.55}
 .tabs{display:flex;flex-direction:column;gap:12px;margin:20px 0}
 .tab-group{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tab-area{flex:0 0 118px}
+.tab-area{flex:0 0 196px}
 .tab-area{font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:#b57f04}
 button{font:inherit;cursor:pointer}
 .tab{border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:11px 18px;font-weight:850}
@@ -61,7 +61,7 @@ footer img{width:34px;height:34px;border-radius:50%}
   .subtitle{margin:0 auto}
   .layout{grid-template-columns:1fr}
   canvas{aspect-ratio:4/3}
-  /* 12 cenas no mobile: cada área vira uma faixa rolável na horizontal. */
+  /* 20 cenas no mobile: cada subárea vira uma faixa rolável na horizontal. */
   .tab-group{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;
     scrollbar-width:thin;-webkit-overflow-scrolling:touch}
   .tab-area{flex:0 0 auto}

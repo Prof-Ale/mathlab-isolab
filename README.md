@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.3.0 (12 cenas em lotes)
+## Cenas da v0.4.0 (20 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -24,6 +24,14 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Matemática | **Pitágoras** | Quadrados sobre os lados do triângulo retângulo; catetos ajustáveis; `a² = b² + c²` |
 | Matemática | **Porcentagem** | Grade 10×10 de blocos; percentual e total ajustáveis; `p% = p/100` aplicado ao total |
 | Matemática | **Potenciação** | Base e expoente ajustáveis; quadrado e cubo de cubinhos; multiplicação repetida explícita |
+| Matemática · Álgebra | **Equação do 1º grau** | Balança isométrica; `a`, `b`, `c` ajustáveis; retirar `b` dos dois lados e dividir por `a` |
+| Matemática · Álgebra | **Função afim** | Plano com reta; coeficientes `m` e `b` e ponto `x` ajustáveis; `f(x) = mx + b`, raiz e intercepto |
+| Matemática · Álgebra | **Produtos notáveis** | Quadrado de lado `a+b` decomposto em áreas; `(a+b)² = a² + 2ab + b²` |
+| Matemática · Álgebra | **Regra de três** | Proporção direta e inversa; `a`, `b`, `c` ajustáveis; multiplicação cruzada |
+| Matemática · Geometria | **Ângulos e paralelas** | Paralelas cortadas por transversal; ângulo ajustável; correspondentes, alternos e suplementares |
+| Matemática · Geometria | **Semelhança** | Dois triângulos; razão `k` ajustável; perímetro ×k e área ×k² |
+| Matemática · Geometria | **Circunferência e círculo** | Disco isométrico; raio ajustável; `C = 2πr` e `A = πr²` com π ≈ 3,14 |
+| Matemática · Geometria | **Trigonometria** | Triângulo retângulo; ângulo e hipotenusa ajustáveis; seno, cosseno e tangente como razões |
 | Física | **Pressão** | Tanque em corte, sensor em profundidade ajustável; `p = p₀ + ρgh` em kPa |
 | Física | **Energia** | Carrinho descendo rampa sem atrito; massa e altura ajustáveis; `Ep = mgh`, `Ec = ½mv²`, `v = √(2gh)` em J e m/s |
 | Física | **Densidade** | Massa e volume ajustáveis; `d = m/V` em g/cm³ e flutua/afunda vs. água |
@@ -81,8 +89,8 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 
 - **v0.1 — Fundação:** motor modular, Volume + Pressão, testes, CI.
 - **v0.2 — Segunda dupla:** Frações equivalentes + Energia na rampa, navegação agrupada por área, correção da faixa segura do título.
-- **v0.3 — Lote de 8 cenas** (esta versão): Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
-- **v0.4 — Álgebra + Geometria** (próximo lote).
+- **v0.3 — Lote de 8 cenas**: Área e perímetro, Pitágoras, Porcentagem, Potenciação, Densidade, Empuxo, Alavanca e Velocidade média — 12 cenas no total.
+- **v0.4 — Álgebra + Geometria** (esta versão): Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
 - **Depois:** Física Mecânica, Óptica e Eletricidade, em lotes.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 

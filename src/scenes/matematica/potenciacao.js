@@ -37,6 +37,7 @@ export const powerScene = {
   contract: "mathlab.iso/1",
   id: "matematica-potenciacao",
   area: "Matemática",
+  group: "Números",
   subject: "Números e operações",
   title: "Potenciação",
   subtitle: "a base se repete na multiplicação",

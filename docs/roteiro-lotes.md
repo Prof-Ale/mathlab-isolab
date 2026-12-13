@@ -24,19 +24,23 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
   Potenciação.
 - Física: Densidade · Empuxo · Alavanca e torque · Velocidade média.
 
+### v0.4.0 — Álgebra + Geometria (8 cenas, 20 no total)
+- Álgebra: Equação do 1º grau como balança · Função afim · Produtos
+  notáveis como áreas · Regra de três (direta e inversa).
+- Geometria: Ângulos e retas paralelas · Semelhança de triângulos ·
+  Circunferência e círculo · Trigonometria no triângulo retângulo.
+- Navegação por subáreas: Matemática · Números, Matemática · Álgebra,
+  Matemática · Geometria e Física.
+
 ## Próximos lotes (ordem do Alê)
 
-### v0.4 — Álgebra + Geometria
-Temas recorrentes candidatos (seleção final do Alê):
-- Álgebra: equação do 1º grau como balança; sistemas de equações;
-  função afim (reta, coeficiente angular); função quadrática (parábola,
-  vértice, raízes); produtos notáveis como áreas; razão e proporção /
-  regra de três; sequências (PA e PG); juros simples e compostos.
-- Geometria: ângulos e retas paralelas; triângulos (semelhança, área);
-  circunferência e círculo (comprimento, área, setores); polígonos
-  (diagonais, ângulos internos); sólidos (prismas, cilindro, cone, esfera:
-  área e volume); planificações; coordenadas cartesianas e distância entre
-  pontos; trigonometria no triângulo retângulo (seno, cosseno, tangente).
+### Matemática — temas restantes candidatos
+Para lotes futuros de Matemática (seleção final do Alê):
+- Álgebra: sistemas de equações; função quadrática (parábola, vértice,
+  raízes); sequências (PA e PG); juros simples e compostos.
+- Geometria: triângulos (área); setores circulares; polígonos (diagonais,
+  ângulos internos); sólidos (prismas, cilindro, cone, esfera: área e
+  volume); planificações; coordenadas cartesianas e distância entre pontos.
 
 ### Depois — Física: Mecânica
 Temas recorrentes candidatos:

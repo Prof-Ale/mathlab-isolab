@@ -15,6 +15,14 @@ import { computeDensity } from "../src/scenes/fisica/densidade.js";
 import { computeBuoyancy, G as G_EMPUXO, RHO_WATER } from "../src/scenes/fisica/empuxo.js";
 import { computeLever } from "../src/scenes/fisica/alavanca.js";
 import { computeAverageSpeed } from "../src/scenes/fisica/velocidade.js";
+import { computeEquation, normalizeEquationParams } from "../src/scenes/matematica/equacao.js";
+import { computeAffine } from "../src/scenes/matematica/funcao-afim.js";
+import { computeSquareSum } from "../src/scenes/matematica/produtos-notaveis.js";
+import { computeRuleOfThree } from "../src/scenes/matematica/regra-de-tres.js";
+import { computeParallelAngles } from "../src/scenes/matematica/angulos.js";
+import { computeSimilarity } from "../src/scenes/matematica/semelhanca.js";
+import { computeCircle, PI_APPROX } from "../src/scenes/matematica/circunferencia.js";
+import { computeTrig } from "../src/scenes/matematica/trigonometria.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,7 +46,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 12);
+  assert.equal(SCENES.length, 20);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -221,4 +229,89 @@ test("velocidade média: v = Δs/Δt em m/s e km/h (×3,6)", () => {
   assert.ok(Math.abs(computeAverageSpeed(500, 50).speedKmh - 36) < 1e-9);
   assert.ok(Math.abs(computeAverageSpeed(50, 100).speedMs - 0.5) < 1e-12);
   assert.ok(Math.abs(computeAverageSpeed(50, 100).speedKmh - 1.8) < 1e-9);
+});
+
+test("equação do 1º grau: retirar b dos dois lados e dividir por a", () => {
+  assert.deepEqual(computeEquation(2, 3, 11), { afterSubtract: 8, x: 4 });
+  assert.deepEqual(computeEquation(3, 0, 12), { afterSubtract: 12, x: 4 });
+  assert.ok(Math.abs(computeEquation(4, 2, 11).x - 2.25) < 1e-12);
+  // Normalização mantém x ≥ 1 elevando c quando necessário.
+  assert.equal(normalizeEquationParams({ a: 4, b: 9, c: 5 }).c, 13);
+  assert.ok(computeEquation(4, 9, 13).x >= 1);
+});
+
+test("função afim: f(x) = mx + b, raiz e tendência", () => {
+  assert.equal(computeAffine(2, 1, 3).y, 7);
+  assert.equal(computeAffine(2, -4, 0).root, 2);
+  assert.equal(computeAffine(1, 1, 2).y, 3);
+  assert.equal(computeAffine(-1, 3, 3).root, 3);
+  assert.equal(computeAffine(0, 5, 2).root, null);
+  assert.equal(computeAffine(0, 5, 2).y, 5);
+  assert.equal(computeAffine(2, 0, 0).trend, "crescente");
+  assert.equal(computeAffine(-2, 0, 0).trend, "decrescente");
+  assert.equal(computeAffine(0, 0, 0).trend, "constante");
+});
+
+test("produtos notáveis: (a+b)² = a² + 2ab + b² como áreas", () => {
+  assert.deepEqual(computeSquareSum(3, 2),
+    { side: 5, a2: 9, ab2: 12, b2: 4, total: 25 });
+  const q = computeSquareSum(5, 4);
+  assert.equal(q.total, 81);
+  assert.equal(q.a2 + q.ab2 + q.b2, q.total);
+  assert.equal(computeSquareSum(2, 1).total, 9);
+});
+
+test("regra de três: direta b·c/a e inversa a·b/c", () => {
+  assert.equal(computeRuleOfThree(4, 6, 8).x, 12);
+  assert.equal(computeRuleOfThree(4, 6, 8, true).x, 3);
+  assert.equal(computeRuleOfThree(2, 10, 5).x, 25);
+  assert.equal(computeRuleOfThree(6, 4, 8, true).x, 3);
+  assert.ok(Math.abs(computeRuleOfThree(3, 7, 5).x - 35 / 3) < 1e-12);
+});
+
+test("ângulos e paralelas: só dois valores, θ e 180° − θ", () => {
+  assert.deepEqual(computeParallelAngles(60),
+    { theta: 60, supplement: 120, corresponding: 60, alternate: 60, vertical: 60 });
+  assert.equal(computeParallelAngles(90).supplement, 90);
+  assert.equal(computeParallelAngles(150).supplement, 30);
+  assert.equal(computeParallelAngles(35).theta + computeParallelAngles(35).supplement, 180);
+});
+
+test("semelhança: lados e perímetro ×k, área ×k²", () => {
+  const s = computeSimilarity(4, 3, 2);
+  assert.equal(s.hyp, 5);
+  assert.equal(s.perimeter, 12);
+  assert.equal(s.scaledBase, 8);
+  assert.equal(s.scaledHeight, 6);
+  assert.equal(s.scaledHyp, 10);
+  assert.equal(s.scaledPerimeter, 24);
+  assert.equal(s.area, 6);
+  assert.equal(s.scaledArea, 24);
+  const meio = computeSimilarity(6, 4, 0.5);
+  assert.ok(Math.abs(meio.scaledPerimeter - meio.perimeter * 0.5) < 1e-12);
+  assert.ok(Math.abs(meio.scaledArea - meio.area * 0.25) < 1e-12);
+});
+
+test("circunferência e círculo: C = 2πr e A = πr² com π ≈ 3,14", () => {
+  assert.equal(PI_APPROX, 3.14);
+  const c = computeCircle(5);
+  assert.equal(c.diameter, 10);
+  assert.ok(Math.abs(c.circumference - 31.4) < 1e-9);
+  assert.ok(Math.abs(c.area - 78.5) < 1e-9);
+  assert.ok(Math.abs(computeCircle(1).circumference - 6.28) < 1e-9);
+  assert.ok(Math.abs(computeCircle(10).area - 314) < 1e-9);
+});
+
+test("trigonometria: sen/cos/tg como razões no triângulo retângulo", () => {
+  const t30 = computeTrig(30, 10);
+  assert.ok(Math.abs(t30.sine - 0.5) < 1e-12);
+  assert.ok(Math.abs(t30.opposite - 5) < 1e-9);
+  assert.ok(Math.abs(t30.cosine - Math.sqrt(3) / 2) < 1e-12);
+  assert.ok(Math.abs(t30.tangent - 1 / Math.sqrt(3)) < 1e-12);
+  const t45 = computeTrig(45, 10);
+  assert.ok(Math.abs(t45.sine - t45.cosine) < 1e-12);
+  assert.ok(Math.abs(t45.tangent - 1) < 1e-12);
+  assert.ok(Math.abs(computeTrig(60, 8).cosine - 0.5) < 1e-12);
+  // Pitágoras nos catetos calculados.
+  assert.ok(Math.abs(t30.opposite ** 2 + t30.adjacent ** 2 - 100) < 1e-9);
 });

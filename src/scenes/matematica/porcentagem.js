@@ -43,6 +43,7 @@ export const percentScene = {
   contract: "mathlab.iso/1",
   id: "matematica-porcentagem",
   area: "Matemática",
+  group: "Números",
   subject: "Números e operações",
   title: "Porcentagem",
   subtitle: "partes de cada cem",
