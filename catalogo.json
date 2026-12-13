@@ -1,0 +1,2101 @@
+{
+  "contrato": "mathlab.isolab-catalogo/1",
+  "versaoIsoLab": "0.10.0",
+  "contratoCena": "mathlab.iso/1",
+  "urlBase": "https://prof-ale.github.io/mathlab-isolab/",
+  "totalCenas": 60,
+  "escopo": "Todas as 60 cenas/módulos definidos do IsoLab, com o mesmo peso; didatica pendente e fallbackVisual nulo são faseamento de preenchimento, não redução de escopo.",
+  "fronteiraMetadados": {
+    "daCena": "IsoLab/catalogo.json exporta o que é da cena: id, titulo, subtitulo, area, grupo, assunto, totalPassos, conceitoChave, formulaPrincipal, urlCanonica e fallbackVisual.",
+    "mediacao": "erroComum, perguntaDisparadora e suporteDUA dependem de ano/bimestre/turma: aqui são apenas sugestão não-oficial do piloto IsoLab; a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e pode divergir desta sugestão."
+  },
+  "manifestoSha256": "fb7fc7b1f206cbc836295d2db382a9886bdde7fbfb8c94ac36a95f8efebf152b",
+  "hashManifesto": "fb7fc7b1f206cbc836295d2db382a9886bdde7fbfb8c94ac36a95f8efebf152b",
+  "resumo": {
+    "didaticaRascunho": 5,
+    "didaticaPendente": 55,
+    "fallbackVisual": 5
+  },
+  "cenas": [
+    {
+      "id": "matematica-fracoes",
+      "titulo": "Frações",
+      "subtitulo": "a mesma área, contada em partes menores",
+      "area": "Matemática",
+      "grupo": "Números",
+      "assunto": "Frações equivalentes",
+      "totalPassos": 4,
+      "formulaPrincipal": "a/b = (a·k)/(b·k), com b ≠ 0 e k ≠ 0 (na cena, k = 2, 3 ou 4)",
+      "conceitoChave": "Fração é uma quantidade em relação a um inteiro: subdividir cada parte em partes menores iguais muda a contagem (numerador e denominador), mas não muda a área nem o valor — frações equivalentes representam a mesma quantidade.",
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-fracoes",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-fracoes",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "rascunho",
+        "conceitoCentral": "Fração é uma quantidade em relação a um inteiro: subdividir cada parte em partes menores iguais muda a contagem (numerador e denominador), mas não muda a área nem o valor — frações equivalentes representam a mesma quantidade.",
+        "erroComum": "Somar numeradores e denominadores (2/3 + 1/3 virar 3/6), ou achar que denominador maior significa fração maior (1/8 > 1/4), ignorando que as partes ficam menores quando o inteiro é dividido em mais pedaços.",
+        "perguntaDisparadora": "Duas pizzas do mesmo tamanho: uma foi cortada em 3 pedaços e você comeu 2; a outra foi cortada em 6 e você comeu 4. Em qual você comeu mais — ou foi a mesma quantidade?",
+        "suporteDUA": "A mesma área pintada é mostrada em duas placas lado a lado, com divisões fortes marcando as partes originais: dá para comparar contando partes, comparando área e lendo a fórmula, sem depender só da cor. Os parâmetros a, b e k permitem testar outros exemplos no ritmo do aluno, e a descrição acessível narra a equivalência em texto.",
+        "formulaPrincipal": "a/b = (a·k)/(b·k), com b ≠ 0 e k ≠ 0 (na cena, k = 2, 3 ou 4)",
+        "mediacao": {
+          "status": "sugestao-nao-oficial",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": {
+        "caminho": "fallback/matematica-fracoes.svg",
+        "tipo": "image/svg+xml",
+        "largura": 960,
+        "altura": 600,
+        "bytes": 16913,
+        "passo": 4,
+        "parametros": "padrao"
+      }
+    },
+    {
+      "id": "matematica-porcentagem",
+      "titulo": "Porcentagem",
+      "subtitulo": "partes de cada cem",
+      "area": "Matemática",
+      "grupo": "Números",
+      "assunto": "Números e operações",
+      "totalPassos": 4,
+      "formulaPrincipal": "p% de T = (p/100) × T",
+      "conceitoChave": "Porcentagem é uma razão de base 100: p% significa p partes de cada 100, ou seja, a fração p/100 e o decimal p ÷ 100. Aplicar uma porcentagem é multiplicar essa razão pelo total de referência.",
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-porcentagem",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-porcentagem",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "rascunho",
+        "conceitoCentral": "Porcentagem é uma razão de base 100: p% significa p partes de cada 100, ou seja, a fração p/100 e o decimal p ÷ 100. Aplicar uma porcentagem é multiplicar essa razão pelo total de referência.",
+        "erroComum": "Tratar 35% como 35 unidades em qualquer total, esquecendo a referência; ou somar porcentagens de bases diferentes (10% de desconto + 10% de aumento não volta ao preço original).",
+        "perguntaDisparadora": "Uma loja anuncia 35% de desconto. Sem saber o preço da etiqueta, dá para saber quantos reais você economiza? O que falta para transformar o percentual em valor?",
+        "suporteDUA": "A grade 10×10 torna o percentual contável bloco a bloco (1 bloco = 1%) e a barra mostra a mesma proporção em relação ao total escolhido; fração, decimal e valor aparecem juntos na fórmula. Percentual e total ajustáveis permitem começar com números redondos (50% de 100) e avançar.",
+        "formulaPrincipal": "p% de T = (p/100) × T",
+        "mediacao": {
+          "status": "sugestao-nao-oficial",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": {
+        "caminho": "fallback/matematica-porcentagem.svg",
+        "tipo": "image/svg+xml",
+        "largura": 960,
+        "altura": 600,
+        "bytes": 61558,
+        "passo": 4,
+        "parametros": "padrao"
+      }
+    },
+    {
+      "id": "matematica-potenciacao",
+      "titulo": "Potenciação",
+      "subtitulo": "a base se repete na multiplicação",
+      "area": "Matemática",
+      "grupo": "Números",
+      "assunto": "Números e operações",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-potenciacao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-potenciacao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-equacao",
+      "titulo": "Equação do 1º grau",
+      "subtitulo": "a balança que nunca perde o equilíbrio",
+      "area": "Matemática",
+      "grupo": "Álgebra",
+      "assunto": "Equações do 1º grau",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-equacao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-equacao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-funcao-afim",
+      "titulo": "Função afim",
+      "subtitulo": "a reta f(x) = m·x + b no plano",
+      "area": "Matemática",
+      "grupo": "Álgebra",
+      "assunto": "Funções",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-afim",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-afim",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-produtos-notaveis",
+      "titulo": "Produtos notáveis",
+      "subtitulo": "(a + b)² como área de um quadrado",
+      "area": "Matemática",
+      "grupo": "Álgebra",
+      "assunto": "Expressões algébricas",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-produtos-notaveis",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-produtos-notaveis",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-regra-de-tres",
+      "titulo": "Regra de três",
+      "subtitulo": "direta ou inversa: decidir antes de cruzar",
+      "area": "Matemática",
+      "grupo": "Álgebra",
+      "assunto": "Proporcionalidade",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-regra-de-tres",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-regra-de-tres",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-volume",
+      "titulo": "Volume",
+      "subtitulo": "contando cubos unitários",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-volume",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-volume",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-area-perimetro",
+      "titulo": "Área e perímetro",
+      "subtitulo": "contar quadradinhos × medir o contorno",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": "Retângulo de lados a e b: A = a·b (u²) e P = 2(a + b) (u)",
+      "conceitoChave": "Área e perímetro medem coisas diferentes: área é a superfície coberta (contada em quadradinhos, u²) e perímetro é o comprimento do contorno (medido em u). Um pode mudar sem o outro acompanhar na mesma proporção.",
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-area-perimetro",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-area-perimetro",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "rascunho",
+        "conceitoCentral": "Área e perímetro medem coisas diferentes: área é a superfície coberta (contada em quadradinhos, u²) e perímetro é o comprimento do contorno (medido em u). Um pode mudar sem o outro acompanhar na mesma proporção.",
+        "erroComum": "Confundir as duas medidas: somar os lados para achar a área, multiplicar lados para achar o perímetro, esquecer a unidade quadrada — ou supor que figuras com a mesma área têm o mesmo perímetro.",
+        "perguntaDisparadora": "Para um quintal retangular: a cerca que vai em volta e a grama que cobre o chão são calculadas do mesmo jeito? Qual das duas contas usa o contorno e qual usa a superfície?",
+        "suporteDUA": "A placa quadriculada permite contar os quadradinhos da área um a um antes de aceitar a multiplicação, e o contorno é percorrido separadamente; as unidades u e u² ficam visíveis em todas as fórmulas. Comprimento e largura ajustáveis mostram, por exemplo, área igual com perímetros diferentes.",
+        "formulaPrincipal": "Retângulo de lados a e b: A = a·b (u²) e P = 2(a + b) (u)",
+        "mediacao": {
+          "status": "sugestao-nao-oficial",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": {
+        "caminho": "fallback/matematica-area-perimetro.svg",
+        "tipo": "image/svg+xml",
+        "largura": 960,
+        "altura": 600,
+        "bytes": 19159,
+        "passo": 4,
+        "parametros": "padrao"
+      }
+    },
+    {
+      "id": "matematica-pitagoras",
+      "titulo": "Pitágoras",
+      "subtitulo": "o quadrado da hipotenusa é a soma dos outros dois",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-pitagoras",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-pitagoras",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-angulos",
+      "titulo": "Ângulos e paralelas",
+      "subtitulo": "duas paralelas e uma transversal: só dois valores, θ e 180° − θ",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-angulos",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-angulos",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-semelhanca",
+      "titulo": "Semelhança",
+      "subtitulo": "ampliar por k: lados e perímetro ×k, área ×k²",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-semelhanca",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-semelhanca",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-circunferencia",
+      "titulo": "Circunferência e círculo",
+      "subtitulo": "o contorno mede 2πr e o interior, πr²",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-circunferencia",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-circunferencia",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-trigonometria",
+      "titulo": "Trigonometria",
+      "subtitulo": "seno, cosseno e tangente no triângulo retângulo",
+      "area": "Matemática",
+      "grupo": "Geometria",
+      "assunto": "Geometria plana",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-trigonometria",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-trigonometria",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-media",
+      "titulo": "Média aritmética",
+      "subtitulo": "somar e repartir igualmente",
+      "area": "Matemática",
+      "grupo": "Estatística e probabilidade",
+      "assunto": "Estatística",
+      "totalPassos": 4,
+      "formulaPrincipal": "média = (x₁ + x₂ + … + xₙ) ÷ n",
+      "conceitoChave": "A média aritmética é o valor de nivelamento: se o total fosse redistribuído igualmente entre todos, cada um ficaria com a média. Ela preserva a soma — n × média = soma dos valores.",
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-media",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-media",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "rascunho",
+        "conceitoCentral": "A média aritmética é o valor de nivelamento: se o total fosse redistribuído igualmente entre todos, cada um ficaria com a média. Ela preserva a soma — n × média = soma dos valores.",
+        "erroComum": "Somar os valores e esquecer de dividir pela quantidade; dividir sempre por 2 (média dos extremos) mesmo com mais valores; ou esperar que a média seja necessariamente um dos valores da lista.",
+        "perguntaDisparadora": "Quatro torres têm 4, 6, 8 e 10 blocos. Se pudéssemos mover blocos entre elas sem tirar nem colocar nenhum, com quantos blocos cada torre ficaria se todas ficassem iguais?",
+        "suporteDUA": "As torres são niveladas visualmente passo a passo — somar, dividir, conferir n × média = soma — ligando o procedimento à ideia de redistribuição justa. Quatro valores ajustáveis permitem casos com média inteira e não inteira, e a descrição acessível relata os valores e o resultado.",
+        "formulaPrincipal": "média = (x₁ + x₂ + … + xₙ) ÷ n",
+        "mediacao": {
+          "status": "sugestao-nao-oficial",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": {
+        "caminho": "fallback/matematica-media.svg",
+        "tipo": "image/svg+xml",
+        "largura": 960,
+        "altura": 600,
+        "bytes": 24390,
+        "passo": 4,
+        "parametros": "padrao"
+      }
+    },
+    {
+      "id": "matematica-mediana-moda",
+      "titulo": "Mediana, moda e amplitude",
+      "subtitulo": "centro, frequência e distância entre extremos",
+      "area": "Matemática",
+      "grupo": "Estatística e probabilidade",
+      "assunto": "Estatística",
+      "totalPassos": 4,
+      "formulaPrincipal": "Mediana = valor central da lista ordenada (n par: média dos dois centrais); moda = valor mais frequente; amplitude = máx − mín",
+      "conceitoChave": "Mediana e moda resumem um conjunto por posição e por frequência, não pela soma: a mediana é o valor central depois de ordenar (com n par, a média dos dois centrais) e a moda é o valor que mais se repete — pode não existir ou haver mais de uma. A amplitude (máx − mín) mostra o espalhamento.",
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-mediana-moda",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-mediana-moda",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "rascunho",
+        "conceitoCentral": "Mediana e moda resumem um conjunto por posição e por frequência, não pela soma: a mediana é o valor central depois de ordenar (com n par, a média dos dois centrais) e a moda é o valor que mais se repete — pode não existir ou haver mais de uma. A amplitude (máx − mín) mostra o espalhamento.",
+        "erroComum": "Pegar o valor do meio sem ordenar a lista; achar que a moda é o maior valor; esquecer de tirar a média dos dois centrais quando a quantidade de valores é par; ou confundir mediana com média.",
+        "perguntaDisparadora": "Numa turma, quase todos tiraram notas entre 4 e 6, mas um aluno tirou 10. A média, a mediana e a moda contam a mesma história sobre essa turma? Qual delas é menos afetada pela nota 10?",
+        "suporteDUA": "As torres são ordenadas antes de qualquer conta, os dois valores centrais ganham destaque visual e a frequência da moda é contada torre a torre; mínimo e máximo são etiquetados no passo da amplitude. Seis valores ajustáveis permitem criar casos sem moda, com uma moda e com duas modas.",
+        "formulaPrincipal": "Mediana = valor central da lista ordenada (n par: média dos dois centrais); moda = valor mais frequente; amplitude = máx − mín",
+        "mediacao": {
+          "status": "sugestao-nao-oficial",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": {
+        "caminho": "fallback/matematica-mediana-moda.svg",
+        "tipo": "image/svg+xml",
+        "largura": 960,
+        "altura": 600,
+        "bytes": 32319,
+        "passo": 4,
+        "parametros": "padrao"
+      }
+    },
+    {
+      "id": "matematica-probabilidade",
+      "titulo": "Probabilidade",
+      "subtitulo": "casos favoráveis sobre casos possíveis",
+      "area": "Matemática",
+      "grupo": "Estatística e probabilidade",
+      "assunto": "Probabilidade",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-probabilidade",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-probabilidade",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-combinatoria",
+      "titulo": "Análise combinatória",
+      "subtitulo": "combinação ou arranjo: a ordem importa?",
+      "area": "Matemática",
+      "grupo": "Estatística e probabilidade",
+      "assunto": "Probabilidade e contagem",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-combinatoria",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-combinatoria",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-juros-simples",
+      "titulo": "Juros simples",
+      "subtitulo": "o mesmo acréscimo a cada mês",
+      "area": "Matemática",
+      "grupo": "Financeira e funções",
+      "assunto": "Matemática financeira",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-simples",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-simples",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-juros-compostos",
+      "titulo": "Juros compostos",
+      "subtitulo": "juro sobre juro, período a período",
+      "area": "Matemática",
+      "grupo": "Financeira e funções",
+      "assunto": "Matemática financeira",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-compostos",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-compostos",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-funcao-exponencial",
+      "titulo": "Função exponencial",
+      "subtitulo": "a curva f(x) = a·b^x: multiplicar a cada passo",
+      "area": "Matemática",
+      "grupo": "Financeira e funções",
+      "assunto": "Funções",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-exponencial",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-exponencial",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "matematica-logaritmo",
+      "titulo": "Logaritmo",
+      "subtitulo": "a pergunta inversa da potência: qual é o expoente?",
+      "area": "Matemática",
+      "grupo": "Financeira e funções",
+      "assunto": "Funções",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-logaritmo",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-logaritmo",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-velocidade",
+      "titulo": "Velocidade",
+      "subtitulo": "velocidade média: Δs dividido por Δt",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Cinemática",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-velocidade",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-velocidade",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-vetores",
+      "titulo": "Vetores",
+      "subtitulo": "decomposição em Fx e Fy",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Grandezas vetoriais",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-vetores",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-vetores",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-newton-atrito",
+      "titulo": "Newton e atrito",
+      "subtitulo": "força resultante, atrito e aceleração",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Dinâmica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-newton-atrito",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-newton-atrito",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-plano-inclinado",
+      "titulo": "Plano inclinado",
+      "subtitulo": "decompondo o peso na rampa sem atrito",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Dinâmica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-plano-inclinado",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-plano-inclinado",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-muv-queda-livre",
+      "titulo": "MUV e queda livre",
+      "subtitulo": "velocidade e deslocamento com aceleração constante",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Cinemática",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-muv-queda-livre",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-muv-queda-livre",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-lancamento-obliquo",
+      "titulo": "Lançamento oblíquo",
+      "subtitulo": "a parábola do projétil: alcance, altura e tempo de voo",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Cinemática",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lancamento-obliquo",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lancamento-obliquo",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-trabalho-potencia",
+      "titulo": "Trabalho e potência",
+      "subtitulo": "empurrar o bloco: τ = F·d e P = τ/t",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Trabalho e energia",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-trabalho-potencia",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-trabalho-potencia",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-quantidade-movimento",
+      "titulo": "Quantidade de movimento",
+      "subtitulo": "colisão em que os carrinhos grudam",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Quantidade de movimento",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-quantidade-movimento",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-quantidade-movimento",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-gravitacao",
+      "titulo": "Gravitação",
+      "subtitulo": "a força cai com o quadrado da distância",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Gravitação universal",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-gravitacao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-gravitacao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-alavanca",
+      "titulo": "Alavanca",
+      "subtitulo": "torque dos dois lados da gangorra",
+      "area": "Física",
+      "grupo": "Mecânica",
+      "assunto": "Mecânica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-alavanca",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-alavanca",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-pressao",
+      "titulo": "Pressão",
+      "subtitulo": "quanto mais fundo, maior a coluna de água",
+      "area": "Física",
+      "grupo": "Fluidos e energia",
+      "assunto": "Hidrostática",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-pressao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-pressao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-energia",
+      "titulo": "Energia",
+      "subtitulo": "potencial virando cinética na rampa",
+      "area": "Física",
+      "grupo": "Fluidos e energia",
+      "assunto": "Energia mecânica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-energia",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-energia",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-densidade",
+      "titulo": "Densidade",
+      "subtitulo": "massa por volume: flutua ou afunda?",
+      "area": "Física",
+      "grupo": "Fluidos e energia",
+      "assunto": "Propriedades da matéria",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-densidade",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-densidade",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-empuxo",
+      "titulo": "Empuxo",
+      "subtitulo": "a água empurra o bloco para cima",
+      "area": "Física",
+      "grupo": "Fluidos e energia",
+      "assunto": "Mecânica dos fluidos",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-empuxo",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-empuxo",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-espelho-plano",
+      "titulo": "Espelho plano",
+      "subtitulo": "imagem virtual, simétrica e do mesmo tamanho",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Óptica geométrica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelho-plano",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelho-plano",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-espelhos-esfericos",
+      "titulo": "Espelhos esféricos",
+      "subtitulo": "côncavo e convexo pela equação de Gauss",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Óptica geométrica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelhos-esfericos",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelhos-esfericos",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-refracao-snell",
+      "titulo": "Refração e lei de Snell",
+      "subtitulo": "do ar para um meio mais refringente",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Refração da luz",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-refracao-snell",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-refracao-snell",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-lentes",
+      "titulo": "Lentes",
+      "subtitulo": "equação de Gauss e aumento linear",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Lentes esféricas",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lentes",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lentes",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-olho-humano",
+      "titulo": "Olho humano",
+      "subtitulo": "miopia, hipermetropia e a lente corretiva",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Defeitos da visão",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-olho-humano",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-olho-humano",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-dispersao",
+      "titulo": "Dispersão da luz",
+      "subtitulo": "o prisma abre a luz branca em espectro",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Dispersão e espectro",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-dispersao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-dispersao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-sombra-penumbra",
+      "titulo": "Sombra e penumbra",
+      "subtitulo": "fonte extensa: umbra e penumbra por semelhança",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Óptica geométrica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-sombra-penumbra",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-sombra-penumbra",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-camara-escura",
+      "titulo": "Câmara escura",
+      "subtitulo": "imagem invertida: i/o = p'/p",
+      "area": "Física",
+      "grupo": "Óptica",
+      "assunto": "Óptica geométrica",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-camara-escura",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-camara-escura",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-coulomb",
+      "titulo": "Lei de Coulomb",
+      "subtitulo": "força entre duas cargas puntiformes",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Lei de Coulomb",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-coulomb",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-coulomb",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-campo-eletrico",
+      "titulo": "Campo elétrico",
+      "subtitulo": "E = k₀·|Q|/d² e a força sobre a carga de prova",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Campo elétrico",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-campo-eletrico",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-campo-eletrico",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-potencial-ddp",
+      "titulo": "Potencial e DDP",
+      "subtitulo": "V = k₀·Q/d · ΔV = VB − VA · τ = q·(VA − VB)",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Potencial elétrico e DDP",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencial-ddp",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencial-ddp",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-lei-de-ohm",
+      "titulo": "Lei de Ohm",
+      "subtitulo": "i = U/R · P = U·i",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Corrente elétrica e lei de Ohm",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lei-de-ohm",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lei-de-ohm",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-resistores",
+      "titulo": "Resistores",
+      "subtitulo": "série e paralelo: quem se divide é a corrente ou a tensão",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Associação de resistores",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-resistores",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-resistores",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-potencia-consumo",
+      "titulo": "Potência e consumo",
+      "subtitulo": "E = P·t: do watt ao quilowatt-hora",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Potência elétrica e consumo",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencia-consumo",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencia-consumo",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-capacitores",
+      "titulo": "Capacitores",
+      "subtitulo": "Q = C·U · E = C·U²/2",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Capacitores",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-capacitores",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-capacitores",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-inducao",
+      "titulo": "Indução",
+      "subtitulo": "Faraday–Lenz: ε = ΔΦ/Δt",
+      "area": "Física",
+      "grupo": "Eletricidade",
+      "assunto": "Indução eletromagnética",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-inducao",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-inducao",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-escalas-termometricas",
+      "titulo": "Escalas termométricas",
+      "subtitulo": "°C, °F e K: a mesma temperatura, três números",
+      "area": "Física",
+      "grupo": "Termologia",
+      "assunto": "Escalas termométricas",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-escalas-termometricas",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-escalas-termometricas",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-dilatacao-linear",
+      "titulo": "Dilatação linear",
+      "subtitulo": "ΔL = L0·α·ΔT: a barra cresce ao aquecer",
+      "area": "Física",
+      "grupo": "Termologia",
+      "assunto": "Dilatação linear",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-dilatacao-linear",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-dilatacao-linear",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-calorimetria",
+      "titulo": "Calorimetria",
+      "subtitulo": "calor sensível: Q = m·c·ΔT",
+      "area": "Física",
+      "grupo": "Termologia",
+      "assunto": "Calorimetria",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-calorimetria",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-calorimetria",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-gases-transformacoes",
+      "titulo": "Gases e transformações",
+      "subtitulo": "isotérmica: P1·V1 = P2·V2 (T constante)",
+      "area": "Física",
+      "grupo": "Termologia",
+      "assunto": "Gases",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-gases-transformacoes",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-gases-transformacoes",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-ondas",
+      "titulo": "Ondas",
+      "subtitulo": "v = λ·f · T = 1/f",
+      "area": "Física",
+      "grupo": "Ondas e moderna",
+      "assunto": "Ondas",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-ondas",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-ondas",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-efeito-doppler",
+      "titulo": "Efeito Doppler",
+      "subtitulo": "fonte em movimento: f' = f·v/(v ∓ vf)",
+      "area": "Física",
+      "grupo": "Ondas e moderna",
+      "assunto": "Efeito Doppler",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-doppler",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-doppler",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-efeito-fotoeletrico",
+      "titulo": "Efeito fotoelétrico",
+      "subtitulo": "Ec,máx = h·f − φ · só ejeta se f > f₀",
+      "area": "Física",
+      "grupo": "Ondas e moderna",
+      "assunto": "Física moderna",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-fotoeletrico",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-fotoeletrico",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    },
+    {
+      "id": "fisica-decaimento-meia-vida",
+      "titulo": "Decaimento e meia-vida",
+      "subtitulo": "N = N₀·(1/2)^(t/T) · metade a cada meia-vida",
+      "area": "Física",
+      "grupo": "Ondas e moderna",
+      "assunto": "Física moderna",
+      "totalPassos": 4,
+      "formulaPrincipal": null,
+      "conceitoChave": null,
+      "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-decaimento-meia-vida",
+      "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-decaimento-meia-vida",
+      "curriculum": {
+        "status": "sem-vinculo-aprovado"
+      },
+      "didatica": {
+        "status": "pendente",
+        "conceitoCentral": null,
+        "erroComum": null,
+        "perguntaDisparadora": null,
+        "suporteDUA": null,
+        "formulaPrincipal": null,
+        "mediacao": {
+          "status": "pendente",
+          "campos": [
+            "erroComum",
+            "perguntaDisparadora",
+            "suporteDUA"
+          ],
+          "nota": "Sugestão não-oficial do piloto IsoLab (ou pendente); mediação oficial no MathLab Aulas Visuais, bloco ecossistema — ver fronteiraMetadados."
+        }
+      },
+      "fallbackVisual": null
+    }
+  ]
+}

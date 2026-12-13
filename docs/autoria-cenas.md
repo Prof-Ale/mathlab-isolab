@@ -27,8 +27,22 @@ Exemplo de pedido pronto (foi assim que a cena de Energia da v0.2 nasceu):
    (use `src/scenes/matematica/volume.js` como molde).
 2. Exportar a função de cálculo pura (ex.: `computeVolume`) separada do desenho.
 3. Registrar a cena em `src/scenes/manifest.js` (import + entrada em `SCENES`).
-4. Escrever testes da fórmula e dos valores de referência em `tests/`.
-5. Rodar `npm test` — inclui validação do contrato de todas as cenas.
+   Se o grupo for novo, registrar também em `src/tab-groups.js` (o teste
+   de navegação cobra os dois lados).
+4. Escolher o `id` com cuidado: kebab-case com prefixo de área
+   (`matematica-…`/`fisica-…`) e **imutável depois de publicado** — o
+   deep-link `#<id>` e o catálogo do consumidor apontam para ele.
+   Renomear uma cena publicada exige id novo **e** alias antigo→novo
+   em `SCENE_ID_ALIASES` (`src/deep-link.js`), para links antigos
+   continuarem resolvendo; nunca reutilizar id aposentado.
+5. Escrever testes da fórmula e dos valores de referência em `tests/`.
+6. Regenerar o catálogo com `npm run catalogo` (o teste de
+   sincronização falha se o `catalogo.json` divergir das fontes:
+   manifesto, `src/didatica.json` e `fallback/*.svg`). A cena nova
+   entra com `didatica` pendente e `fallbackVisual` nulo — faseamento
+   de preenchimento, não redução de escopo: os módulos do IsoLab
+   estão definidos e não diminuem.
+7. Rodar `npm test` — inclui validação do contrato de todas as cenas.
 
 Nada em `src/iso-engine.js`, `src/player.js` ou `src/app.js` precisa mudar
 para uma cena comum. Se um assunto exigir uma primitiva nova (ex.: prisma,

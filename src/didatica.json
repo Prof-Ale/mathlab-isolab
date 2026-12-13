@@ -1,0 +1,46 @@
+{
+  "cenas": {
+    "matematica-area-perimetro": {
+      "conceitoCentral": "Área e perímetro medem coisas diferentes: área é a superfície coberta (contada em quadradinhos, u²) e perímetro é o comprimento do contorno (medido em u). Um pode mudar sem o outro acompanhar na mesma proporção.",
+      "erroComum": "Confundir as duas medidas: somar os lados para achar a área, multiplicar lados para achar o perímetro, esquecer a unidade quadrada — ou supor que figuras com a mesma área têm o mesmo perímetro.",
+      "formulaPrincipal": "Retângulo de lados a e b: A = a·b (u²) e P = 2(a + b) (u)",
+      "perguntaDisparadora": "Para um quintal retangular: a cerca que vai em volta e a grama que cobre o chão são calculadas do mesmo jeito? Qual das duas contas usa o contorno e qual usa a superfície?",
+      "status": "rascunho",
+      "suporteDUA": "A placa quadriculada permite contar os quadradinhos da área um a um antes de aceitar a multiplicação, e o contorno é percorrido separadamente; as unidades u e u² ficam visíveis em todas as fórmulas. Comprimento e largura ajustáveis mostram, por exemplo, área igual com perímetros diferentes."
+    },
+    "matematica-fracoes": {
+      "conceitoCentral": "Fração é uma quantidade em relação a um inteiro: subdividir cada parte em partes menores iguais muda a contagem (numerador e denominador), mas não muda a área nem o valor — frações equivalentes representam a mesma quantidade.",
+      "erroComum": "Somar numeradores e denominadores (2/3 + 1/3 virar 3/6), ou achar que denominador maior significa fração maior (1/8 > 1/4), ignorando que as partes ficam menores quando o inteiro é dividido em mais pedaços.",
+      "formulaPrincipal": "a/b = (a·k)/(b·k), com b ≠ 0 e k ≠ 0 (na cena, k = 2, 3 ou 4)",
+      "perguntaDisparadora": "Duas pizzas do mesmo tamanho: uma foi cortada em 3 pedaços e você comeu 2; a outra foi cortada em 6 e você comeu 4. Em qual você comeu mais — ou foi a mesma quantidade?",
+      "status": "rascunho",
+      "suporteDUA": "A mesma área pintada é mostrada em duas placas lado a lado, com divisões fortes marcando as partes originais: dá para comparar contando partes, comparando área e lendo a fórmula, sem depender só da cor. Os parâmetros a, b e k permitem testar outros exemplos no ritmo do aluno, e a descrição acessível narra a equivalência em texto."
+    },
+    "matematica-media": {
+      "conceitoCentral": "A média aritmética é o valor de nivelamento: se o total fosse redistribuído igualmente entre todos, cada um ficaria com a média. Ela preserva a soma — n × média = soma dos valores.",
+      "erroComum": "Somar os valores e esquecer de dividir pela quantidade; dividir sempre por 2 (média dos extremos) mesmo com mais valores; ou esperar que a média seja necessariamente um dos valores da lista.",
+      "formulaPrincipal": "média = (x₁ + x₂ + … + xₙ) ÷ n",
+      "perguntaDisparadora": "Quatro torres têm 4, 6, 8 e 10 blocos. Se pudéssemos mover blocos entre elas sem tirar nem colocar nenhum, com quantos blocos cada torre ficaria se todas ficassem iguais?",
+      "status": "rascunho",
+      "suporteDUA": "As torres são niveladas visualmente passo a passo — somar, dividir, conferir n × média = soma — ligando o procedimento à ideia de redistribuição justa. Quatro valores ajustáveis permitem casos com média inteira e não inteira, e a descrição acessível relata os valores e o resultado."
+    },
+    "matematica-mediana-moda": {
+      "conceitoCentral": "Mediana e moda resumem um conjunto por posição e por frequência, não pela soma: a mediana é o valor central depois de ordenar (com n par, a média dos dois centrais) e a moda é o valor que mais se repete — pode não existir ou haver mais de uma. A amplitude (máx − mín) mostra o espalhamento.",
+      "erroComum": "Pegar o valor do meio sem ordenar a lista; achar que a moda é o maior valor; esquecer de tirar a média dos dois centrais quando a quantidade de valores é par; ou confundir mediana com média.",
+      "formulaPrincipal": "Mediana = valor central da lista ordenada (n par: média dos dois centrais); moda = valor mais frequente; amplitude = máx − mín",
+      "perguntaDisparadora": "Numa turma, quase todos tiraram notas entre 4 e 6, mas um aluno tirou 10. A média, a mediana e a moda contam a mesma história sobre essa turma? Qual delas é menos afetada pela nota 10?",
+      "status": "rascunho",
+      "suporteDUA": "As torres são ordenadas antes de qualquer conta, os dois valores centrais ganham destaque visual e a frequência da moda é contada torre a torre; mínimo e máximo são etiquetados no passo da amplitude. Seis valores ajustáveis permitem criar casos sem moda, com uma moda e com duas modas."
+    },
+    "matematica-porcentagem": {
+      "conceitoCentral": "Porcentagem é uma razão de base 100: p% significa p partes de cada 100, ou seja, a fração p/100 e o decimal p ÷ 100. Aplicar uma porcentagem é multiplicar essa razão pelo total de referência.",
+      "erroComum": "Tratar 35% como 35 unidades em qualquer total, esquecendo a referência; ou somar porcentagens de bases diferentes (10% de desconto + 10% de aumento não volta ao preço original).",
+      "formulaPrincipal": "p% de T = (p/100) × T",
+      "perguntaDisparadora": "Uma loja anuncia 35% de desconto. Sem saber o preço da etiqueta, dá para saber quantos reais você economiza? O que falta para transformar o percentual em valor?",
+      "status": "rascunho",
+      "suporteDUA": "A grade 10×10 torna o percentual contável bloco a bloco (1 bloco = 1%) e a barra mostra a mesma proporção em relação ao total escolhido; fração, decimal e valor aparecem juntos na fórmula. Percentual e total ajustáveis permitem começar com números redondos (50% de 100) e avançar."
+    }
+  },
+  "contrato": "mathlab.isolab-didatica/1",
+  "nota": "Fonte editorial dos metadados didáticos exportados em catalogo.json (campo didatica). Status rascunho = texto proposto, aguardando revisão do Professor Alê antes de virar mediação oficial. Fronteira de metadados (decisão do Professor Alê, 2026-12-13): conceitoCentral e formulaPrincipal são da cena e o IsoLab os exporta (conceitoChave/formulaPrincipal); erroComum, perguntaDisparadora e suporteDUA são mediação dependente de ano/bimestre/turma — a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e aqui eles ficam só como rascunho/sugestão não-oficial do piloto, marcados como sugestao-nao-oficial no catalogo.json, sem virar verdade única e sem apagar o rascunho; cena ausente aqui entra no catálogo como pendente, com campos nulos — nunca inventar preenchimento. Editar este arquivo e rodar npm run catalogo; nunca editar catalogo.json à mão. Os módulos do IsoLab estão definidos e não diminuem (regra do Professor Alê, 2026-12-13): preencher a mediação só no piloto é faseamento, não redução de escopo — as 60 cenas permanecem no catálogo e na navegação com o mesmo peso, com status pendente onde ainda não preenchido."
+}

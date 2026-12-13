@@ -67,3 +67,23 @@ footer img{width:34px;height:34px;border-radius:50%}
   .tab-area{flex:0 0 auto}
   .tab{flex:0 0 auto;padding:9px 14px}
 }
+
+/* Projeção (&modo=projecao, extra do IsoLab): sem navegação de abas,
+   rodapé e cabeçalho, ocupando a largura, mantendo título da cena,
+   player, controles, parâmetros e descrição acessível. Nada é
+   removido do DOM — só ocultado visualmente; sair do modo é tirar o
+   parâmetro da URL. As 60 cenas continuam no manifesto.
+   &embed=1 é flag reservada (spec 2026-12-13): reconhecida pelo
+   parser e preservada na URL, SEM alteração visual nesta fase —
+   por isso não existe regra visual de embed aqui. */
+body.modo-projecao .tabs,body.modo-projecao footer{display:none}
+body.modo-projecao .wrap{max-width:none;padding:12px}
+body.modo-projecao header.hero{display:none}
+body.modo-projecao .layout{grid-template-columns:minmax(0,1.9fr) minmax(290px,.8fr)}
+@media(max-width:860px){body.modo-projecao .layout{grid-template-columns:1fr}}
+/* Toast acessível (cena não encontrada): role=status aria-live=polite. */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;
+  margin:0;background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);
+  border-radius:14px;padding:13px 20px;font-weight:750;box-shadow:var(--shadow);
+  max-width:min(92vw,560px);text-align:center}
+.toast[hidden]{display:none}

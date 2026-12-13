@@ -127,6 +127,8 @@ Uma cena só entra num lote se cumprir todos os itens:
 
 ## Fora de escopo até nova autorização
 
-- Integração com o MathLab Aulas Visuais (só por contrato, em branch
-  própria e desligável, quando o Alê autorizar).
+- Integração com o MathLab Aulas Visuais além da Fase 0 (deep-link +
+  `catalogo.json` no IsoLab, entregue na v0.10.0 com autorização do
+  Alê em 2026-12-13): as fases no Aulas Visuais só por contrato, em
+  branch própria e desligável, quando o Alê autorizar.
 - Qualquer dependência de API paga ou cobrança automática.

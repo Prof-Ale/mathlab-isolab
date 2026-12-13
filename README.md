@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.9.1 (60 cenas em lotes)
+## Cenas da v0.10.0 (60 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -112,6 +112,14 @@ assets/brand/               logos oficiais MathLab (SVG otimizado)
 src/iso-engine.js           motor isométrico Canvas 2D (projeção 30°, três tons)
 src/player.js               lógica pura dos 4 passos
 src/app.js                  liga motor, player e cenas à página
+src/deep-link.js            deep-link por cena e passo (#<id>?passo=N), lógica pura testada
+src/catalogo.js             export de metadados das cenas (catalogo.json)
+src/didatica.json           fonte editorial da mediação didática por cena
+catalogo.json               catálogo gerado das fontes (npm run catalogo)
+fallback/                   fallback visual estático em SVG textual (piloto)
+scripts/gerar-catalogo.mjs  gerador determinístico do catalogo.json
+scripts/gerar-fallback.mjs  gerador do fallback SVG (npm run fallback)
+scripts/registrar-cena.mjs  grava as operações do motor p/ o fallback
 src/scenes/manifest.js      registro de cenas + validador do contrato
 src/scenes/matematica/      cenas de Matemática
 src/scenes/fisica/          cenas de Física
@@ -123,6 +131,105 @@ tests/                      node:test — projeção, fórmulas, contrato, sem U
 **Assunto novo não exige reescrever o motor:** cada cena é um módulo que segue
 o contrato [`mathlab.iso/1`](docs/contrato-mathlab-iso-1.md) + uma entrada no
 manifesto. Veja [como pedir e criar um assunto novo](docs/autoria-cenas.md).
+
+## Deep-link, catálogo, didática e fallback (integração)
+
+Cada cena tem endereço próprio, com passo inicial opcional:
+
+- `https://prof-ale.github.io/mathlab-isolab/#matematica-fracoes` — cena, passo 1;
+- `…/#matematica-fracoes?passo=3` — abre direto no passo 3 (1–4; passo
+  inválido/NaN/`< 1` cai no passo 1 e passo acima do máximo sofre
+  clamp para o máximo — `?passo=99` abre no passo 4 —, sem quebrar);
+- `…/#matematica-media?passo=4&embed=1` — flag **reservada**: o parser
+  reconhece e a URL preserva, **sem alteração visual** nesta fase;
+- `…/#matematica-media?passo=4&modo=projecao` — projeção (extra do
+  IsoLab): sem cabeçalho, abas e rodapé, ocupando a largura da tela,
+  mantendo título da cena, player, controles, parâmetros e descrição
+  acessível;
+- `…/#cena-que-nao-existe` — cai na primeira cena com toast acessível
+  (`role=status`, `aria-live=polite`): "Cena não encontrada; exibindo
+  cena inicial."
+
+Trocar de cena ou de passo atualiza o hash sem recarregar, com
+histórico de navegação de verdade (**decisão revista do Professor
+Alê, 2026-12-13**, que substitui o `replaceState`-para-tudo da spec
+original): trocar de **cena** usa `history.pushState` — o botão
+Voltar do aluno desfaz a troca de cena, como ele espera de qualquer
+navegação — e trocar de **passo** usa `history.replaceState`, para o
+Voltar não virar uma escada de passos. Normalização de URL (hash
+inválido, passo fora da faixa) também é replace. Editar o hash
+manualmente e voltar/avançar continuam funcionando. **Id de cena é
+imutável** depois de publicado (renomear exige id novo + alias no
+router).
+
+O [`catalogo.json`](catalogo.json) na raiz do site exporta os metadados
+públicos das 60 cenas (contrato `mathlab.isolab-catalogo/1`) para
+consumidores como o MathLab Aulas Visuais gerarem seu catálogo de
+links. No topo vão `versaoIsoLab`, `totalCenas` (60) e `hashManifesto`
+(alias de `manifestoSha256`). Por cena vão id, título, subtítulo, área,
+grupo, assunto, `totalPassos` (real), `formulaPrincipal` e
+`conceitoChave` (derivados da fonte didática; `null` + status
+`pendente` fora do piloto), `urlCanonica` (URL profunda canônica),
+`curriculum` (`{ status: "sem-vinculo-aprovado" }` — nenhum vínculo
+curricular inventado) e dois campos aditivos anteriores:
+
+- **`didatica`** — mediação didática (`conceitoCentral`, `erroComum`,
+  `perguntaDisparadora`, `suporteDUA`, `formulaPrincipal`) com
+  `status`: `rascunho` (texto proposto, aguardando revisão do Professor
+  Alê) ou `pendente` (campos nulos, explícito), mais o bloco
+  `mediacao` da **fronteira de metadados (decisão de 2026-12-13)**:
+  o IsoLab exporta o que é da cena (`conceitoChave`,
+  `formulaPrincipal`, `totalPassos` etc.); `erroComum`,
+  `perguntaDisparadora` e `suporteDUA` dependem de ano/bimestre/turma
+  e a mediação oficial mora no MathLab Aulas Visuais (bloco
+  `ecossistema`) — aqui eles são só **sugestão não-oficial** do piloto
+  (`didatica.mediacao.status: "sugestao-nao-oficial"`, com nota e
+  lista de campos; `"pendente"` fora do piloto), sem virar verdade
+  única e sem apagar o rascunho. O topo do catálogo declara a
+  fronteira em `fronteiraMetadados`. A fonte editorial é
+  [`src/didatica.json`](src/didatica.json) — nunca editar o
+  `catalogo.json` à mão. Hoje o piloto de Matemática (frações,
+  porcentagem, área e perímetro, média, mediana/moda) está em
+  rascunho e as outras 55 cenas em pendente: **isso é faseamento de
+  preenchimento, não redução de escopo** — os módulos do IsoLab estão
+  definidos e não diminuem; as 60 cenas permanecem no catálogo e na
+  navegação com o mesmo peso. A `formulaPrincipal` só entra escrita na
+  fonte: a fórmula do passo final de cada cena é um exemplo com
+  números, não a fórmula geral, e derivá-la automaticamente
+  rotularia o exemplo como regra.
+- **`fallbackVisual`** — imagem estática do passo final com parâmetros
+  padrão (`caminho`, `tipo`, `largura`, `altura`, `bytes`, `passo`,
+  `parametros`), para uso offline/impresso quando a animação não
+  roda, ou `null` onde ainda não foi gerada (também faseamento, não
+  corte). É **SVG textual** (`fallback/<id>.svg`, 960×600,
+  `image/svg+xml`), não PNG: a rota de publicação disponível
+  (`github push-files`/MCP) só aceita snapshot UTF-8 e arquivo
+  binário faz o push falhar ("snapshot file … is not UTF-8") — os 5
+  PNGs do protótipo foram removidos e substituídos, sem redução de
+  escopo (as 60 cenas permanecem; o fallback segue faseado no
+  piloto). Gerado das operações reais do motor, sem navegador, por
+  `npm run fallback` (`scripts/registrar-cena.mjs` grava o desenho;
+  `scripts/gerar-fallback.mjs` converte em polígonos/círculos/
+  linhas/textos, fonte sans genérica do sistema, sem referências
+  externas, determinístico byte a byte). Peso medido: 16.913 a
+  61.558 bytes por cena, **154.339 bytes no total**, abaixo dos
+  164.948 bytes dos PNGs removidos — e em gzip ≈12,5 KB no total
+  (a entrega web comprime; PNG já nasce comprimido). A exceção é
+  porcentagem (61.558 bytes contra 35.750 do PNG): a grade 10×10
+  vira 758 elementos; em troca escala sem borrar e o texto é
+  selecionável. Na mesma média (≈31 KB/cena), estender às 60 cenas
+  custaria ≈1,9 MB de repositório (≈150 KB em gzip) — viável em
+  fases, sem inflar agora. Limitação conhecida: a fonte do texto é
+  a sans do sistema do visualizador, então a largura dos rótulos
+  pode variar um pouco entre sistemas.
+
+O catálogo é gerado deterministicamente das fontes (manifesto +
+`src/didatica.json` + `fallback/*.svg`) por `npm run catalogo`
+(`scripts/gerar-catalogo.mjs` + `catalogo.json` na raiz, porque é a
+raiz que o GitHub Pages serve aqui — `tools/`, `dist/` ou `public/`
+não seriam publicados), sem carimbo de tempo variável: rodar o
+gerador duas vezes produz bytes idênticos (teste), e outro teste
+garante que o arquivo nunca diverge das fontes.
 
 ## Roteiro
 
@@ -136,9 +243,10 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.6 — Física Óptica**: Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
 - **v0.7 — Física Eletricidade**: Lei de Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores, Potência e consumo, Capacitores, Indução — 44 cenas no total, nova subárea Física · Eletricidade.
 - **v0.8 — Matemática Estatística, Probabilidade e Financeira**: Média aritmética, Mediana/moda/amplitude, Probabilidade, Análise combinatória, Juros simples, Juros compostos, Função exponencial, Logaritmo — 52 cenas no total, novas subáreas Matemática · Estatística e probabilidade e Matemática · Financeira e funções. Valores monetários são exemplos didáticos, sem taxa real nem promessa de rendimento.
-- **v0.9 — Física Termologia, Ondas e Física Moderna** (esta versão): Escalas termométricas, Dilatação linear, Calorimetria, Gases e transformações, Ondas, Efeito Doppler, Efeito fotoelétrico, Decaimento e meia-vida — 60 cenas no total, novas subáreas Física · Termologia e Física · Ondas e moderna. Constantes e hipóteses declaradas nas cenas.
+- **v0.9 — Física Termologia, Ondas e Física Moderna**: Escalas termométricas, Dilatação linear, Calorimetria, Gases e transformações, Ondas, Efeito Doppler, Efeito fotoelétrico, Decaimento e meia-vida — 60 cenas no total, novas subáreas Física · Termologia e Física · Ondas e moderna. Constantes e hipóteses declaradas nas cenas.
+- **v0.10 — Fase 0 da integração** (esta versão, reconciliada com a especificação técnica do Professor Alê de 2026-12-13, que a chama de v0.9.2; mantemos v0.10.0 porque ela nunca foi publicada e regredir o número criaria duas versões distintas com o mesmo nome): deep-link por cena e passo (`#<sceneId>?passo=N`, clamp acima do máximo, toast acessível em id desconhecido, histórico push-cena/replace-passo (decisão revista de 2026-12-13: o Voltar do aluno desfaz a troca de cena), `&embed=1` reservado sem efeito visual, `&modo=projecao` como extra), `catalogo.json` determinístico gerado das fontes com os campos da spec, mediação didática em rascunho no piloto de Matemática (sugestão não-oficial; mediação oficial no Aulas Visuais), fallback visual estático em SVG textual medido (PNG binário não publica pela rota UTF-8), e regra "id de cena é imutável" com mecanismo de alias, preparando o catálogo de links do MathLab Aulas Visuais. Nenhuma cena nova, nenhuma cena removida: os 60 módulos estão definidos e não diminuem.
 - **Depois:** em aberto, conforme a prioridade do Professor Alê.
-- **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
+- **Integração** ao MathLab Aulas Visuais: Fase 0 entregue no IsoLab; as fases no Aulas Visuais só com autorização própria do Professor Alê, em branch própria e reversíveis.
 
 ## Créditos e licença
 

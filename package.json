@@ -8,8 +8,10 @@
   "private": true,
   "scripts": {
     "serve": "python3 -m http.server 8000",
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "catalogo": "node scripts/gerar-catalogo.mjs",
+    "fallback": "node scripts/gerar-fallback.mjs"
   },
   "type": "module",
-  "version": "0.9.1"
+  "version": "0.10.0"
 }

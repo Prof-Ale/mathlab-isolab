@@ -1,5 +1,129 @@
 # Changelog
 
+## v0.10.0 — 2026-12-13
+
+Fase 0 da integração IsoLab ↔ MathLab Aulas Visuais (autorizada pelo
+Professor Alê; só o lado IsoLab — nenhum outro repositório alterado),
+**reconciliada com a especificação técnica detalhada do Professor Alê
+de 2026-12-13**. A spec chama esta entrega de "v0.9.2"; mantemos
+**v0.10.0** porque a v0.10.0 local nunca foi publicada — regredir o
+número criaria duas versões distintas com o mesmo nome no histórico
+local e no pacote de continuidade, sem nenhum ganho. Nenhuma cena nova
+e nenhuma removida: **os módulos do IsoLab estão definidos e não
+diminuem** — as 60 cenas permanecem no manifesto, na navegação e no
+catálogo com o mesmo peso; preencher mediação/fallback só no piloto é
+faseamento, não redução de escopo.
+
+- **Deep-link por cena e passo:** URL canônica `/#<sceneId>` e
+  `/#<sceneId>?passo=<1..N>` (passo 1-based para o professor, 0-based
+  internamente; passo 1 é o padrão e fica fora da URL canônica).
+  Router `parseRoute(location.hash, SCENES)` em `src/deep-link.js`:
+  remove o `#`, separa sceneId/query, busca exata e case-sensitive;
+  id desconhecido ou hash malformado cai na primeira cena
+  (`SCENES[0]`) com toast acessível (`role=status`,
+  `aria-live=polite`) "Cena não encontrada; exibindo cena inicial." —
+  nunca throw, nunca tela branca. Passo inválido/NaN/não
+  inteiro/`< 1` cai no passo 1; passo acima do máximo sofre **clamp
+  para o máximo** (`?passo=99` abre no passo 4) — decisão do
+  coordenador que resolve a inconsistência da spec nesse ponto.
+- **Histórico (decisão revista do Professor Alê, 2026-12-13):**
+  trocar de **cena** sincroniza a URL com `history.pushState` — o
+  botão Voltar do aluno desfaz a troca de cena, como ele espera de
+  qualquer navegação — e trocar de **passo** (ou embed/modo, ou
+  normalizar URL inválida/fora da faixa) usa `history.replaceState`,
+  para o Voltar não virar uma escada de passos. Substitui o
+  replaceState-para-tudo da spec original: o argumento do Voltar do
+  aluno venceu o de não poluir o histórico. Política em ponto único
+  (`historyActionForChange`), testada; edição manual do hash e
+  voltar/avançar funcionam via `hashchange`/`popstate`.
+- **`embed=1` reservado (spec):** flag reconhecida pelo parser e
+  preservada na URL ao navegar, **sem alteração visual** nesta fase
+  (a implementação anterior ocultava abas/rodapé; removido).
+  `modo=projecao` permanece como extra documentado do IsoLab, fora da
+  spec: oculta cabeçalho/abas/rodapé e ocupa a largura, mantendo
+  título da cena, player, controles, parâmetros e descrição
+  acessível. Acessibilidade inalterada nos dois casos.
+- **Catálogo exportado:** `catalogo.json` na raiz do site, contrato
+  `mathlab.isolab-catalogo/1`. Gerador em
+  `scripts/gerar-catalogo.mjs` + arquivo na raiz porque é a raiz que o
+  GitHub Pages serve neste repositório (`tools/`, `dist/` ou
+  `public/` não seriam publicados). Determinístico byte a byte, sem
+  carimbo de tempo variável; teste roda o gerador duas vezes e
+  compara os bytes, além do teste de sincronização com as fontes.
+  Campos da spec expostos aditivamente, sem quebrar os anteriores:
+  `versaoIsoLab`, `totalCenas` (60), `hashManifesto` (alias de
+  `manifestoSha256`, mesmo valor) e, por cena, `id`, `titulo`,
+  `subtitulo`, `area`, `grupo`, `totalPassos` (real, do manifesto),
+  `formulaPrincipal` e `conceitoChave` (derivados da fonte didática:
+  piloto em rascunho preenchido; demais `null` com
+  `didatica.status: "pendente"` — faseamento, não redução),
+  `urlCanonica` (URL profunda canônica) e `curriculum`
+  (`{ status: "sem-vinculo-aprovado" }` — nenhum vínculo curricular
+  inventado; candidatos em rascunho ficam fora do catálogo).
+  Regenerar com `npm run catalogo` é obrigatório ao adicionar cena,
+  preencher didática ou gerar fallback; nunca editar à mão. Sem dados
+  pessoais, sem texto protegido.
+- **Mediação didática (piloto):** campo `didatica` por cena
+  (`status`, `conceitoCentral`, `erroComum`, `perguntaDisparadora`,
+  `suporteDUA`, `formulaPrincipal`), com fonte editorial versionada
+  em `src/didatica.json`. Rascunho de qualidade para o piloto de
+  Matemática — frações, porcentagem, área e perímetro, média,
+  mediana/moda — aguardando revisão do Professor Alê; as outras 55
+  cenas entram como `pendente` explícito, campos nulos. A
+  `formulaPrincipal` não é derivada automaticamente das demais cenas:
+  a fórmula do passo final é um exemplo com números, não a fórmula
+  geral. **Fronteira de metadados (decisão do Professor Alê,
+  2026-12-13):** o IsoLab/catalogo.json exporta o que é da cena
+  (`conceitoChave`, `formulaPrincipal`, `totalPassos` etc.);
+  `erroComum`/`perguntaDisparadora`/`suporteDUA` são mediação
+  dependente de ano/bimestre/turma e a mediação oficial mora no
+  MathLab Aulas Visuais (bloco `ecossistema`). No IsoLab o rascunho
+  do piloto fica só como **sugestão não-oficial**, marcada no
+  catálogo em `didatica.mediacao { status, campos, nota }`
+  (`"sugestao-nao-oficial"` no piloto, `"pendente"` nas demais) e no
+  bloco `fronteiraMetadados` do topo — sem apagar o rascunho e sem
+  virar verdade única.
+- **Fallback visual offline em SVG textual (protótipo medido):**
+  imagens estáticas do passo final com parâmetros padrão para as 5
+  cenas do piloto, em `fallback/<id>.svg` (960×600), referenciadas
+  no catálogo como `fallbackVisual { caminho, tipo, largura, altura,
+  bytes, passo, parametros }` (`tipo: "image/svg+xml"`); `null` nas
+  demais (faseamento, não corte). **Troca PNG → SVG por motivo
+  técnico de publicação:** a rota disponível (`github push-files`/
+  MCP `push_files`) só aceita snapshot UTF-8 — os PNGs binários
+  faziam o push falhar ("snapshot file … is not UTF-8"). Os 5 PNGs
+  foram removidos e substituídos por SVG gerado das operações reais
+  do motor sem navegador (`npm run fallback`:
+  `scripts/registrar-cena.mjs` grava o desenho,
+  `scripts/gerar-fallback.mjs` converte em polígonos/círculos/
+  linhas/textos com fonte sans genérica, sem referências externas,
+  determinístico byte a byte; o rasterizador Pillow saiu). Não é
+  redução de escopo: as 60 cenas permanecem e o fallback segue
+  faseado no piloto. Peso medido: 16.913 a 61.558 bytes por cena,
+  **154.339 bytes no total**, abaixo dos **164.948 bytes** dos PNGs
+  removidos (28.538–35.755/cena); em gzip ≈12,5 KB no total.
+  Porcentagem é a única maior que o PNG (61.558 contra 35.750: grade
+  10×10 = 758 elementos); em troca escala sem borrar e o texto é
+  selecionável, com a limitação de a fonte ser a sans do sistema do
+  visualizador. Na mesma média, as 60 cenas custariam ≈1,9 MB
+  (≈150 KB em gzip) — viável em fases. Teste novo varre a árvore
+  publicada e cobra UTF-8 válido sem binário, para o problema não
+  voltar.
+- **Id de cena imutável + alias:** regra documentada em
+  `docs/contrato-mathlab-iso-1.md` e no guia de autoria, com teste de
+  ids únicos em kebab-case com prefixo de área. Renomear exige id
+  novo + alias antigo→novo em `SCENE_ID_ALIASES`
+  (`src/deep-link.js`, hoje vazio e testado com alias sintético); o
+  router resolve o alias e a URL é normalizada para o id canônico.
+- Testes: 95/95 em `tests/integracao.test.mjs` e demais: parsing
+  `#id` e `#id?passo=3`, `#inexistente` com fallback + toast, clamp
+  `?passo=99` → 4, passo inválido → 1, embed no parser sem efeito
+  visual, política de histórico push-cena/replace-passo, alias,
+  fronteira de metadados (sugestão não-oficial), esquema da spec nas
+  60 cenas, fallback SVG (esquema, teto de peso, determinismo 2×
+  byte a byte), árvore publicada só UTF-8 e determinismo do gerador
+  do catálogo 2× byte a byte.
+
 ## v0.9.1 — 2026-12-13
 
 Correção de navegação: a v0.9.0 publicou as 8 cenas de Termologia e
