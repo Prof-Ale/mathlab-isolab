@@ -55,6 +55,14 @@ import { computeSimpleInterest } from "../src/scenes/matematica/juros-simples.js
 import { computeCompoundInterest } from "../src/scenes/matematica/juros-compostos.js";
 import { computeExponential } from "../src/scenes/matematica/funcao-exponencial.js";
 import { computeLog } from "../src/scenes/matematica/logaritmo.js";
+import { computeScales } from "../src/scenes/fisica/escalas-termometricas.js";
+import { computeLinearExpansion } from "../src/scenes/fisica/dilatacao-linear.js";
+import { computeCalorimetry, WATER_SPECIFIC_HEAT } from "../src/scenes/fisica/calorimetria.js";
+import { computeIsothermal } from "../src/scenes/fisica/gases-transformacoes.js";
+import { computeWave } from "../src/scenes/fisica/ondas.js";
+import { computeDoppler } from "../src/scenes/fisica/efeito-doppler.js";
+import { computePhotoelectric } from "../src/scenes/fisica/efeito-fotoeletrico.js";
+import { computeHalfLife } from "../src/scenes/fisica/decaimento-meia-vida.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -78,7 +86,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 52);
+  assert.equal(SCENES.length, 60);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -707,4 +715,66 @@ test("logaritmo: log_b(y) = x ⟺ b^x = y (log₁₀1000 = 3, log₂8 = 3)", () 
   assert.ok(Math.abs(computeLog(10, 1000).check - 1000) < 1e-9);
   assert.equal(computeLog(10, 1).log, 0);
   assert.ok(Math.abs(computeLog(2, 100).log - 6.643856) < 1e-6);
+});
+
+test("escalas termométricas: TF = 1,8·TC + 32, TK = TC + 273 (25 °C = 77 °F = 298 K)", () => {
+  assert.deepEqual(computeScales(25), { tc: 25, tf: 77, tk: 298 });
+  assert.deepEqual(computeScales(0), { tc: 0, tf: 32, tk: 273 }); // gelo
+  assert.deepEqual(computeScales(100), { tc: 100, tf: 212, tk: 373 }); // vapor
+  assert.equal(computeScales(-273).tk, 0); // zero absoluto (aprox. escolar)
+  assert.equal(computeScales(-40).tf, -40); // °C e °F coincidem
+});
+
+test("dilatação linear: ΔL = L0·α·ΔT (10 m de aço, ΔT = 50 °C → 6 mm)", () => {
+  const d = computeLinearExpansion({ l0: 10, alpha: 12, deltaT: 50 });
+  assert.ok(Math.abs(d.deltaL - 0.006) < 1e-12);
+  assert.ok(Math.abs(d.deltaLMm - 6) < 1e-9);
+  assert.equal(computeLinearExpansion({ l0: 10, alpha: 12, deltaT: 0 }).deltaLMm, 0);
+  // Dobrar L0 dobra ΔL.
+  assert.ok(Math.abs(computeLinearExpansion({ l0: 20, alpha: 12, deltaT: 50 }).deltaLMm - 12) < 1e-9);
+});
+
+test("calorimetria: Q = m·c·ΔT (0,5 kg de água, ΔT = 20 °C → 42 kJ)", () => {
+  assert.equal(WATER_SPECIFIC_HEAT, 4200);
+  assert.deepEqual(computeCalorimetry({ m: 0.5, c: 4200, deltaT: 20 }), { q: 42000, qKJ: 42 });
+  assert.equal(computeCalorimetry({ m: 1, c: 4200, deltaT: 1 }).q, 4200);
+  assert.equal(computeCalorimetry({ m: 2, c: 4200, deltaT: 0 }).q, 0);
+});
+
+test("gases: isotérmica P1·V1 = P2·V2 (2 atm × 3 L → 1 atm × 6 L)", () => {
+  assert.equal(computeIsothermal({ p1: 2, v1: 3, p2: 1 }).v2, 6);
+  assert.equal(computeIsothermal({ p1: 1, v1: 6, p2: 3 }).v2, 2); // comprimir
+  assert.equal(computeIsothermal({ p1: 2, v1: 3, p2: 2 }).v2, 3); // sem mudança
+});
+
+test("ondas: v = λ·f e T = 1/f (λ = 2 m, f = 5 Hz → v = 10 m/s, T = 0,2 s)", () => {
+  assert.deepEqual(computeWave({ lambda: 2, f: 5 }), { v: 10, period: 0.2 });
+  assert.equal(computeWave({ lambda: 0.5, f: 340 }).v, 170);
+  assert.equal(computeWave({ lambda: 3, f: 1 }).period, 1);
+});
+
+test("efeito Doppler: f' = f·v/(v ∓ vf), observador parado (306 Hz, v = 340, vf = 34)", () => {
+  const d = computeDoppler({ f: 306, v: 340, vf: 34 });
+  assert.equal(d.fApproach, 340); // aproximação: sobe
+  assert.ok(Math.abs(d.fRecede - 278.18) < 0.01); // afastamento: desce
+  const parado = computeDoppler({ f: 440, v: 340, vf: 0 });
+  assert.equal(parado.fApproach, 440);
+  assert.equal(parado.fRecede, 440);
+});
+
+test("efeito fotoelétrico: Ec,máx = h·f − φ, corte f0 = φ/h (h ≈ 4,14×10⁻¹⁵ eV·s)", () => {
+  const e = computePhotoelectric({ f: 10, phi: 2.07 }); // f em ×10¹⁴ Hz
+  assert.ok(Math.abs(e.ePhoton - 4.14) < 1e-9);
+  assert.ok(Math.abs(e.ecMax - 2.07) < 1e-9);
+  assert.ok(Math.abs(e.fCutoff - 5) < 1e-9);
+  // Abaixo do corte não ejeta, por maior que seja a intensidade.
+  assert.equal(computePhotoelectric({ f: 4, phi: 2.07 }).ecMax, 0);
+  assert.equal(computePhotoelectric({ f: 5, phi: 2.07 }).ecMax, 0); // no corte, Ec = 0
+});
+
+test("decaimento: N = N0·(1/2)^(t/T) (80 g → 10 g após 3 meias-vidas)", () => {
+  assert.deepEqual(computeHalfLife({ n0: 80, t: 3, halfLife: 1 }), { n: 10, halfLives: 3 });
+  assert.equal(computeHalfLife({ n0: 80, t: 0, halfLife: 1 }).n, 80);
+  assert.equal(computeHalfLife({ n0: 80, t: 1, halfLife: 1 }).n, 40);
+  assert.equal(computeHalfLife({ n0: 100, t: 10, halfLife: 5 }).n, 25); // t/T = 2
 });

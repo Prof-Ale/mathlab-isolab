@@ -53,13 +53,22 @@ import { resistorsScene } from "./fisica/resistores.js";
 import { consumptionScene } from "./fisica/potencia-consumo.js";
 import { capacitorScene } from "./fisica/capacitores.js";
 import { inductionScene } from "./fisica/inducao.js";
+import { thermometricScalesScene } from "./fisica/escalas-termometricas.js";
+import { linearExpansionScene } from "./fisica/dilatacao-linear.js";
+import { calorimetryScene } from "./fisica/calorimetria.js";
+import { gasTransformationsScene } from "./fisica/gases-transformacoes.js";
+import { wavesScene } from "./fisica/ondas.js";
+import { dopplerScene } from "./fisica/efeito-doppler.js";
+import { photoelectricScene } from "./fisica/efeito-fotoeletrico.js";
+import { halfLifeScene } from "./fisica/decaimento-meia-vida.js";
 
 export const CONTRACT = "mathlab.iso/1";
 
 // Ordem de exibição: por subárea (campo group de cada cena) —
 // Matemática · Números, Álgebra, Geometria, Estatística e probabilidade
 // e Financeira e funções; Física · Mecânica e
-// Fluidos e energia, Óptica e Eletricidade. Veja docs/roteiro-lotes.md.
+// Fluidos e energia, Óptica, Eletricidade, Termologia e
+// Ondas e moderna. Veja docs/roteiro-lotes.md.
 export const SCENES = [
   fractionsScene, percentScene, powerScene,
   equationScene, affineScene, notableProductScene, ruleOfThreeScene,
@@ -75,6 +84,9 @@ export const SCENES = [
   eyeScene, dispersionScene, shadowScene, pinholeScene,
   coulombScene, electricFieldScene, potentialScene, ohmScene,
   resistorsScene, consumptionScene, capacitorScene, inductionScene,
+  thermometricScalesScene, linearExpansionScene, calorimetryScene,
+  gasTransformationsScene,
+  wavesScene, dopplerScene, photoelectricScene, halfLifeScene,
 ];
 
 /** Valida uma definição de cena contra o contrato mathlab.iso/1.

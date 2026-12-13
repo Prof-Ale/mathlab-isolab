@@ -1,5 +1,47 @@
 # Changelog
 
+## v0.9.0 — 2026-12-13
+
+Lote Física Termologia, Ondas e Física Moderna: 8 cenas novas
+(60 no total), mirando temas recorrentes de ENEM, vestibulares,
+concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA. Roteiro em
+`docs/roteiro-lotes.md`. Constantes e hipóteses declaradas nas cenas:
+TK = TC + 273 (aproximação escolar), α do aço como valor típico de
+livro, c da água = 4.200 J/(kg·°C) de livro, gás ideal com T em
+kelvin, v do som ≈ 340 m/s, h ≈ 4,14×10⁻¹⁵ eV·s e φ de metal-exemplo,
+natureza estatística do decaimento. Escalas esquemáticas declaradas
+(dilatação exagerada, frentes do Doppler, altura do êmbolo).
+
+- Termologia/Escalas termométricas: três termômetros lado a lado,
+  colunas na mesma altura; `TF = 1,8·TC + 32`, `TK = TC + 273`
+  (25 °C = 77 °F = 298 K), pontos fixos gelo/vapor e zero absoluto
+  com escala cortada declarada.
+- Termologia/Dilatação linear: barra aquecendo sobre apoios;
+  `ΔL = L0·α·ΔT` (10 m de aço, α = 12×10⁻⁶ /°C, ΔT = 50 °C → 6 mm),
+  juntas de dilatação em trilhos e pontes.
+- Termologia/Calorimetria: recipiente de água sobre fonte de calor;
+  `Q = m·c·ΔT` (0,5 kg × 4.200 × 20 °C = 42 kJ), calor sensível ×
+  latente com platô conceitual, sem quantificar L.
+- Termologia/Gases e transformações: cilindro com êmbolo e
+  partículas; isotérmica `P1·V1 = P2·V2` (2 atm × 3 L → 1 atm × 6 L),
+  isobárica/isocórica qualitativas com T em kelvin.
+- Ondas e moderna/Ondas: corda senoidal em painel frontal;
+  `v = λ·f`, `T = 1/f` (λ = 2 m, f = 5 Hz → v = 10 m/s, T = 0,2 s),
+  amplitude não altera v neste modelo, transversal × longitudinal.
+- Ondas e moderna/Efeito Doppler: sirene e frentes circulares
+  comprimidas à frente; observador parado, `f' = f·v/(v ∓ vf)`
+  (306 Hz, v = 340 m/s, vf = 34 m/s → 340 Hz à frente, ≈ 278 Hz atrás).
+- Ondas e moderna/Efeito fotoelétrico: placa metálica e fótons;
+  `Ec,máx = h·f − φ` e corte `f0 = φ/h` (φ = 2,07 eV de metal-exemplo,
+  f = 10×10¹⁴ Hz → Ec,máx = 2,07 eV); abaixo do corte, intensidade
+  não ejeta elétron.
+- Ondas e moderna/Decaimento e meia-vida: blocos da amostra sumindo
+  pela metade; `N = N0·(1/2)^(t/T)` (80 g → 10 g após 3 meias-vidas),
+  vale em média para muitos átomos.
+- Navegação: novas subáreas Física · Termologia e
+  Física · Ondas e moderna.
+- Testes: 71/71 (8 novos, um por cena, com valores conferíveis à mão).
+
 ## v0.8.0 — 2026-12-13
 
 Lote Matemática Estatística, Probabilidade e Financeira: 8 cenas novas

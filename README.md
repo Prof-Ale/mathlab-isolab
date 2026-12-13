@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.8.0 (52 cenas em lotes)
+## Cenas da v0.9.0 (60 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -71,6 +71,14 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Matemática · Financeira e funções | **Função exponencial** | Painel frontal `y = a·b^x`; a, b e x ajustáveis; crescimento (b > 1), decaimento (0 < b < 1) e assíntota y = 0 |
 | Matemática · Financeira e funções | **Logaritmo** | Degraus de potências da base; `log_b(y) = x ⟺ b^x = y`, escala logarítmica e domínio declarados |
 | Física · Eletricidade | **Indução** | Ímã entrando/saindo da bobina e galvanômetro; `ε = ΔΦ/Δt`, sentido por Lenz |
+| Física · Termologia | **Escalas termométricas** | Três termômetros lado a lado; temperatura ajustável; `TF = 1,8·TC + 32`, `TK = TC + 273` (aprox. escolar), pontos fixos e zero absoluto |
+| Física · Termologia | **Dilatação linear** | Barra aquecendo sobre apoios; `L0`, `ΔT` e `α` ajustáveis; `ΔL = L0·α·ΔT` em mm, aumento exagerado declarado |
+| Física · Termologia | **Calorimetria** | Recipiente de água sobre fonte de calor; `m` e `ΔT` ajustáveis; `Q = m·c·ΔT` com c da água de livro, sensível × latente (platô) |
+| Física · Termologia | **Gases e transformações** | Cilindro com êmbolo e partículas; `P1`, `V1`, `P2` ajustáveis; isotérmica `P1·V1 = P2·V2`, gás ideal, T em kelvin |
+| Física · Ondas e moderna | **Ondas** | Corda senoidal em painel frontal; `λ`, `f` e amplitude ajustáveis; `v = λ·f`, `T = 1/f`, transversal × longitudinal |
+| Física · Ondas e moderna | **Efeito Doppler** | Sirene emitindo frentes circulares; `f` e `vf` ajustáveis; observador parado, `f' = f·v/(v ∓ vf)` com v do som ≈ 340 m/s declarado |
+| Física · Ondas e moderna | **Efeito fotoelétrico** | Placa metálica e fótons; `f`, `φ` e intensidade ajustáveis; `Ec,máx = h·f − φ`, frequência de corte, h declarado |
+| Física · Ondas e moderna | **Decaimento e meia-vida** | Blocos da amostra sumindo pela metade; `N0` e meias-vidas ajustáveis; `N = N0·(1/2)^(t/T)`, natureza estatística declarada |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
 parâmetros ajustáveis, fórmula e legenda ao vivo, descrição acessível,
@@ -127,8 +135,9 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.5 — Física Mecânica**: Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
 - **v0.6 — Física Óptica**: Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
 - **v0.7 — Física Eletricidade**: Lei de Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores, Potência e consumo, Capacitores, Indução — 44 cenas no total, nova subárea Física · Eletricidade.
-- **v0.8 — Matemática Estatística, Probabilidade e Financeira** (esta versão): Média aritmética, Mediana/moda/amplitude, Probabilidade, Análise combinatória, Juros simples, Juros compostos, Função exponencial, Logaritmo — 52 cenas no total, novas subáreas Matemática · Estatística e probabilidade e Matemática · Financeira e funções. Valores monetários são exemplos didáticos, sem taxa real nem promessa de rendimento.
-- **Depois:** Física (termologia, ondas e acústica, física moderna), conforme a prioridade do Professor Alê.
+- **v0.8 — Matemática Estatística, Probabilidade e Financeira**: Média aritmética, Mediana/moda/amplitude, Probabilidade, Análise combinatória, Juros simples, Juros compostos, Função exponencial, Logaritmo — 52 cenas no total, novas subáreas Matemática · Estatística e probabilidade e Matemática · Financeira e funções. Valores monetários são exemplos didáticos, sem taxa real nem promessa de rendimento.
+- **v0.9 — Física Termologia, Ondas e Física Moderna** (esta versão): Escalas termométricas, Dilatação linear, Calorimetria, Gases e transformações, Ondas, Efeito Doppler, Efeito fotoelétrico, Decaimento e meia-vida — 60 cenas no total, novas subáreas Física · Termologia e Física · Ondas e moderna. Constantes e hipóteses declaradas nas cenas.
+- **Depois:** em aberto, conforme a prioridade do Professor Alê.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença

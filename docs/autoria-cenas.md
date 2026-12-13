@@ -52,7 +52,7 @@ O crescimento é em lotes, na ordem do Professor Alê — veja
 (próximos lotes propostos) e
 o critério de entrada de uma cena.
 
-- Já publicadas (v0.8.0, 52 cenas): Volume, Frações equivalentes, Área e
+- Já publicadas (v0.9.0, 60 cenas): Volume, Frações equivalentes, Área e
   perímetro, Pitágoras, Porcentagem, Potenciação, Equação do 1º grau,
   Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas,
   Semelhança, Circunferência e círculo, Trigonometria, Média aritmética,
@@ -65,4 +65,7 @@ o critério de entrada de uma cena.
   plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano,
   Dispersão, Sombra e penumbra, Câmara escura (Física · Óptica); Lei de
   Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores,
-  Potência e consumo, Capacitores, Indução (Física · Eletricidade).
+  Potência e consumo, Capacitores, Indução (Física · Eletricidade);
+  Escalas termométricas, Dilatação linear, Calorimetria, Gases e
+  transformações (Física · Termologia); Ondas, Efeito Doppler, Efeito
+  fotoelétrico, Decaimento e meia-vida (Física · Ondas e moderna).

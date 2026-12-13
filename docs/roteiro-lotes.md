@@ -65,6 +65,19 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
 - Navegação: novas subáreas Matemática · Estatística e probabilidade
   e Matemática · Financeira e funções.
 
+### v0.9.0 — Física Termologia, Ondas e Física Moderna (8 cenas, 60 no total)
+- Termologia: Escalas termométricas (°C/°F/K, zero absoluto) ·
+  Dilatação linear · Calorimetria (sensível × latente) · Gases e
+  transformações (isotérmica, gás ideal).
+- Ondas e moderna: Ondas (`v = λ·f`) · Efeito Doppler (observador
+  parado) · Efeito fotoelétrico (corte `f0 = φ/h`) · Decaimento e
+  meia-vida (estatístico).
+- Navegação: novas subáreas Física · Termologia e
+  Física · Ondas e moderna.
+- Constantes declaradas: TK = TC + 273 (aprox. escolar), α do aço e
+  c da água como valores de livro, v do som ≈ 340 m/s,
+  h ≈ 4,14×10⁻¹⁵ eV·s com φ de metal-exemplo.
+
 ## Próximos lotes (ordem do Alê)
 
 ### Matemática — temas restantes candidatos
@@ -85,7 +98,8 @@ Para lotes futuros de Matemática (seleção final do Alê):
   solenoide.
 
 ### Próximos lotes propostos (aguardando prioridade do Alê)
-- Física: termologia; ondas e acústica; física moderna.
+- Em aberto: o próximo lote aguarda a prioridade do Alê (candidatos
+  de Matemática e Física listados acima).
 
 Sempre em lotes, sem misturar integração com outros projetos.
 
