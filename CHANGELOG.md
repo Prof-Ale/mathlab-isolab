@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.1 — 2026-12-13
+
+Correção de navegação: a v0.9.0 publicou as 8 cenas de Termologia e
+Ondas e moderna no manifesto (60 cenas), mas a lista de abas
+(`TAB_GROUPS`) não ganhou os dois grupos novos, então as cenas novas
+ficaram inacessíveis pela interface. A lista foi extraída para
+`src/tab-groups.js` com os grupos Física · Termologia e
+Física · Ondas e moderna, e um teste de regressão permanente garante
+que todo grupo do manifesto tem aba (e nenhuma aba é vazia).
+
 ## v0.9.0 — 2026-12-13
 
 Lote Física Termologia, Ondas e Física Moderna: 8 cenas novas

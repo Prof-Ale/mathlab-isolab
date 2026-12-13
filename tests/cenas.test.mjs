@@ -64,6 +64,7 @@ import { computeDoppler } from "../src/scenes/fisica/efeito-doppler.js";
 import { computePhotoelectric } from "../src/scenes/fisica/efeito-fotoeletrico.js";
 import { computeHalfLife } from "../src/scenes/fisica/decaimento-meia-vida.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
+import { TAB_GROUPS } from "../src/tab-groups.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -95,6 +96,21 @@ test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
     }
     assert.ok(scene.describe(params).length > 40, `${scene.id} descrição acessível`);
   }
+});
+
+test("navegação: todo grupo do manifesto tem aba e nenhuma aba é vazia", () => {
+  // Regressão da v0.9.0: Termologia e Ondas e moderna entraram no
+  // manifesto sem entrar em TAB_GROUPS e as 8 cenas sumiram da interface.
+  const key = (area, group) => `${area} · ${group}`;
+  const manifestGroups = new Set(SCENES.map(s => key(s.area, s.group ?? s.area)));
+  const tabGroups = new Set(TAB_GROUPS.map(t => key(t.area, t.group)));
+  assert.deepEqual([...manifestGroups].filter(g => !tabGroups.has(g)), [],
+    "grupo do manifesto sem aba em TAB_GROUPS");
+  assert.deepEqual([...tabGroups].filter(g => !manifestGroups.has(g)), [],
+    "aba em TAB_GROUPS sem nenhuma cena");
+  const reachable = TAB_GROUPS.reduce((n, t) =>
+    n + SCENES.filter(s => s.area === t.area && (s.group ?? s.area) === t.group).length, 0);
+  assert.equal(reachable, SCENES.length, "toda cena alcançável por alguma aba");
 });
 
 test("schema do contrato existe e declara mathlab.iso/1", () => {

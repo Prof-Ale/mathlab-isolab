@@ -2,6 +2,7 @@
 import { createIsoRenderer, clamp, lerp, easeOutCubic, fmt } from "./iso-engine.js";
 import { STEP_TARGETS, stepIndexForProgress, clampStep } from "./player.js";
 import { SCENES, defaultParams } from "./scenes/manifest.js";
+import { TAB_GROUPS } from "./tab-groups.js";
 
 const $ = id => document.getElementById(id);
 const canvas = $("scene");
@@ -17,20 +18,7 @@ const state = {
   last: 0,
 };
 
-// Navegação por subáreas: Matemática em Números, Álgebra, Geometria,
-// Estatística e probabilidade e Financeira e funções;
-// Física em Mecânica, Fluidos e energia, Óptica e Eletricidade. Ordem fixa.
-const TAB_GROUPS = [
-  { area: "Matemática", group: "Números", label: "Matemática · Números" },
-  { area: "Matemática", group: "Álgebra", label: "Matemática · Álgebra" },
-  { area: "Matemática", group: "Geometria", label: "Matemática · Geometria" },
-  { area: "Matemática", group: "Estatística e probabilidade", label: "Matemática · Estatística e probabilidade" },
-  { area: "Matemática", group: "Financeira e funções", label: "Matemática · Financeira e funções" },
-  { area: "Física", group: "Mecânica", label: "Física · Mecânica" },
-  { area: "Física", group: "Fluidos e energia", label: "Física · Fluidos e energia" },
-  { area: "Física", group: "Óptica", label: "Física · Óptica" },
-  { area: "Física", group: "Eletricidade", label: "Física · Eletricidade" },
-];
+// Navegação por subáreas: lista em tab-groups.js (testada contra o manifesto).
 
 function buildTabs() {
   const tabs = $("tabs");
