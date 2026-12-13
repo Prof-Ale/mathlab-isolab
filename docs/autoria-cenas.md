@@ -1,0 +1,53 @@
+# Guia de autoria — como pedir e criar um assunto novo
+
+Sim: dá para pedir mais assuntos e o motor cria a cena nova sem ser
+reescrito. Cada assunto vira **um módulo de cena** seguindo o contrato
+[`mathlab.iso/1`](contrato-mathlab-iso-1.md).
+
+## Como pedir um assunto novo (para o Professor Alê)
+
+Um pedido completo tem cinco itens:
+
+1. **Assunto e área** — ex.: "Frações em blocos, Matemática, 6º ano".
+2. **A ideia visual** — o que a maquete mostra (blocos, tanque, rampa, circuito…).
+3. **Os 4 passos** — a ordem da explicação: pergunta → construção → relação → fórmula/resultado.
+4. **Parâmetros ajustáveis** — o que o aluno pode mudar (dimensões, profundidade, massa…) com faixa e unidade.
+5. **Fórmula e constantes** — com unidades e arredondamento desejado.
+
+Exemplo de pedido pronto:
+
+> Nova cena IsoLab: Energia potencial e cinética numa rampa, Física.
+> Carrinho desce a rampa; passos: no topo (só potencial), descendo
+> (conversão), embaixo (só cinética), conservação da energia.
+> Parâmetros: altura 1–5 m, massa 0,5–2 kg. g = 9,8 m/s², energia em joules.
+
+## Como a cena é criada (para quem programa)
+
+1. Criar `src/scenes/<area>/<assunto>.js` exportando a definição da cena
+   (use `src/scenes/matematica/volume.js` como molde).
+2. Exportar a função de cálculo pura (ex.: `computeVolume`) separada do desenho.
+3. Registrar a cena em `src/scenes/manifest.js` (import + entrada em `SCENES`).
+4. Escrever testes da fórmula e dos valores de referência em `tests/`.
+5. Rodar `npm test` — inclui validação do contrato de todas as cenas.
+
+Nada em `src/iso-engine.js`, `src/player.js` ou `src/app.js` precisa mudar
+para uma cena comum. Se um assunto exigir uma primitiva nova (ex.: prisma,
+cilindro, seta curva), ela entra no motor como capacidade genérica, com teste
+de projeção, e fica disponível para todas as cenas.
+
+## Critérios de validação antes de publicar a cena
+
+- [ ] Fórmula e valores conferidos por teste automatizado **e** revisão do Alê.
+- [ ] Unidades visíveis; constantes e arredondamento declarados na cena.
+- [ ] 4 passos com textos curtos; fórmula em destaque a cada passo.
+- [ ] Descrição acessível equivalente à animação.
+- [ ] Legível em mobile e desktop (incl. 1366×768); quadro final funciona parado.
+- [ ] Sem chamadas externas, sem dados pessoais, sem texto protegido.
+- [ ] `npm test` verde, incluindo o validador do contrato.
+
+## Roteiro de assuntos sugeridos
+
+- Matemática: frações em blocos, área e perímetro, sólidos e planificações,
+  coordenadas no espaço, Teorema de Pitágoras, porcentagem, potências de 10.
+- Física: energia numa rampa, forças e vetores, circuitos, ondas,
+  calor e mudanças de estado, movimento uniformemente variado.

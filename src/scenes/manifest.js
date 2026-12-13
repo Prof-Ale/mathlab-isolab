@@ -1,0 +1,54 @@
+// Manifesto de cenas do MathLab IsoLab.
+// Assunto novo = novo módulo de cena + uma entrada aqui. O motor e o
+// player não mudam. Veja docs/autoria-cenas.md.
+import { volumeScene } from "./matematica/volume.js";
+import { pressureScene } from "./fisica/pressao.js";
+
+export const CONTRACT = "mathlab.iso/1";
+
+export const SCENES = [volumeScene, pressureScene];
+
+/** Valida uma definição de cena contra o contrato mathlab.iso/1.
+ *  Retorna lista de erros (vazia = válida). Usado nos testes e pode ser
+ *  usado por ferramentas de autoria. */
+export function validateScene(scene) {
+  const errors = [];
+  if (!scene || typeof scene !== "object") return ["cena não é um objeto"];
+  if (scene.contract !== CONTRACT) errors.push(`contract deve ser "${CONTRACT}"`);
+  for (const field of ["id", "area", "subject", "title", "subtitle"])
+    if (typeof scene[field] !== "string" || !scene[field]) errors.push(`campo "${field}" ausente`);
+  if (!Array.isArray(scene.parameters) || scene.parameters.length === 0)
+    errors.push("parameters deve ser uma lista não vazia");
+  else for (const p of scene.parameters) {
+    if (!p.id || !p.label || !p.unit) errors.push(`parâmetro sem id/label/unit: ${JSON.stringify(p)}`);
+    if (!(p.min < p.max)) errors.push(`parâmetro ${p.id}: min deve ser menor que max`);
+    if (!(p.step > 0)) errors.push(`parâmetro ${p.id}: step deve ser positivo`);
+    if (p.default < p.min || p.default > p.max)
+      errors.push(`parâmetro ${p.id}: default fora da faixa [min, max]`);
+  }
+  if (!Array.isArray(scene.steps) || scene.steps.length !== 4)
+    errors.push("steps deve ter exatamente 4 passos");
+  else {
+    const ids = new Set(scene.steps.map(s => s.id));
+    if (ids.size !== scene.steps.length) errors.push("ids de passos duplicados");
+    for (const s of scene.steps) if (!s.title) errors.push(`passo ${s.id} sem título`);
+  }
+  for (const fn of ["stepContent", "describe", "draw"])
+    if (typeof scene[fn] !== "function") errors.push(`função "${fn}" ausente`);
+  return errors;
+}
+
+export function validateManifest(scenes = SCENES) {
+  const errors = [];
+  const ids = new Set();
+  for (const scene of scenes) {
+    errors.push(...validateScene(scene).map(e => `${scene?.id ?? "?"}: ${e}`));
+    if (ids.has(scene.id)) errors.push(`id de cena duplicado: ${scene.id}`);
+    ids.add(scene.id);
+  }
+  return errors;
+}
+
+export function defaultParams(scene) {
+  return Object.fromEntries(scene.parameters.map(p => [p.id, p.default]));
+}

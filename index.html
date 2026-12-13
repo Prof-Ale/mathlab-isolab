@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathLab IsoLab — Volume + Pressão</title>
+<meta name="description" content="Infográficos isométricos animados de Matemática e Física do MathLab Educação: volume com cubos unitários e pressão hidrostática. Matemática em Investigação.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo-card"><img src="assets/brand/logotipo.svg" alt="MathLab — Matemática em Investigação"></div>
+    <div>
+      <div class="eyebrow">MathLab Educação · Matemática em Investigação</div>
+      <h1>IsoLab: volume <span class="gold">e pressão</span></h1>
+      <p class="subtitle">Um mesmo motor isométrico, duas cenas: Matemática contando cubos unitários e Física descendo um sensor num tanque. Assuntos novos entram como cenas, sem reescrever o motor.</p>
+    </div>
+    <img class="badge-logo" src="assets/brand/logo-circular.svg" alt="Selo circular MathLab Educação">
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Escolher cena"></div>
+
+  <main class="layout">
+    <section class="card stage" aria-label="Animação isométrica">
+      <canvas id="scene" tabindex="0" role="img" aria-label="Cena isométrica animada. Use os controles abaixo ou as setas do teclado para avançar e voltar os passos."></canvas>
+      <div class="step-chips" id="stepChips" aria-label="Passos da cena"></div>
+      <div class="controls">
+        <button class="control" id="prev" type="button" aria-label="Passo anterior">← Passo</button>
+        <button class="control primary" id="play" type="button">▶ Reproduzir</button>
+        <button class="control" id="next" type="button" aria-label="Próximo passo">Passo →</button>
+        <input class="seek" id="seek" type="range" min="0" max="1000" value="80" aria-label="Posição da animação">
+        <span class="step-count" id="stepCount">1 / 4</span>
+        <button class="control" id="png" type="button">Exportar PNG</button>
+      </div>
+    </section>
+
+    <aside class="card" aria-live="polite">
+      <div class="eyebrow" id="sceneKicker">Matemática</div>
+      <h2 id="stepTitle"></h2>
+      <p id="stepText"></p>
+      <div class="formula" id="formula"></div>
+      <section class="params" id="params"></section>
+      <div class="legend" id="legend"></div>
+      <details>
+        <summary>Descrição acessível da cena</summary>
+        <p id="description"></p>
+      </details>
+    </aside>
+  </main>
+
+  <footer>
+    <p class="brand-line"><img src="assets/brand/logo-circular.svg" alt=""> MathLab IsoLab v0.1.0 — Matemática em Investigação</p>
+    <p>Motor e cenas originais do MathLab, inspirados na gramática visual do projeto
+    Isometric Infographic, de Lemomo (LemoLab), CC-BY-NC-4.0. Nenhum código ou arquivo
+    do projeto original foi copiado ou instalado. Código sob licença MIT; marca e logos
+    MathLab reservados. Valores físicos usam g = 9,8 m/s².</p>
+  </footer>
+  <p class="sr-only" id="live"></p>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
