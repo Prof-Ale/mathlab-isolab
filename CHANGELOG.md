@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.11.0 — 2026-12-13
+
+Metadados da cena completos em Matemática (autorização do Professor
+Alê em 2026-12-13, com os ajustes da auditoria do rascunho):
+
+- As 17 cenas de Matemática restantes ganham `conceitoChave` +
+  `formulaPrincipal` em `src/didatica.json` (status `rascunho`),
+  com os 3 ajustes auditados: juros declarando `i` decimal
+  (2%/mês ⇒ i = 0,02; 10% ⇒ i = 0,10), função exponencial com o
+  caso fronteira b = 1 e condições a > 0, b > 0, e ângulos/paralelas
+  com a ressalva de θ = 90° (oito ângulos retos). Condições mínimas
+  acrescentadas onde a fórmula exportada sozinha poderia induzir
+  erro (a, c ≠ 0 na regra de três; 0 ≤ p ≤ n na combinatória;
+  casos possíveis > 0; k > 0; θ agudo).
+- Matemática 22/22 com metadados da cena; as 38 cenas de Física
+  seguem `pendente` explícitas, para lote próprio. Fronteira
+  mantida: nenhum `erroComum`/`perguntaDisparadora`/`suporteDUA`
+  novo — mediação completa continua só no piloto de 5 cenas, como
+  sugestão não-oficial; a oficial mora no Aulas Visuais.
+- Validação da fonte didática aceita entrada só-da-cena e barra
+  mediação parcial; teste de cobertura cobra Matemática 22/22.
+  Nenhuma cena nova/removida: os 60 módulos permanecem íntegros.
+
 ## v0.10.1 — 2026-12-13
 
 Correção urgente da v0.10.0, que falhou em duas frentes apesar dos

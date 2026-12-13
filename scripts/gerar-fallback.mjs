@@ -323,7 +323,10 @@ function renderSvg(scene, recorded) {
 
 const didatica = JSON.parse(
   readFileSync(join(root, "src/didatica.json"), "utf8"));
-const sceneIds = Object.keys(didatica.cenas).sort();
+// Só o piloto com mediação completa ganha fallback; metadados
+// só-da-cena (Matemática desde a v0.11.0) não disparam geração.
+const sceneIds = Object.entries(didatica.cenas)
+  .filter(([, e]) => e.erroComum).map(([id]) => id).sort();
 const outDir = join(root, "fallback");
 mkdirSync(outDir, { recursive: true });
 let total = 0;

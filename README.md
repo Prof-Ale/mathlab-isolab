@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.10.1 (60 cenas em lotes)
+## Cenas da v0.11.0 (60 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -169,7 +169,7 @@ links. No topo vão `versaoIsoLab`, `totalCenas` (60) e `hashManifesto`
 (alias de `manifestoSha256`). Por cena vão id, título, subtítulo, área,
 grupo, assunto, `totalPassos` (real), `formulaPrincipal` e
 `conceitoChave` (derivados da fonte didática; `null` + status
-`pendente` fora do piloto), `urlCanonica` (URL profunda canônica),
+`pendente` nas cenas de Física), `urlCanonica` (URL profunda canônica),
 `curriculum` (`{ status: "sem-vinculo-aprovado" }` — nenhum vínculo
 curricular inventado) e dois campos aditivos anteriores:
 
@@ -188,9 +188,10 @@ curricular inventado) e dois campos aditivos anteriores:
   única e sem apagar o rascunho. O topo do catálogo declara a
   fronteira em `fronteiraMetadados`. A fonte editorial é
   [`src/didatica.json`](src/didatica.json) — nunca editar o
-  `catalogo.json` à mão. Hoje o piloto de Matemática (frações,
-  porcentagem, área e perímetro, média, mediana/moda) está em
-  rascunho e as outras 55 cenas em pendente: **isso é faseamento de
+  `catalogo.json` à mão. Desde a v0.11.0, as 22 cenas de Matemática
+  têm `conceitoChave` + `formulaPrincipal` em rascunho (mediação
+  completa só no piloto de 5 cenas) e as 38 de Física seguem em
+  pendente: **isso é faseamento de
   preenchimento, não redução de escopo** — os módulos do IsoLab estão
   definidos e não diminuem; as 60 cenas permanecem no catálogo e na
   navegação com o mesmo peso. A `formulaPrincipal` só entra escrita na

@@ -1,6 +1,6 @@
 {
   "contrato": "mathlab.isolab-catalogo/1",
-  "versaoIsoLab": "0.10.1",
+  "versaoIsoLab": "0.11.0",
   "contratoCena": "mathlab.iso/1",
   "urlBase": "https://prof-ale.github.io/mathlab-isolab/",
   "totalCenas": 60,
@@ -9,11 +9,11 @@
     "daCena": "IsoLab/catalogo.json exporta o que é da cena: id, titulo, subtitulo, area, grupo, assunto, totalPassos, conceitoChave, formulaPrincipal, urlCanonica e fallbackVisual.",
     "mediacao": "erroComum, perguntaDisparadora e suporteDUA dependem de ano/bimestre/turma: aqui são apenas sugestão não-oficial do piloto IsoLab; a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e pode divergir desta sugestão."
   },
-  "manifestoSha256": "fb7fc7b1f206cbc836295d2db382a9886bdde7fbfb8c94ac36a95f8efebf152b",
-  "hashManifesto": "fb7fc7b1f206cbc836295d2db382a9886bdde7fbfb8c94ac36a95f8efebf152b",
+  "manifestoSha256": "8840e5d8eeaa046775a61bc71e2165df0c2215f7d83798bbabde5d3074faa0bd",
+  "hashManifesto": "8840e5d8eeaa046775a61bc71e2165df0c2215f7d83798bbabde5d3074faa0bd",
   "resumo": {
-    "didaticaRascunho": 5,
-    "didaticaPendente": 55,
+    "didaticaRascunho": 22,
+    "didaticaPendente": 38,
     "fallbackVisual": 5
   },
   "cenas": [
@@ -109,20 +109,20 @@
       "grupo": "Números",
       "assunto": "Números e operações",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "aⁿ = a × a × … × a (n fatores); a⁰ = 1 (a ≠ 0); a¹ = a",
+      "conceitoChave": "Potência é multiplicação repetida da mesma base: o expoente conta quantas vezes a base entra como fator — não é base vezes expoente. Expoente 0 dá 1 (nenhum fator, sobra o elemento neutro) e expoente 1 dá a própria base.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-potenciacao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-potenciacao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Potência é multiplicação repetida da mesma base: o expoente conta quantas vezes a base entra como fator — não é base vezes expoente. Expoente 0 dá 1 (nenhum fator, sobra o elemento neutro) e expoente 1 dá a própria base.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "aⁿ = a × a × … × a (n fatores); a⁰ = 1 (a ≠ 0); a¹ = a",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -143,20 +143,20 @@
       "grupo": "Álgebra",
       "assunto": "Equações do 1º grau",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "a·x + b = c ⇒ a·x = c − b ⇒ x = (c − b)/a (a ≠ 0)",
+      "conceitoChave": "Resolver uma equação é desfazer operações mantendo o equilíbrio: o que se faz de um lado do sinal de igual, faz-se do outro. Isolar o x é aplicar as operações inversas na ordem contrária, e a conferência final prova a solução.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-equacao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-equacao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Resolver uma equação é desfazer operações mantendo o equilíbrio: o que se faz de um lado do sinal de igual, faz-se do outro. Isolar o x é aplicar as operações inversas na ordem contrária, e a conferência final prova a solução.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "a·x + b = c ⇒ a·x = c − b ⇒ x = (c − b)/a (a ≠ 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -177,20 +177,20 @@
       "grupo": "Álgebra",
       "assunto": "Funções",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "f(x) = m·x + b, com m = Δy/Δx e f(0) = b",
+      "conceitoChave": "Na função afim, cada passo igual em x produz o mesmo passo em y: m é essa taxa constante (inclinação da reta) e b é o valor inicial, onde a reta cruza o eixo y. O sinal de m decide se a função cresce, decresce ou é constante.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-afim",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-afim",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Na função afim, cada passo igual em x produz o mesmo passo em y: m é essa taxa constante (inclinação da reta) e b é o valor inicial, onde a reta cruza o eixo y. O sinal de m decide se a função cresce, decresce ou é constante.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "f(x) = m·x + b, com m = Δy/Δx e f(0) = b",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -211,20 +211,20 @@
       "grupo": "Álgebra",
       "assunto": "Expressões algébricas",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "(a + b)² = a² + 2ab + b²",
+      "conceitoChave": "(a + b)² é a área de um quadrado de lado a + b: ela se decompõe em a², b² e dois retângulos ab. É por isso que (a + b)² ≠ a² + b² — faltariam os dois retângulos do meio.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-produtos-notaveis",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-produtos-notaveis",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "(a + b)² é a área de um quadrado de lado a + b: ela se decompõe em a², b² e dois retângulos ab. É por isso que (a + b)² ≠ a² + b² — faltariam os dois retângulos do meio.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "(a + b)² = a² + 2ab + b²",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -245,20 +245,20 @@
       "grupo": "Álgebra",
       "assunto": "Proporcionalidade",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "direta: a/b = c/x ⇒ x = b·c/a · inversa: a·b = c·x ⇒ x = a·b/c (a, c ≠ 0)",
+      "conceitoChave": "Antes de cruzar, decidir a relação: se as grandezas crescem juntas na mesma razão, é proporcionalidade direta (razões iguais); se uma cresce enquanto a outra diminui mantendo o produto, é inversa (produtos iguais). A decisão vem do contexto, não da conta.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-regra-de-tres",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-regra-de-tres",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Antes de cruzar, decidir a relação: se as grandezas crescem juntas na mesma razão, é proporcionalidade direta (razões iguais); se uma cresce enquanto a outra diminui mantendo o produto, é inversa (produtos iguais). A decisão vem do contexto, não da conta.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "direta: a/b = c/x ⇒ x = b·c/a · inversa: a·b = c·x ⇒ x = a·b/c (a, c ≠ 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -279,20 +279,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "V = a × b × c (u³) — camada de a·b cubos, c camadas",
+      "conceitoChave": "Volume é contagem de cubos unitários que preenchem o sólido: uma camada tem base × profundidade cubos, e empilhar camadas multiplica pela altura. Medir volume é contar em três dimensões, por isso a unidade é cúbica (u³).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-volume",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-volume",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Volume é contagem de cubos unitários que preenchem o sólido: uma camada tem base × profundidade cubos, e empilhar camadas multiplica pela altura. Medir volume é contar em três dimensões, por isso a unidade é cúbica (u³).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "V = a × b × c (u³) — camada de a·b cubos, c camadas",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -355,20 +355,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria plana",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "a² = b² + c² ⇒ a = √(b² + c²) (a = hipotenusa)",
+      "conceitoChave": "Num triângulo retângulo, a área do quadrado construído sobre a hipotenusa é exatamente a soma das áreas dos quadrados sobre os catetos. A relação vale só com ângulo reto — é ela que permite achar um lado a partir dos outros dois.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-pitagoras",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-pitagoras",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Num triângulo retângulo, a área do quadrado construído sobre a hipotenusa é exatamente a soma das áreas dos quadrados sobre os catetos. A relação vale só com ângulo reto — é ela que permite achar um lado a partir dos outros dois.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "a² = b² + c² ⇒ a = √(b² + c²) (a = hipotenusa)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -389,20 +389,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria plana",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "ângulos formados: θ e 180° − θ; θ + (180° − θ) = 180°",
+      "conceitoChave": "Uma transversal cortando duas paralelas forma oito ângulos, mas só dois valores: θ e seu suplementar 180° − θ (com θ = 90°, os dois coincidem e todos os oito são retos). Correspondentes e alternos são iguais porque as paralelas têm a mesma direção — conhecer um ângulo determina todos.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-angulos",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-angulos",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Uma transversal cortando duas paralelas forma oito ângulos, mas só dois valores: θ e seu suplementar 180° − θ (com θ = 90°, os dois coincidem e todos os oito são retos). Correspondentes e alternos são iguais porque as paralelas têm a mesma direção — conhecer um ângulo determina todos.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "ângulos formados: θ e 180° − θ; θ + (180° − θ) = 180°",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -423,20 +423,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria plana",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "lados ×k ⇒ P' = k·P e A' = k²·A (k > 0)",
+      "conceitoChave": "Ampliar uma figura por fator k multiplica comprimentos e perímetro por k, mas a área por k² — porque a área conta em duas dimensões. Dobrar os lados quadruplica a área; é o erro clássico de escala em mapas, plantas e ampliações.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-semelhanca",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-semelhanca",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Ampliar uma figura por fator k multiplica comprimentos e perímetro por k, mas a área por k² — porque a área conta em duas dimensões. Dobrar os lados quadruplica a área; é o erro clássico de escala em mapas, plantas e ampliações.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "lados ×k ⇒ P' = k·P e A' = k²·A (k > 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -457,20 +457,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria plana",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "C = 2πr (u) · A = πr² (u²) · d = 2r",
+      "conceitoChave": "Circunferência é o contorno (comprimento, em u) e círculo é a região interior (área, em u²). Nos dois casos π é a mesma constante — a razão entre o contorno e o diâmetro — e o raio entra uma vez no comprimento e ao quadrado na área.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-circunferencia",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-circunferencia",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Circunferência é o contorno (comprimento, em u) e círculo é a região interior (área, em u²). Nos dois casos π é a mesma constante — a razão entre o contorno e o diâmetro — e o raio entra uma vez no comprimento e ao quadrado na área.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "C = 2πr (u) · A = πr² (u²) · d = 2r",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -491,20 +491,20 @@
       "grupo": "Geometria",
       "assunto": "Geometria plana",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "sen θ = oposto/hipotenusa · cos θ = adjacente/hipotenusa · tan θ = oposto/adjacente (θ agudo)",
+      "conceitoChave": "Seno, cosseno e tangente são razões entre lados do triângulo retângulo que dependem só do ângulo, não do tamanho do triângulo: triângulos semelhantes com o mesmo ângulo dão as mesmas razões. É isso que permite medir o inacessível a partir do acessível.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-trigonometria",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-trigonometria",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Seno, cosseno e tangente são razões entre lados do triângulo retângulo que dependem só do ângulo, não do tamanho do triângulo: triângulos semelhantes com o mesmo ângulo dão as mesmas razões. É isso que permite medir o inacessível a partir do acessível.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "sen θ = oposto/hipotenusa · cos θ = adjacente/hipotenusa · tan θ = oposto/adjacente (θ agudo)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -609,20 +609,20 @@
       "grupo": "Estatística e probabilidade",
       "assunto": "Probabilidade",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "P = casos favoráveis / casos possíveis; P(não) = 1 − P (casos possíveis > 0)",
+      "conceitoChave": "Em situações de casos igualmente prováveis, probabilidade é a razão entre casos favoráveis e casos possíveis — um número entre 0 e 1, legível como fração, decimal ou porcentagem. O complementar (não acontecer) é 1 − P.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-probabilidade",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-probabilidade",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Em situações de casos igualmente prováveis, probabilidade é a razão entre casos favoráveis e casos possíveis — um número entre 0 e 1, legível como fração, decimal ou porcentagem. O complementar (não acontecer) é 1 − P.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "P = casos favoráveis / casos possíveis; P(não) = 1 − P (casos possíveis > 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -643,20 +643,20 @@
       "grupo": "Estatística e probabilidade",
       "assunto": "Probabilidade e contagem",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "arranjo A(n,p) = n!/(n−p)! · combinação C(n,p) = n!/(p!(n−p)!) (0 ≤ p ≤ n)",
+      "conceitoChave": "A primeira pergunta da contagem é se a ordem importa: se trocar a ordem cria um caso novo, é arranjo; se o conjunto é o mesmo, é combinação. A fórmula vem depois dessa decisão — aplicá-la antes é a fonte do erro.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-combinatoria",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-combinatoria",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "A primeira pergunta da contagem é se a ordem importa: se trocar a ordem cria um caso novo, é arranjo; se o conjunto é o mesmo, é combinação. A fórmula vem depois dessa decisão — aplicá-la antes é a fonte do erro.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "arranjo A(n,p) = n!/(n−p)! · combinação C(n,p) = n!/(p!(n−p)!) (0 ≤ p ≤ n)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -677,20 +677,20 @@
       "grupo": "Financeira e funções",
       "assunto": "Matemática financeira",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "J = C·i·t · M = C + J = C(1 + i·t), com i em decimal (2%/mês ⇒ i = 0,02)",
+      "conceitoChave": "No juro simples, o acréscimo de cada período é sempre calculado sobre o capital inicial: o mesmo valor se repete mês a mês e o montante cresce em linha reta, como uma função afim do tempo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-simples",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-simples",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "No juro simples, o acréscimo de cada período é sempre calculado sobre o capital inicial: o mesmo valor se repete mês a mês e o montante cresce em linha reta, como uma função afim do tempo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "J = C·i·t · M = C + J = C(1 + i·t), com i em decimal (2%/mês ⇒ i = 0,02)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -711,20 +711,20 @@
       "grupo": "Financeira e funções",
       "assunto": "Matemática financeira",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "M = C(1 + i)ᵗ, com i em decimal (10%/período ⇒ i = 0,10)",
+      "conceitoChave": "No juro composto, cada período rende sobre o montante acumulado — juro sobre juro. O crescimento deixa de ser linear e vira multiplicação repetida pelo mesmo fator (1 + i), a mesma estrutura da função exponencial.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-compostos",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-juros-compostos",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "No juro composto, cada período rende sobre o montante acumulado — juro sobre juro. O crescimento deixa de ser linear e vira multiplicação repetida pelo mesmo fator (1 + i), a mesma estrutura da função exponencial.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "M = C(1 + i)ᵗ, com i em decimal (10%/período ⇒ i = 0,10)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -745,20 +745,20 @@
       "grupo": "Financeira e funções",
       "assunto": "Funções",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "f(x) = a·bˣ, com a > 0, b > 0 e f(0) = a",
+      "conceitoChave": "Na função exponencial, passos iguais em x multiplicam y pelo mesmo fator b: b > 1 cresce, 0 < b < 1 decai, e f(0) = a é o valor inicial. É o modelo de juros compostos, crescimento populacional e decaimento. Com b = 1, multiplicar por 1 não muda nada: f(x) = a, o caso fronteira constante.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-exponencial",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-funcao-exponencial",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Na função exponencial, passos iguais em x multiplicam y pelo mesmo fator b: b > 1 cresce, 0 < b < 1 decai, e f(0) = a é o valor inicial. É o modelo de juros compostos, crescimento populacional e decaimento. Com b = 1, multiplicar por 1 não muda nada: f(x) = a, o caso fronteira constante.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "f(x) = a·bˣ, com a > 0, b > 0 e f(0) = a",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -779,20 +779,20 @@
       "grupo": "Financeira e funções",
       "assunto": "Funções",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "log_b(y) = x ⇔ bˣ = y (b > 0, b ≠ 1, y > 0)",
+      "conceitoChave": "Logaritmo é a pergunta inversa da potência: dado o resultado, qual foi o expoente? log_b(y) = x significa bˣ = y. Ele desfaz a exponencial e transforma multiplicação em soma de expoentes.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#matematica-logaritmo",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#matematica-logaritmo",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Logaritmo é a pergunta inversa da potência: dado o resultado, qual foi o expoente? log_b(y) = x significa bˣ = y. Ele desfaz a exponencial e transforma multiplicação em soma de expoentes.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "log_b(y) = x ⇔ bˣ = y (b > 0, b ≠ 1, y > 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [

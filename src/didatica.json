@@ -1,5 +1,10 @@
 {
   "cenas": {
+    "matematica-angulos": {
+      "conceitoCentral": "Uma transversal cortando duas paralelas forma oito ângulos, mas só dois valores: θ e seu suplementar 180° − θ (com θ = 90°, os dois coincidem e todos os oito são retos). Correspondentes e alternos são iguais porque as paralelas têm a mesma direção — conhecer um ângulo determina todos.",
+      "formulaPrincipal": "ângulos formados: θ e 180° − θ; θ + (180° − θ) = 180°",
+      "status": "rascunho"
+    },
     "matematica-area-perimetro": {
       "conceitoCentral": "Área e perímetro medem coisas diferentes: área é a superfície coberta (contada em quadradinhos, u²) e perímetro é o comprimento do contorno (medido em u). Um pode mudar sem o outro acompanhar na mesma proporção.",
       "erroComum": "Confundir as duas medidas: somar os lados para achar a área, multiplicar lados para achar o perímetro, esquecer a unidade quadrada — ou supor que figuras com a mesma área têm o mesmo perímetro.",
@@ -8,6 +13,21 @@
       "status": "rascunho",
       "suporteDUA": "A placa quadriculada permite contar os quadradinhos da área um a um antes de aceitar a multiplicação, e o contorno é percorrido separadamente; as unidades u e u² ficam visíveis em todas as fórmulas. Comprimento e largura ajustáveis mostram, por exemplo, área igual com perímetros diferentes."
     },
+    "matematica-circunferencia": {
+      "conceitoCentral": "Circunferência é o contorno (comprimento, em u) e círculo é a região interior (área, em u²). Nos dois casos π é a mesma constante — a razão entre o contorno e o diâmetro — e o raio entra uma vez no comprimento e ao quadrado na área.",
+      "formulaPrincipal": "C = 2πr (u) · A = πr² (u²) · d = 2r",
+      "status": "rascunho"
+    },
+    "matematica-combinatoria": {
+      "conceitoCentral": "A primeira pergunta da contagem é se a ordem importa: se trocar a ordem cria um caso novo, é arranjo; se o conjunto é o mesmo, é combinação. A fórmula vem depois dessa decisão — aplicá-la antes é a fonte do erro.",
+      "formulaPrincipal": "arranjo A(n,p) = n!/(n−p)! · combinação C(n,p) = n!/(p!(n−p)!) (0 ≤ p ≤ n)",
+      "status": "rascunho"
+    },
+    "matematica-equacao": {
+      "conceitoCentral": "Resolver uma equação é desfazer operações mantendo o equilíbrio: o que se faz de um lado do sinal de igual, faz-se do outro. Isolar o x é aplicar as operações inversas na ordem contrária, e a conferência final prova a solução.",
+      "formulaPrincipal": "a·x + b = c ⇒ a·x = c − b ⇒ x = (c − b)/a (a ≠ 0)",
+      "status": "rascunho"
+    },
     "matematica-fracoes": {
       "conceitoCentral": "Fração é uma quantidade em relação a um inteiro: subdividir cada parte em partes menores iguais muda a contagem (numerador e denominador), mas não muda a área nem o valor — frações equivalentes representam a mesma quantidade.",
       "erroComum": "Somar numeradores e denominadores (2/3 + 1/3 virar 3/6), ou achar que denominador maior significa fração maior (1/8 > 1/4), ignorando que as partes ficam menores quando o inteiro é dividido em mais pedaços.",
@@ -15,6 +35,31 @@
       "perguntaDisparadora": "Duas pizzas do mesmo tamanho: uma foi cortada em 3 pedaços e você comeu 2; a outra foi cortada em 6 e você comeu 4. Em qual você comeu mais — ou foi a mesma quantidade?",
       "status": "rascunho",
       "suporteDUA": "A mesma área pintada é mostrada em duas placas lado a lado, com divisões fortes marcando as partes originais: dá para comparar contando partes, comparando área e lendo a fórmula, sem depender só da cor. Os parâmetros a, b e k permitem testar outros exemplos no ritmo do aluno, e a descrição acessível narra a equivalência em texto."
+    },
+    "matematica-funcao-afim": {
+      "conceitoCentral": "Na função afim, cada passo igual em x produz o mesmo passo em y: m é essa taxa constante (inclinação da reta) e b é o valor inicial, onde a reta cruza o eixo y. O sinal de m decide se a função cresce, decresce ou é constante.",
+      "formulaPrincipal": "f(x) = m·x + b, com m = Δy/Δx e f(0) = b",
+      "status": "rascunho"
+    },
+    "matematica-funcao-exponencial": {
+      "conceitoCentral": "Na função exponencial, passos iguais em x multiplicam y pelo mesmo fator b: b > 1 cresce, 0 < b < 1 decai, e f(0) = a é o valor inicial. É o modelo de juros compostos, crescimento populacional e decaimento. Com b = 1, multiplicar por 1 não muda nada: f(x) = a, o caso fronteira constante.",
+      "formulaPrincipal": "f(x) = a·bˣ, com a > 0, b > 0 e f(0) = a",
+      "status": "rascunho"
+    },
+    "matematica-juros-compostos": {
+      "conceitoCentral": "No juro composto, cada período rende sobre o montante acumulado — juro sobre juro. O crescimento deixa de ser linear e vira multiplicação repetida pelo mesmo fator (1 + i), a mesma estrutura da função exponencial.",
+      "formulaPrincipal": "M = C(1 + i)ᵗ, com i em decimal (10%/período ⇒ i = 0,10)",
+      "status": "rascunho"
+    },
+    "matematica-juros-simples": {
+      "conceitoCentral": "No juro simples, o acréscimo de cada período é sempre calculado sobre o capital inicial: o mesmo valor se repete mês a mês e o montante cresce em linha reta, como uma função afim do tempo.",
+      "formulaPrincipal": "J = C·i·t · M = C + J = C(1 + i·t), com i em decimal (2%/mês ⇒ i = 0,02)",
+      "status": "rascunho"
+    },
+    "matematica-logaritmo": {
+      "conceitoCentral": "Logaritmo é a pergunta inversa da potência: dado o resultado, qual foi o expoente? log_b(y) = x significa bˣ = y. Ele desfaz a exponencial e transforma multiplicação em soma de expoentes.",
+      "formulaPrincipal": "log_b(y) = x ⇔ bˣ = y (b > 0, b ≠ 1, y > 0)",
+      "status": "rascunho"
     },
     "matematica-media": {
       "conceitoCentral": "A média aritmética é o valor de nivelamento: se o total fosse redistribuído igualmente entre todos, cada um ficaria com a média. Ela preserva a soma — n × média = soma dos valores.",
@@ -32,6 +77,11 @@
       "status": "rascunho",
       "suporteDUA": "As torres são ordenadas antes de qualquer conta, os dois valores centrais ganham destaque visual e a frequência da moda é contada torre a torre; mínimo e máximo são etiquetados no passo da amplitude. Seis valores ajustáveis permitem criar casos sem moda, com uma moda e com duas modas."
     },
+    "matematica-pitagoras": {
+      "conceitoCentral": "Num triângulo retângulo, a área do quadrado construído sobre a hipotenusa é exatamente a soma das áreas dos quadrados sobre os catetos. A relação vale só com ângulo reto — é ela que permite achar um lado a partir dos outros dois.",
+      "formulaPrincipal": "a² = b² + c² ⇒ a = √(b² + c²) (a = hipotenusa)",
+      "status": "rascunho"
+    },
     "matematica-porcentagem": {
       "conceitoCentral": "Porcentagem é uma razão de base 100: p% significa p partes de cada 100, ou seja, a fração p/100 e o decimal p ÷ 100. Aplicar uma porcentagem é multiplicar essa razão pelo total de referência.",
       "erroComum": "Tratar 35% como 35 unidades em qualquer total, esquecendo a referência; ou somar porcentagens de bases diferentes (10% de desconto + 10% de aumento não volta ao preço original).",
@@ -39,8 +89,43 @@
       "perguntaDisparadora": "Uma loja anuncia 35% de desconto. Sem saber o preço da etiqueta, dá para saber quantos reais você economiza? O que falta para transformar o percentual em valor?",
       "status": "rascunho",
       "suporteDUA": "A grade 10×10 torna o percentual contável bloco a bloco (1 bloco = 1%) e a barra mostra a mesma proporção em relação ao total escolhido; fração, decimal e valor aparecem juntos na fórmula. Percentual e total ajustáveis permitem começar com números redondos (50% de 100) e avançar."
+    },
+    "matematica-potenciacao": {
+      "conceitoCentral": "Potência é multiplicação repetida da mesma base: o expoente conta quantas vezes a base entra como fator — não é base vezes expoente. Expoente 0 dá 1 (nenhum fator, sobra o elemento neutro) e expoente 1 dá a própria base.",
+      "formulaPrincipal": "aⁿ = a × a × … × a (n fatores); a⁰ = 1 (a ≠ 0); a¹ = a",
+      "status": "rascunho"
+    },
+    "matematica-probabilidade": {
+      "conceitoCentral": "Em situações de casos igualmente prováveis, probabilidade é a razão entre casos favoráveis e casos possíveis — um número entre 0 e 1, legível como fração, decimal ou porcentagem. O complementar (não acontecer) é 1 − P.",
+      "formulaPrincipal": "P = casos favoráveis / casos possíveis; P(não) = 1 − P (casos possíveis > 0)",
+      "status": "rascunho"
+    },
+    "matematica-produtos-notaveis": {
+      "conceitoCentral": "(a + b)² é a área de um quadrado de lado a + b: ela se decompõe em a², b² e dois retângulos ab. É por isso que (a + b)² ≠ a² + b² — faltariam os dois retângulos do meio.",
+      "formulaPrincipal": "(a + b)² = a² + 2ab + b²",
+      "status": "rascunho"
+    },
+    "matematica-regra-de-tres": {
+      "conceitoCentral": "Antes de cruzar, decidir a relação: se as grandezas crescem juntas na mesma razão, é proporcionalidade direta (razões iguais); se uma cresce enquanto a outra diminui mantendo o produto, é inversa (produtos iguais). A decisão vem do contexto, não da conta.",
+      "formulaPrincipal": "direta: a/b = c/x ⇒ x = b·c/a · inversa: a·b = c·x ⇒ x = a·b/c (a, c ≠ 0)",
+      "status": "rascunho"
+    },
+    "matematica-semelhanca": {
+      "conceitoCentral": "Ampliar uma figura por fator k multiplica comprimentos e perímetro por k, mas a área por k² — porque a área conta em duas dimensões. Dobrar os lados quadruplica a área; é o erro clássico de escala em mapas, plantas e ampliações.",
+      "formulaPrincipal": "lados ×k ⇒ P' = k·P e A' = k²·A (k > 0)",
+      "status": "rascunho"
+    },
+    "matematica-trigonometria": {
+      "conceitoCentral": "Seno, cosseno e tangente são razões entre lados do triângulo retângulo que dependem só do ângulo, não do tamanho do triângulo: triângulos semelhantes com o mesmo ângulo dão as mesmas razões. É isso que permite medir o inacessível a partir do acessível.",
+      "formulaPrincipal": "sen θ = oposto/hipotenusa · cos θ = adjacente/hipotenusa · tan θ = oposto/adjacente (θ agudo)",
+      "status": "rascunho"
+    },
+    "matematica-volume": {
+      "conceitoCentral": "Volume é contagem de cubos unitários que preenchem o sólido: uma camada tem base × profundidade cubos, e empilhar camadas multiplica pela altura. Medir volume é contar em três dimensões, por isso a unidade é cúbica (u³).",
+      "formulaPrincipal": "V = a × b × c (u³) — camada de a·b cubos, c camadas",
+      "status": "rascunho"
     }
   },
   "contrato": "mathlab.isolab-didatica/1",
-  "nota": "Fonte editorial dos metadados didáticos exportados em catalogo.json (campo didatica). Status rascunho = texto proposto, aguardando revisão do Professor Alê antes de virar mediação oficial. Fronteira de metadados (decisão do Professor Alê, 2026-12-13): conceitoCentral e formulaPrincipal são da cena e o IsoLab os exporta (conceitoChave/formulaPrincipal); erroComum, perguntaDisparadora e suporteDUA são mediação dependente de ano/bimestre/turma — a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e aqui eles ficam só como rascunho/sugestão não-oficial do piloto, marcados como sugestao-nao-oficial no catalogo.json, sem virar verdade única e sem apagar o rascunho; cena ausente aqui entra no catálogo como pendente, com campos nulos — nunca inventar preenchimento. Editar este arquivo e rodar npm run catalogo; nunca editar catalogo.json à mão. Os módulos do IsoLab estão definidos e não diminuem (regra do Professor Alê, 2026-12-13): preencher a mediação só no piloto é faseamento, não redução de escopo — as 60 cenas permanecem no catálogo e na navegação com o mesmo peso, com status pendente onde ainda não preenchido."
+  "nota": "Fonte editorial dos metadados didáticos exportados em catalogo.json (campo didatica). Status rascunho = texto proposto, aguardando revisão do Professor Alê antes de virar mediação oficial. Fronteira de metadados (decisão do Professor Alê, 2026-12-13): conceitoCentral e formulaPrincipal são da cena e o IsoLab os exporta (conceitoChave/formulaPrincipal); erroComum, perguntaDisparadora e suporteDUA são mediação dependente de ano/bimestre/turma — a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e aqui eles ficam só como rascunho/sugestão não-oficial do piloto, marcados como sugestao-nao-oficial no catalogo.json, sem virar verdade única e sem apagar o rascunho; cena ausente aqui entra no catálogo como pendente, com campos nulos — nunca inventar preenchimento. Editar este arquivo e rodar npm run catalogo; nunca editar catalogo.json à mão. Os módulos do IsoLab estão definidos e não diminuem (regra do Professor Alê, 2026-12-13): preencher a mediação só no piloto e os metadados da cena em Matemática é faseamento, não redução de escopo — as 60 cenas permanecem no catálogo e na navegação com o mesmo peso, com status pendente onde ainda não preenchido."
 }

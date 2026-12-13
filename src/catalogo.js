@@ -79,8 +79,9 @@ export const MEDIACAO_NOTA_CURTA =
  *  da cena e seguem exportados como conceitoChave/formulaPrincipal. */
 export function didaticaForScene(sceneId, didatica = {}) {
   const entry = didatica[sceneId];
+  const hasMediacao = entry && MEDIACAO_FIELDS.some(f => entry[f]);
   const mediacao = {
-    status: entry ? "sugestao-nao-oficial" : "pendente",
+    status: hasMediacao ? "sugestao-nao-oficial" : "pendente",
     campos: [...MEDIACAO_FIELDS],
     nota: MEDIACAO_NOTA_CURTA,
   };
@@ -113,7 +114,15 @@ export function validateDidaticaSource(didatica, scenes) {
     if (entry.status !== "rascunho")
       errors.push(`didatica ${id}: status deve ser "rascunho" na fonte ` +
         `(pendente é a ausência da cena), veio "${entry.status}"`);
-    for (const field of DIDATICA_FIELDS)
+    // Metadados da cena são obrigatórios; mediação é opcional
+    // (fronteira: oficial no Aulas Visuais), mas se vier, vem completa.
+    for (const field of ["conceitoCentral", "formulaPrincipal"])
+      if (typeof entry[field] !== "string" || !entry[field].trim())
+        errors.push(`didatica ${id}: campo "${field}" vazio no rascunho`);
+    const mediacao = MEDIACAO_FIELDS.filter(f => f in entry);
+    if (mediacao.length && mediacao.length !== MEDIACAO_FIELDS.length)
+      errors.push(`didatica ${id}: mediação incompleta`);
+    for (const field of mediacao)
       if (typeof entry[field] !== "string" || !entry[field].trim())
         errors.push(`didatica ${id}: campo "${field}" vazio no rascunho`);
     for (const key of Object.keys(entry))

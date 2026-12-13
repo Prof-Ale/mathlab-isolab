@@ -129,6 +129,7 @@ test("catalogo.json: contrato, versão e URL profunda por cena", () => {
   }
 });
 
+const MATEMATICA = SCENES.filter(c => c.area === "Matemática").map(c => c.id);
 const PILOTO = [
   "matematica-fracoes",
   "matematica-porcentagem",
@@ -259,7 +260,7 @@ test("histórico (decisão revista 2026-12-13): push na cena, replace no passo",
   assert.match(app, /history\.replaceState/);
 });
 
-test("catalogo.json: didática do piloto em rascunho, resto pendente", () => {
+test("catalogo.json: Matemática com metadados, Física pendente explícita", () => {
   const catalog = JSON.parse(readFileSync(join(root, "catalogo.json"), "utf8"));
   // Os módulos estão definidos e não diminuem: as 60 cenas permanecem,
   // com o mesmo peso; pendente é faseamento, não redução de escopo.
@@ -267,8 +268,8 @@ test("catalogo.json: didática do piloto em rascunho, resto pendente", () => {
   assert.equal(catalog.cenas.length, SCENES.length);
   assert.match(catalog.escopo, /não redução de escopo/);
   assert.deepEqual(catalog.resumo, {
-    didaticaRascunho: PILOTO.length,
-    didaticaPendente: SCENES.length - PILOTO.length,
+    didaticaRascunho: MATEMATICA.length,
+    didaticaPendente: SCENES.length - MATEMATICA.length,
     fallbackVisual: PILOTO.length,
   });
   // Fronteira de metadados (2026-12-13): o catálogo declara no topo
@@ -285,13 +286,23 @@ test("catalogo.json: didática do piloto em rascunho, resto pendente", () => {
     // (resto) — nunca verdade única; rascunho preservado, não apagado.
     assert.deepEqual(cena.didatica.mediacao.campos, MEDIACAO_FIELDS, cena.id);
     assert.match(cena.didatica.mediacao.nota, /ecossistema/, cena.id);
-    if (PILOTO.includes(cena.id)) {
+    if (MATEMATICA.includes(cena.id)) {
       assert.equal(cena.didatica.status, "rascunho", cena.id);
-      assert.equal(cena.didatica.mediacao.status,
-        "sugestao-nao-oficial", cena.id);
-      for (const field of DIDATICA_FIELDS)
+      for (const field of ["conceitoCentral", "formulaPrincipal"])
         assert.ok(typeof cena.didatica[field] === "string" &&
           cena.didatica[field].length > 20, `${cena.id}.${field}`);
+      if (PILOTO.includes(cena.id)) {
+        assert.equal(cena.didatica.mediacao.status,
+          "sugestao-nao-oficial", cena.id);
+        for (const field of MEDIACAO_FIELDS)
+          assert.ok(cena.didatica[field].length > 20, `${cena.id}.${field}`);
+      } else {
+        // Fronteira: sem mediação nova fora do piloto.
+        assert.equal(cena.didatica.mediacao.status, "pendente", cena.id);
+        for (const field of MEDIACAO_FIELDS)
+          assert.equal(cena.didatica[field], null, `${cena.id}.${field}`);
+        assert.equal(cena.fallbackVisual, null, cena.id);
+      }
     } else {
       assert.equal(cena.didatica.status, "pendente", cena.id);
       assert.equal(cena.didatica.mediacao.status, "pendente", cena.id);
@@ -305,7 +316,8 @@ test("catalogo.json: didática do piloto em rascunho, resto pendente", () => {
 test("didatica.json: fonte editorial validada contra o manifesto", () => {
   const fonte = JSON.parse(
     readFileSync(join(root, "src/didatica.json"), "utf8"));
-  assert.deepEqual(Object.keys(fonte.cenas).sort(), [...PILOTO].sort());
+  assert.deepEqual(Object.keys(fonte.cenas).sort(), [...MATEMATICA].sort());
+  assert.equal(MATEMATICA.length, 22);
   assert.deepEqual(validateDidaticaSource(fonte.cenas, SCENES), []);
   // Erros que o gerador deve barrar:
   const completo = fonte.cenas[PILOTO[0]];
@@ -313,6 +325,12 @@ test("didatica.json: fonte editorial validada contra o manifesto", () => {
     { "cena-inventada": completo }, SCENES).length > 0);
   assert.ok(validateDidaticaSource(
     { [PILOTO[0]]: { ...completo, erroComum: "" } }, SCENES).length > 0);
+  // Entrada só-da-cena (sem mediação) é válida; mediação parcial, não.
+  const { erroComum, perguntaDisparadora, suporteDUA, ...soCena } = completo;
+  assert.deepEqual(validateDidaticaSource(
+    { [PILOTO[0]]: soCena }, SCENES), []);
+  assert.ok(validateDidaticaSource(
+    { [PILOTO[0]]: { ...soCena, erroComum: "x" } }, SCENES).length > 0);
   assert.ok(validateDidaticaSource(
     { [PILOTO[0]]: { ...completo, status: "aprovado" } }, SCENES).length > 0);
 });
@@ -466,7 +484,7 @@ test("catalogo.json: esquema da spec nas 60 cenas, sem vínculo inventado", () =
       { status: "sem-vinculo-aprovado" }, cena.id);
     // Derivados da fonte didática: piloto rascunho preenchido; resto
     // null + status pendente (faseamento, as 60 permanecem).
-    if (PILOTO.includes(cena.id)) {
+    if (MATEMATICA.includes(cena.id)) {
       assert.equal(cena.didatica.status, "rascunho", cena.id);
       assert.equal(cena.formulaPrincipal,
         cena.didatica.formulaPrincipal, cena.id);
