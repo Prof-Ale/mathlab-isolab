@@ -52,10 +52,12 @@ O crescimento é em lotes, na ordem do Professor Alê — veja
 (próximos lotes propostos) e
 o critério de entrada de uma cena.
 
-- Já publicadas (v0.7.0, 44 cenas): Volume, Frações equivalentes, Área e
+- Já publicadas (v0.8.0, 52 cenas): Volume, Frações equivalentes, Área e
   perímetro, Pitágoras, Porcentagem, Potenciação, Equação do 1º grau,
   Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas,
-  Semelhança, Circunferência e círculo, Trigonometria (Matemática);
+  Semelhança, Circunferência e círculo, Trigonometria, Média aritmética,
+  Mediana/moda/amplitude, Probabilidade, Análise combinatória, Juros
+  simples, Juros compostos, Função exponencial, Logaritmo (Matemática);
   Velocidade média, Vetores, Newton e atrito, Plano inclinado, MUV e
   queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de
   movimento, Gravitação, Alavanca (Física · Mecânica); Pressão, Energia

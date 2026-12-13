@@ -47,6 +47,14 @@ import { computeResistors } from "../src/scenes/fisica/resistores.js";
 import { computeConsumption } from "../src/scenes/fisica/potencia-consumo.js";
 import { computeCapacitor } from "../src/scenes/fisica/capacitores.js";
 import { computeInduction } from "../src/scenes/fisica/inducao.js";
+import { computeMean } from "../src/scenes/matematica/media.js";
+import { computeStats } from "../src/scenes/matematica/mediana-moda.js";
+import { computeProbability } from "../src/scenes/matematica/probabilidade.js";
+import { computeCombinatorics } from "../src/scenes/matematica/combinatoria.js";
+import { computeSimpleInterest } from "../src/scenes/matematica/juros-simples.js";
+import { computeCompoundInterest } from "../src/scenes/matematica/juros-compostos.js";
+import { computeExponential } from "../src/scenes/matematica/funcao-exponencial.js";
+import { computeLog } from "../src/scenes/matematica/logaritmo.js";
 import { SCENES, validateManifest, defaultParams } from "../src/scenes/manifest.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -70,7 +78,7 @@ test("pressão: p = p₀ + ρgh com ρ=1000, g=9,8, p₀=101,3 kPa", () => {
 
 test("manifesto: todas as cenas cumprem o contrato mathlab.iso/1", () => {
   assert.deepEqual(validateManifest(), []);
-  assert.equal(SCENES.length, 44);
+  assert.equal(SCENES.length, 52);
   for (const scene of SCENES) {
     const params = defaultParams(scene);
     for (let i = 0; i < 4; i++) {
@@ -626,4 +634,77 @@ test("indução: ε = ΔΦ/Δt (50 mWb / 0,1 s = 0,5 V) e Lenz inverte o sentido
   assert.ok(Math.abs(saindo.emfV - 0.5) < 1e-12);
   assert.equal(entrando.currentSign, -saindo.currentSign);
   assert.ok(Math.abs(computeInduction(50, 0.05, 0).emfV - 1) < 1e-12);
+});
+
+test("média aritmética: soma ÷ n (4, 6, 8, 10 → média 7)", () => {
+  assert.deepEqual(computeMean([4, 6, 8, 10]), { sum: 28, n: 4, mean: 7 });
+  assert.equal(computeMean([5, 5, 5]).mean, 5);
+  assert.equal(computeMean([0, 0, 1, 0]).mean, 0.25);
+});
+
+test("mediana, moda e amplitude (2,4,4,6,8,10 → 5, [4], 8)", () => {
+  const e = computeStats([10, 2, 6, 4, 8, 4]); // entrada fora de ordem
+  assert.deepEqual(e.sorted, [2, 4, 4, 6, 8, 10]);
+  assert.equal(e.median, 5); // n par: média dos dois centrais (4 e 6)
+  assert.deepEqual(e.modes, [4]);
+  assert.equal(e.amplitude, 8);
+  assert.equal(e.min, 2);
+  assert.equal(e.max, 10);
+  assert.deepEqual(computeStats([1, 2, 3]).modes, []); // amodal
+  assert.equal(computeStats([1, 2, 9]).median, 2); // n ímpar: valor central
+});
+
+test("probabilidade: favoráveis/possíveis (par no dado = 3/6 = 50%)", () => {
+  const p = computeProbability(3, 6);
+  assert.equal(p.p, 0.5);
+  assert.equal(p.percent, 50);
+  assert.equal(p.complement, 0.5);
+  assert.deepEqual(p.simplified, { num: 1, den: 2 });
+  assert.equal(computeProbability(0, 6).p, 0);
+  assert.equal(computeProbability(6, 6).complement, 0);
+  assert.deepEqual(computeProbability(2, 4).simplified, { num: 1, den: 2 });
+});
+
+test("combinatória: C(5,2) = 10 e A(5,2) = 20 (A = C × p!)", () => {
+  const c = computeCombinatorics(5, 2);
+  assert.equal(c.combination, 10);
+  assert.equal(c.arrangement, 20);
+  assert.equal(c.factorialN, 120);
+  assert.equal(computeCombinatorics(5, 1).combination, 5);
+  assert.equal(computeCombinatorics(5, 1).arrangement, 5); // p=1: ordem não muda
+  assert.equal(computeCombinatorics(4, 4).combination, 1);
+  assert.equal(computeCombinatorics(4, 4).arrangement, 24);
+});
+
+test("juros simples: J = C·i·t (R$ 1.000 a 2%/mês × 6 → J = R$ 120)", () => {
+  const j = computeSimpleInterest(1000, 2, 6);
+  assert.equal(j.interest, 120);
+  assert.equal(j.amount, 1120);
+  assert.equal(j.monthly, 20);
+  assert.equal(computeSimpleInterest(1000, 0, 6).interest, 0);
+});
+
+test("juros compostos: M = C(1+i)^t (R$ 1.000 a 10% × 2 → R$ 1.210)", () => {
+  const j = computeCompoundInterest(1000, 10, 2);
+  assert.equal(j.amount, 1210);
+  assert.equal(j.interest, 210);
+  assert.equal(j.simpleAmount, 1200);
+  assert.equal(j.difference, 10);
+  // No 1º período composto e simples empatam.
+  assert.equal(computeCompoundInterest(1000, 10, 1).difference, 0);
+});
+
+test("função exponencial: y = a·b^x (2³ = 8; base < 1 decai)", () => {
+  assert.deepEqual(computeExponential(1, 2, 3), { y: 8, trend: "crescente" });
+  assert.deepEqual(computeExponential(1, 0.5, 2), { y: 0.25, trend: "decrescente" });
+  assert.equal(computeExponential(2, 1, 4).trend, "constante");
+  assert.equal(computeExponential(3, 2, 0).y, 3); // b⁰ = 1, sobra o a
+});
+
+test("logaritmo: log_b(y) = x ⟺ b^x = y (log₁₀1000 = 3, log₂8 = 3)", () => {
+  assert.equal(computeLog(10, 1000).log, 3);
+  assert.equal(computeLog(2, 8).log, 3);
+  assert.ok(Math.abs(computeLog(10, 1000).check - 1000) < 1e-9);
+  assert.equal(computeLog(10, 1).log, 0);
+  assert.ok(Math.abs(computeLog(2, 100).log - 6.643856) < 1e-6);
 });

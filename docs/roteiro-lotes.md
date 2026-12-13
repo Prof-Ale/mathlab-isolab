@@ -55,12 +55,22 @@ Quando um lote for planejado, a seleção final de temas é do Alê.
 - Constantes declaradas: k₀ = 9×10⁹ N·m²/C² (aproximação escolar),
   cargas em μC com conversão explícita.
 
+### v0.8.0 — Matemática Estatística, Probabilidade e Financeira (8 cenas, 52 no total)
+- Estatística e probabilidade: Média aritmética · Mediana, moda e
+  amplitude · Probabilidade (urna, complementar) · Análise
+  combinatória (combinação × arranjo).
+- Financeira e funções: Juros simples · Juros compostos (valores
+  monetários são exemplos didáticos, sem taxa real nem promessa de
+  rendimento) · Função exponencial · Logaritmo.
+- Navegação: novas subáreas Matemática · Estatística e probabilidade
+  e Matemática · Financeira e funções.
+
 ## Próximos lotes (ordem do Alê)
 
 ### Matemática — temas restantes candidatos
 Para lotes futuros de Matemática (seleção final do Alê):
 - Álgebra: sistemas de equações; função quadrática (parábola, vértice,
-  raízes); sequências (PA e PG); juros simples e compostos.
+  raízes); sequências (PA e PG).
 - Geometria: triângulos (área); setores circulares; polígonos (diagonais,
   ângulos internos); sólidos (prismas, cilindro, cone, esfera: área e
   volume); planificações; coordenadas cartesianas e distância entre pontos.
@@ -75,8 +85,6 @@ Para lotes futuros de Matemática (seleção final do Alê):
   solenoide.
 
 ### Próximos lotes propostos (aguardando prioridade do Alê)
-- Matemática: estatística e probabilidade; matemática financeira;
-  funções exponencial e logarítmica.
 - Física: termologia; ondas e acústica; física moderna.
 
 Sempre em lotes, sem misturar integração com outros projetos.

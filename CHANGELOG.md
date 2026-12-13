@@ -1,5 +1,47 @@
 # Changelog
 
+## v0.8.0 — 2026-12-13
+
+Lote Matemática Estatística, Probabilidade e Financeira: 8 cenas novas
+(52 no total), mirando temas recorrentes de ENEM, vestibulares,
+concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA. Roteiro em
+`docs/roteiro-lotes.md`. Valores monetários são exemplos didáticos
+inventados para a aula — sem taxa real de mercado, sem promessa de
+rendimento, sem impostos/inflação/aportes. Escalas esquemáticas
+declaradas nas cenas de juros compostos, média/mediana (bloco = 1
+unidade, vertical comprimida) e logaritmo (altura = expoente).
+
+- Estatística e probabilidade/Média aritmética: torres de blocos
+  niveladas; quatro valores ajustáveis (4, 6, 8, 10 → média 7).
+- Estatística e probabilidade/Mediana, moda e amplitude: seis valores
+  ordenados em torres; mediana com n par = média dos dois centrais,
+  moda (inclusive amodal/multimodal) e amplitude máx − mín
+  (2, 4, 4, 6, 8, 10 → mediana 5, moda 4, amplitude 8).
+- Estatística e probabilidade/Probabilidade: urna isométrica;
+  favoráveis/possíveis com fração simplificada, decimal, percentual e
+  complementar 1 − P (3/6 = 50%), casos igualmente prováveis declarados.
+- Estatística e probabilidade/Análise combinatória: pessoas-bloco e
+  vagas; combinação sem ordem × arranjo com ordem, `C(n,p) = n!/(p!(n−p)!)`
+  e `A(n,p) = n!/(n−p)!` (C(5,2) = 10, A(5,2) = 20).
+- Financeira e funções/Juros simples: barras mês a mês com acréscimo
+  constante; `J = C·i·t`, `M = C + J` (R$ 1.000 a 2%/mês × 6 meses →
+  J = R$ 120, M = R$ 1.120).
+- Financeira e funções/Juros compostos: fileiras composto × simples;
+  `M = C(1+i)^t`, juro sobre juro (R$ 1.000 a 10% × 2 períodos →
+  R$ 1.210 contra R$ 1.200 do simples).
+- Financeira e funções/Função exponencial: painel frontal `y = a·b^x`;
+  a, b e x ajustáveis; crescimento/decaimento/constante e assíntota
+  y = 0 (2³ = 8), janela do painel declarada.
+- Financeira e funções/Logaritmo: degraus de potências da base;
+  `log_b(y) = x ⟺ b^x = y` (log₁₀1.000 = 3, log₂8 = 3), domínio
+  y > 0, b > 0, b ≠ 1 declarado.
+- Navegação: novas subáreas Matemática · Estatística e probabilidade
+  e Matemática · Financeira e funções.
+- Testes: 63/63 (8 novos, um por cena, com valores conferíveis à mão).
+  Capturas desktop/mobile das 52 cenas conferidas, títulos livres;
+  correções de etiquetas a partir da conferência (mediana/amplitude,
+  probabilidade, combinatória, juros, exponencial, logaritmo).
+
 ## v0.7.0 — 2026-12-13
 
 Lote Física Eletricidade: 8 cenas novas (44 no total), mirando temas

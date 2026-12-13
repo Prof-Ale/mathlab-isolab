@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.7.0 (44 cenas em lotes)
+## Cenas da v0.8.0 (52 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -62,6 +62,14 @@ concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
 | Física · Eletricidade | **Resistores** | Série/paralelo alternável; R₁, R₂ e U ajustáveis; Req, corrente total e divisão |
 | Física · Eletricidade | **Potência e consumo** | Aparelho genérico e medidor; P, horas/dia e dias ajustáveis; `E = P·t` em kWh, sem tarifa inventada |
 | Física · Eletricidade | **Capacitores** | Placas paralelas ±Q e bateria; C e U ajustáveis; `Q = C·U`, `E = C·U²/2` |
+| Matemática · Estatística e probabilidade | **Média aritmética** | Torres de blocos niveladas na média; quatro valores ajustáveis; soma ÷ n |
+| Matemática · Estatística e probabilidade | **Mediana, moda e amplitude** | Seis valores ordenados em torres; centrais, valor mais frequente e máx − mín |
+| Matemática · Estatística e probabilidade | **Probabilidade** | Urna isométrica de bolas; favoráveis/possíveis, fração, percentual e complementar 1 − P |
+| Matemática · Estatística e probabilidade | **Análise combinatória** | Pessoas-bloco e vagas; combinação (sem ordem) × arranjo (com ordem), `C(n,p)` e `A(n,p)` |
+| Matemática · Financeira e funções | **Juros simples** | Barras mês a mês com o mesmo acréscimo; capital, taxa e tempo ajustáveis; `J = C·i·t`, `M = C + J` (exemplo didático) |
+| Matemática · Financeira e funções | **Juros compostos** | Duas fileiras composto × simples, período a período; `M = C(1+i)^t`, juro sobre juro (exemplo didático) |
+| Matemática · Financeira e funções | **Função exponencial** | Painel frontal `y = a·b^x`; a, b e x ajustáveis; crescimento (b > 1), decaimento (0 < b < 1) e assíntota y = 0 |
+| Matemática · Financeira e funções | **Logaritmo** | Degraus de potências da base; `log_b(y) = x ⟺ b^x = y`, escala logarítmica e domínio declarados |
 | Física · Eletricidade | **Indução** | Ímã entrando/saindo da bobina e galvanômetro; `ε = ΔΦ/Δt`, sentido por Lenz |
 
 Player com reproduzir/pausar, passo anterior/próximo, barra de progresso,
@@ -118,8 +126,9 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 - **v0.4 — Álgebra + Geometria**: Equação do 1º grau, Função afim, Produtos notáveis, Regra de três, Ângulos e paralelas, Semelhança, Circunferência e círculo, Trigonometria — 20 cenas no total, navegação por subáreas (Números, Álgebra, Geometria, Física).
 - **v0.5 — Física Mecânica**: Vetores, Newton e atrito, Plano inclinado, MUV e queda livre, Lançamento oblíquo, Trabalho e potência, Quantidade de movimento, Gravitação — 28 cenas no total, Física em subáreas (Mecânica; Fluidos e energia).
 - **v0.6 — Física Óptica**: Espelho plano, Espelhos esféricos, Refração (Snell), Lentes, Olho humano, Dispersão, Sombra e penumbra, Câmara escura — 36 cenas no total, nova subárea Física · Óptica.
-- **v0.7 — Física Eletricidade** (esta versão): Lei de Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores, Potência e consumo, Capacitores, Indução — 44 cenas no total, nova subárea Física · Eletricidade.
-- **Depois:** Matemática (estatística/probabilidade, financeira, funções exponencial/logarítmica) e Física (termologia, ondas e acústica, física moderna), conforme a prioridade do Professor Alê.
+- **v0.7 — Física Eletricidade**: Lei de Coulomb, Campo elétrico, Potencial e DDP, Lei de Ohm, Resistores, Potência e consumo, Capacitores, Indução — 44 cenas no total, nova subárea Física · Eletricidade.
+- **v0.8 — Matemática Estatística, Probabilidade e Financeira** (esta versão): Média aritmética, Mediana/moda/amplitude, Probabilidade, Análise combinatória, Juros simples, Juros compostos, Função exponencial, Logaritmo — 52 cenas no total, novas subáreas Matemática · Estatística e probabilidade e Matemática · Financeira e funções. Valores monetários são exemplos didáticos, sem taxa real nem promessa de rendimento.
+- **Depois:** Física (termologia, ondas e acústica, física moderna), conforme a prioridade do Professor Alê.
 - **Integração** ao MathLab Aulas Visuais: só por contrato, em branch própria e com autorização editorial do Professor Alê.
 
 ## Créditos e licença

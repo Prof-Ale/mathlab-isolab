@@ -17,12 +17,15 @@ const state = {
   last: 0,
 };
 
-// Navegação por subáreas: Matemática em Números, Álgebra e Geometria;
+// Navegação por subáreas: Matemática em Números, Álgebra, Geometria,
+// Estatística e probabilidade e Financeira e funções;
 // Física em Mecânica, Fluidos e energia, Óptica e Eletricidade. Ordem fixa.
 const TAB_GROUPS = [
   { area: "Matemática", group: "Números", label: "Matemática · Números" },
   { area: "Matemática", group: "Álgebra", label: "Matemática · Álgebra" },
   { area: "Matemática", group: "Geometria", label: "Matemática · Geometria" },
+  { area: "Matemática", group: "Estatística e probabilidade", label: "Matemática · Estatística e probabilidade" },
+  { area: "Matemática", group: "Financeira e funções", label: "Matemática · Financeira e funções" },
   { area: "Física", group: "Mecânica", label: "Física · Mecânica" },
   { area: "Física", group: "Fluidos e energia", label: "Física · Fluidos e energia" },
   { area: "Física", group: "Óptica", label: "Física · Óptica" },
