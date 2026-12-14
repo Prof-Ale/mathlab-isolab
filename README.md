@@ -251,11 +251,8 @@ Detalhes e critérios em [docs/roteiro-lotes.md](docs/roteiro-lotes.md).
 
 ## Créditos e licença
 
-Gramática visual inspirada no projeto **Isometric Infographic**, de
-**Lemomo (LemoLab)**, licença CC-BY-NC-4.0
-(<https://github.com/lemomo-ai/lemo-opuscar>). Motor, paleta, cenas e textos
-deste repositório são originais do MathLab; nenhum código ou arquivo do
-projeto original foi copiado ou instalado.
+Projeto do Professor de Matemática Alessandro Barbosa dos Santos. Motor, paleta, cenas e textos
+deste repositório são originais do MathLab; nenhum código ou arquivo foi copiado.
 
 - **Código:** licença [MIT](LICENSE).
 - **Marca e logos MathLab:** todos os direitos reservados ao MathLab Educação;
