@@ -102,3 +102,40 @@ test("imports de src/: todo import relativo resolve p/ arquivo presente", () => 
     }
   }
 });
+
+test("index.html: importmap versiona o grafo inteiro de módulos", () => {
+  // Regressão v0.12.0: site em branco no navegador real sem nenhum
+  // JS de runtime ter mudado — só app.js tinha ?v= e os submódulos
+  // por URL limpa ficaram sujeitos a cache velho/falho do deploy.
+  const { version } = JSON.parse(
+    readFileSync(join(root, "package.json"), "utf8"));
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  const m = html.match(/<script type="importmap">\s*([\s\S]*?)\s*<\/script>/);
+  assert.ok(m, "index.html deve ter importmap antes do módulo");
+  assert.ok(html.indexOf('type="importmap"') <
+    html.indexOf('type="module"'),
+    "importmap deve vir antes do script module");
+  const { imports } = JSON.parse(m[1]);
+  const files = [];
+  const walk = dir => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith(".js")) files.push(p);
+    }
+  };
+  walk(join(root, "src"));
+  assert.ok(files.length > 60);
+  for (const file of files) {
+    const rel = "./" + file.slice(root.length + 1);
+    assert.equal(imports[rel], `${rel}?v=${version}`,
+      `${rel} deve estar no importmap com ?v=${version}`);
+  }
+  for (const [key, value] of Object.entries(imports))
+    assert.ok(existsSync(join(root, key.slice(2))),
+      `importmap aponta p/ arquivo inexistente: ${key} -> ${value}`);
+  assert.ok(html.includes(`assets/css/app.css?v=${version}`),
+    "CSS também versionado");
+  assert.ok(html.includes("__isolabBootTimer"),
+    "vigia de boot presente: falha de carga avisa, não fica em branco");
+});

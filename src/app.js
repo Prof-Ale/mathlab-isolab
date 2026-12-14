@@ -326,6 +326,9 @@ applyDisplayMode();
 buildTabs(); buildParams(); buildStepChips();
 renderer.resize();
 draw();
+// Boot confirmado: desarma o vigia do index.html (v0.12.1), que
+// avisaria na tela se o grafo de módulos não inicializasse.
+clearTimeout(window.__isolabBootTimer);
 // URL sempre compartilhável e canônica: normaliza hash vazio,
 // desconhecido, passo inválido ou parâmetro estranho para o estado
 // exibido, sem criar entrada extra no histórico.

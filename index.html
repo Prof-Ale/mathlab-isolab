@@ -6,7 +6,7 @@
 <title>MathLab IsoLab — Matemática e Física em blocos isométricos</title>
 <meta name="description" content="Infográficos isométricos animados de Matemática e Física do MathLab Educação: volume, frações, área e perímetro, Pitágoras, porcentagem, potenciação, equação do 1º grau, função afim, produtos notáveis, regra de três, ângulos e paralelas, semelhança, circunferência, trigonometria, pressão, energia, densidade, empuxo, alavanca, velocidade média, vetores, leis de Newton e atrito, plano inclinado, MUV e queda livre, lançamento oblíquo, trabalho e potência, quantidade de movimento, gravitação, espelho plano, espelhos esféricos, refração e lei de Snell, lentes, olho humano, dispersão da luz, sombra e penumbra e câmara escura, lei de Coulomb, campo elétrico, potencial e DDP, lei de Ohm, resistores, potência e consumo, capacitores, indução eletromagnética, média aritmética, mediana, moda e amplitude, probabilidade, análise combinatória, juros simples, juros compostos, função exponencial, logaritmo, escalas termométricas, dilatação linear, calorimetria, gases e transformações, ondas, efeito Doppler, efeito fotoelétrico e decaimento e meia-vida. Matemática em Investigação.">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=0.12.1">
 </head>
 <body>
 <div class="wrap">
@@ -51,7 +51,7 @@
   </main>
 
   <footer>
-    <p class="brand-line"><img src="assets/brand/logo-circular.svg" alt=""> MathLab IsoLab v0.12.0 — Matemática em Investigação</p>
+    <p class="brand-line"><img src="assets/brand/logo-circular.svg" alt=""> MathLab IsoLab v0.12.1 — Matemática em Investigação</p>
     <p>Motor e cenas originais do MathLab, inspirados na gramática visual do projeto
     Isometric Infographic, de Lemomo (LemoLab), CC-BY-NC-4.0. Nenhum código ou arquivo
     do projeto original foi copiado ou instalado. Código sob licença MIT; marca e logos
@@ -63,6 +63,102 @@
 <!-- ?v= quebra cache de app.js antigo: na v0.10.0 o navegador serviu
      index novo com app.js da v0.9.1 em cache e o deep-link pareceu
      inativo. Manter ?v= igual à versão do package.json (teste cobra). -->
-<script type="module" src="src/app.js?v=0.12.0"></script>
+<!-- Cache-busting do GRAFO INTEIRO de módulos (v0.12.1): na v0.12.0
+     o site abriu em branco no navegador real (canvas vazio, sem
+     abas) apesar de nenhum JS de runtime ter mudado desde a
+     v0.11.0 — só o app.js tinha ?v=, e os 65 submódulos importados
+     por URL limpa ficaram sujeitos a cache velho/falho da janela
+     de deploy. O importmap abaixo versiona cada módulo de src/;
+     teste em tests/boot.test.mjs cobra cobertura total e ?v= igual
+     à versão do package.json. Ao adicionar módulo em src/,
+     regenerar este bloco. -->
+<script type="importmap">
+{
+  "imports": {
+    "./src/app.js": "./src/app.js?v=0.12.1",
+    "./src/catalogo.js": "./src/catalogo.js?v=0.12.1",
+    "./src/deep-link.js": "./src/deep-link.js?v=0.12.1",
+    "./src/iso-engine.js": "./src/iso-engine.js?v=0.12.1",
+    "./src/player.js": "./src/player.js?v=0.12.1",
+    "./src/scenes/fisica/alavanca.js": "./src/scenes/fisica/alavanca.js?v=0.12.1",
+    "./src/scenes/fisica/calorimetria.js": "./src/scenes/fisica/calorimetria.js?v=0.12.1",
+    "./src/scenes/fisica/camara-escura.js": "./src/scenes/fisica/camara-escura.js?v=0.12.1",
+    "./src/scenes/fisica/campo-eletrico.js": "./src/scenes/fisica/campo-eletrico.js?v=0.12.1",
+    "./src/scenes/fisica/capacitores.js": "./src/scenes/fisica/capacitores.js?v=0.12.1",
+    "./src/scenes/fisica/coulomb.js": "./src/scenes/fisica/coulomb.js?v=0.12.1",
+    "./src/scenes/fisica/decaimento-meia-vida.js": "./src/scenes/fisica/decaimento-meia-vida.js?v=0.12.1",
+    "./src/scenes/fisica/densidade.js": "./src/scenes/fisica/densidade.js?v=0.12.1",
+    "./src/scenes/fisica/dilatacao-linear.js": "./src/scenes/fisica/dilatacao-linear.js?v=0.12.1",
+    "./src/scenes/fisica/dispersao.js": "./src/scenes/fisica/dispersao.js?v=0.12.1",
+    "./src/scenes/fisica/efeito-doppler.js": "./src/scenes/fisica/efeito-doppler.js?v=0.12.1",
+    "./src/scenes/fisica/efeito-fotoeletrico.js": "./src/scenes/fisica/efeito-fotoeletrico.js?v=0.12.1",
+    "./src/scenes/fisica/empuxo.js": "./src/scenes/fisica/empuxo.js?v=0.12.1",
+    "./src/scenes/fisica/energia.js": "./src/scenes/fisica/energia.js?v=0.12.1",
+    "./src/scenes/fisica/escalas-termometricas.js": "./src/scenes/fisica/escalas-termometricas.js?v=0.12.1",
+    "./src/scenes/fisica/espelho-plano.js": "./src/scenes/fisica/espelho-plano.js?v=0.12.1",
+    "./src/scenes/fisica/espelhos-esfericos.js": "./src/scenes/fisica/espelhos-esfericos.js?v=0.12.1",
+    "./src/scenes/fisica/gases-transformacoes.js": "./src/scenes/fisica/gases-transformacoes.js?v=0.12.1",
+    "./src/scenes/fisica/gravitacao.js": "./src/scenes/fisica/gravitacao.js?v=0.12.1",
+    "./src/scenes/fisica/inducao.js": "./src/scenes/fisica/inducao.js?v=0.12.1",
+    "./src/scenes/fisica/lancamento-obliquo.js": "./src/scenes/fisica/lancamento-obliquo.js?v=0.12.1",
+    "./src/scenes/fisica/lei-de-ohm.js": "./src/scenes/fisica/lei-de-ohm.js?v=0.12.1",
+    "./src/scenes/fisica/lentes.js": "./src/scenes/fisica/lentes.js?v=0.12.1",
+    "./src/scenes/fisica/muv-queda-livre.js": "./src/scenes/fisica/muv-queda-livre.js?v=0.12.1",
+    "./src/scenes/fisica/newton-atrito.js": "./src/scenes/fisica/newton-atrito.js?v=0.12.1",
+    "./src/scenes/fisica/olho-humano.js": "./src/scenes/fisica/olho-humano.js?v=0.12.1",
+    "./src/scenes/fisica/ondas.js": "./src/scenes/fisica/ondas.js?v=0.12.1",
+    "./src/scenes/fisica/plano-inclinado.js": "./src/scenes/fisica/plano-inclinado.js?v=0.12.1",
+    "./src/scenes/fisica/potencia-consumo.js": "./src/scenes/fisica/potencia-consumo.js?v=0.12.1",
+    "./src/scenes/fisica/potencial-ddp.js": "./src/scenes/fisica/potencial-ddp.js?v=0.12.1",
+    "./src/scenes/fisica/pressao.js": "./src/scenes/fisica/pressao.js?v=0.12.1",
+    "./src/scenes/fisica/quantidade-movimento.js": "./src/scenes/fisica/quantidade-movimento.js?v=0.12.1",
+    "./src/scenes/fisica/refracao-snell.js": "./src/scenes/fisica/refracao-snell.js?v=0.12.1",
+    "./src/scenes/fisica/resistores.js": "./src/scenes/fisica/resistores.js?v=0.12.1",
+    "./src/scenes/fisica/sombra-penumbra.js": "./src/scenes/fisica/sombra-penumbra.js?v=0.12.1",
+    "./src/scenes/fisica/trabalho-potencia.js": "./src/scenes/fisica/trabalho-potencia.js?v=0.12.1",
+    "./src/scenes/fisica/velocidade.js": "./src/scenes/fisica/velocidade.js?v=0.12.1",
+    "./src/scenes/fisica/vetores.js": "./src/scenes/fisica/vetores.js?v=0.12.1",
+    "./src/scenes/manifest.js": "./src/scenes/manifest.js?v=0.12.1",
+    "./src/scenes/matematica/angulos.js": "./src/scenes/matematica/angulos.js?v=0.12.1",
+    "./src/scenes/matematica/area-perimetro.js": "./src/scenes/matematica/area-perimetro.js?v=0.12.1",
+    "./src/scenes/matematica/circunferencia.js": "./src/scenes/matematica/circunferencia.js?v=0.12.1",
+    "./src/scenes/matematica/combinatoria.js": "./src/scenes/matematica/combinatoria.js?v=0.12.1",
+    "./src/scenes/matematica/equacao.js": "./src/scenes/matematica/equacao.js?v=0.12.1",
+    "./src/scenes/matematica/fracoes.js": "./src/scenes/matematica/fracoes.js?v=0.12.1",
+    "./src/scenes/matematica/funcao-afim.js": "./src/scenes/matematica/funcao-afim.js?v=0.12.1",
+    "./src/scenes/matematica/funcao-exponencial.js": "./src/scenes/matematica/funcao-exponencial.js?v=0.12.1",
+    "./src/scenes/matematica/juros-compostos.js": "./src/scenes/matematica/juros-compostos.js?v=0.12.1",
+    "./src/scenes/matematica/juros-simples.js": "./src/scenes/matematica/juros-simples.js?v=0.12.1",
+    "./src/scenes/matematica/logaritmo.js": "./src/scenes/matematica/logaritmo.js?v=0.12.1",
+    "./src/scenes/matematica/media.js": "./src/scenes/matematica/media.js?v=0.12.1",
+    "./src/scenes/matematica/mediana-moda.js": "./src/scenes/matematica/mediana-moda.js?v=0.12.1",
+    "./src/scenes/matematica/pitagoras.js": "./src/scenes/matematica/pitagoras.js?v=0.12.1",
+    "./src/scenes/matematica/porcentagem.js": "./src/scenes/matematica/porcentagem.js?v=0.12.1",
+    "./src/scenes/matematica/potenciacao.js": "./src/scenes/matematica/potenciacao.js?v=0.12.1",
+    "./src/scenes/matematica/probabilidade.js": "./src/scenes/matematica/probabilidade.js?v=0.12.1",
+    "./src/scenes/matematica/produtos-notaveis.js": "./src/scenes/matematica/produtos-notaveis.js?v=0.12.1",
+    "./src/scenes/matematica/regra-de-tres.js": "./src/scenes/matematica/regra-de-tres.js?v=0.12.1",
+    "./src/scenes/matematica/semelhanca.js": "./src/scenes/matematica/semelhanca.js?v=0.12.1",
+    "./src/scenes/matematica/trigonometria.js": "./src/scenes/matematica/trigonometria.js?v=0.12.1",
+    "./src/scenes/matematica/volume.js": "./src/scenes/matematica/volume.js?v=0.12.1",
+    "./src/tab-groups.js": "./src/tab-groups.js?v=0.12.1"
+  }
+}
+</script>
+<script>
+  // Vigia de boot: se o grafo de módulos não inicializar (rede,
+  // cache, 404), a página avisa em vez de ficar em branco calada.
+  window.__isolabBootTimer = setTimeout(function () {
+    var tabs = document.getElementById("tabs");
+    if (tabs && tabs.children.length === 0) {
+      var toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = "A animação não carregou. Verifique a conexão e recarregue a página.";
+        toast.hidden = false;
+      }
+    }
+  }, 5000);
+</script>
+<script type="module" src="src/app.js?v=0.12.1"></script>
 </body>
 </html>

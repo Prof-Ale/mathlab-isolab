@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.12.1 — 2026-12-13
+
+Correção urgente: a v0.12.0 abriu em branco no navegador real
+(canvas vazio, seletor de cenas vazio), apesar de Actions verde,
+catálogo correto e nenhum JS de runtime ter mudado desde a
+v0.11.0 (diff conferido: só didatica.json, catalogo.json, versão
+e docs). Causa: só o `app.js` tinha cache-busting (`?v=`); os 65
+submódulos importados por URL limpa ficaram sujeitos a cache
+velho/falho da janela de deploy, e uma falha em qualquer um
+derruba o grafo inteiro sem aviso.
+
+- `index.html` ganha importmap versionando cada módulo de `src/`
+  (`?v=<versão>`) e CSS versionado: o grafo inteiro troca de URL
+  a cada release, imune a cache misto.
+- Vigia de boot no `index.html`: se a interface não inicializar
+  em 5 s, a página avisa e pede recarregar — nunca mais branco
+  calado. O `app.js` desarma o vigia ao concluir o boot.
+- Teste de regressão cobra importmap cobrindo todos os módulos
+  de `src/` com a versão do `package.json`, CSS versionado e
+  vigia presente. Testes 100/100. Catálogo regenerado (60/60).
 ## v0.12.0 — 2026-12-13
 
 Metadados da cena completos também em Física — cobertura total
