@@ -10,7 +10,7 @@ visualmente e explicação em 4 passos.
 
 **Matemática em Investigação** — projeto do MathLab Educação, do Professor Alê.
 
-## Cenas da v0.11.0 (60 cenas em lotes)
+## Cenas da v0.12.0 (60 cenas em lotes)
 
 O IsoLab cresce em lotes mirando os temas recorrentes de ENEM, vestibulares,
 concursos, vestibulinhos, SARESP, SAEB, OBMEP e PISA — veja o
@@ -168,8 +168,8 @@ consumidores como o MathLab Aulas Visuais gerarem seu catálogo de
 links. No topo vão `versaoIsoLab`, `totalCenas` (60) e `hashManifesto`
 (alias de `manifestoSha256`). Por cena vão id, título, subtítulo, área,
 grupo, assunto, `totalPassos` (real), `formulaPrincipal` e
-`conceitoChave` (derivados da fonte didática; `null` + status
-`pendente` nas cenas de Física), `urlCanonica` (URL profunda canônica),
+`conceitoChave` (derivados da fonte didática, rascunho nas 60
+cenas desde a v0.12.0), `urlCanonica` (URL profunda canônica),
 `curriculum` (`{ status: "sem-vinculo-aprovado" }` — nenhum vínculo
 curricular inventado) e dois campos aditivos anteriores:
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.12.0 — 2026-12-13
+
+Metadados da cena completos também em Física — cobertura total
+(autorização do Professor Alê em 2026-12-13: publicar sem
+ressalvas):
+
+- As 38 cenas de Física ganham `conceitoChave` +
+  `formulaPrincipal` em `src/didatica.json` (status `rascunho`),
+  redigidos e auditados entrada a entrada contra parâmetros,
+  faixas, fórmulas exibidas e hipóteses declaradas de cada cena.
+  Cada fórmula declara condições, domínios e casos-fronteira para
+  não induzir erro exportada sozinha (atrito parado × deslizando,
+  p = f com imagem no infinito, ângulo limite, prova neutra,
+  referencial V(∞) = 0, observadores parados no Doppler, corte
+  fotoelétrico, umbra ausente, meia-vida estatística, constantes
+  e aproximações escolares declaradas).
+- Catálogo regenerado: 60/60 cenas com metadados da cena em
+  rascunho, 0 pendentes, fallback visual nas 5 do piloto.
+  Fronteira mantida: nenhum `erroComum`/`perguntaDisparadora`/
+  `suporteDUA` novo — mediação completa continua só no piloto,
+  como sugestão não-oficial; a oficial mora no Aulas Visuais.
+- Teste de cobertura cobra as 60 cenas sem cravar texto. Nenhuma
+  cena nova/removida: os 60 módulos permanecem íntegros.
+
 ## v0.11.0 — 2026-12-13
 
 Metadados da cena completos em Matemática (autorização do Professor

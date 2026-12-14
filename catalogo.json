@@ -1,6 +1,6 @@
 {
   "contrato": "mathlab.isolab-catalogo/1",
-  "versaoIsoLab": "0.11.0",
+  "versaoIsoLab": "0.12.0",
   "contratoCena": "mathlab.iso/1",
   "urlBase": "https://prof-ale.github.io/mathlab-isolab/",
   "totalCenas": 60,
@@ -9,11 +9,11 @@
     "daCena": "IsoLab/catalogo.json exporta o que é da cena: id, titulo, subtitulo, area, grupo, assunto, totalPassos, conceitoChave, formulaPrincipal, urlCanonica e fallbackVisual.",
     "mediacao": "erroComum, perguntaDisparadora e suporteDUA dependem de ano/bimestre/turma: aqui são apenas sugestão não-oficial do piloto IsoLab; a mediação oficial mora no MathLab Aulas Visuais (bloco ecossistema) e pode divergir desta sugestão."
   },
-  "manifestoSha256": "8840e5d8eeaa046775a61bc71e2165df0c2215f7d83798bbabde5d3074faa0bd",
-  "hashManifesto": "8840e5d8eeaa046775a61bc71e2165df0c2215f7d83798bbabde5d3074faa0bd",
+  "manifestoSha256": "0eebec7ac95f74ead14f57c9189b0084c10f539c76abbc260912ffae0f260229",
+  "hashManifesto": "0eebec7ac95f74ead14f57c9189b0084c10f539c76abbc260912ffae0f260229",
   "resumo": {
-    "didaticaRascunho": 22,
-    "didaticaPendente": 38,
+    "didaticaRascunho": 60,
+    "didaticaPendente": 0,
     "fallbackVisual": 5
   },
   "cenas": [
@@ -813,20 +813,20 @@
       "grupo": "Mecânica",
       "assunto": "Cinemática",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "v_média = Δs/Δt (Δt > 0) · v em km/h = v em m/s × 3,6",
+      "conceitoChave": "Velocidade média é o deslocamento do trecho inteiro dividido pelo tempo total — não é a velocidade instantânea de cada instante. Converter de m/s para km/h é multiplicar por 3,6, a unidade de velocímetros e placas. Cena de percurso reto com marcos igualmente espaçados.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-velocidade",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-velocidade",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Velocidade média é o deslocamento do trecho inteiro dividido pelo tempo total — não é a velocidade instantânea de cada instante. Converter de m/s para km/h é multiplicar por 3,6, a unidade de velocímetros e placas. Cena de percurso reto com marcos igualmente espaçados.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "v_média = Δs/Δt (Δt > 0) · v em km/h = v em m/s × 3,6",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -847,20 +847,20 @@
       "grupo": "Mecânica",
       "assunto": "Grandezas vetoriais",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Fx = F·cos θ · Fy = F·sen θ · F = √(Fx² + Fy²) (θ a partir da horizontal)",
+      "conceitoChave": "Decompor um vetor é trocá-lo por duas componentes perpendiculares que, somadas vetorialmente, devolvem o vetor original — não se perde nem se cria força. Com θ medido a partir da horizontal (0° a 90° na cena), a componente horizontal leva o cosseno e a vertical, o seno; nos extremos, uma das componentes zera. Painel frontal para o ângulo desenhado ser o verdadeiro.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-vetores",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-vetores",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Decompor um vetor é trocá-lo por duas componentes perpendiculares que, somadas vetorialmente, devolvem o vetor original — não se perde nem se cria força. Com θ medido a partir da horizontal (0° a 90° na cena), a componente horizontal leva o cosseno e a vertical, o seno; nos extremos, uma das componentes zera. Painel frontal para o ângulo desenhado ser o verdadeiro.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Fx = F·cos θ · Fy = F·sen θ · F = √(Fx² + Fy²) (θ a partir da horizontal)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -881,20 +881,20 @@
       "grupo": "Mecânica",
       "assunto": "Dinâmica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "N = m·g · fat,máx = μ·N · se F ≤ μ·N: parado, a = 0 · se F > μ·N: a = (F − μ·N)/m (g = 9,8 m/s²)",
+      "conceitoChave": "Na superfície horizontal, peso e normal se cancelam e é a normal que manda no atrito, que segura o bloco até o limite μ·N: abaixo dele, o atrito só equilibra o empurrão e o bloco fica parado; acima, sobra força resultante e ele acelera por a = Fres/m. Cena com g = 9,8 m/s² e um único μ — o atrito cinético é aproximado pelo estático máximo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-newton-atrito",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-newton-atrito",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Na superfície horizontal, peso e normal se cancelam e é a normal que manda no atrito, que segura o bloco até o limite μ·N: abaixo dele, o atrito só equilibra o empurrão e o bloco fica parado; acima, sobra força resultante e ele acelera por a = Fres/m. Cena com g = 9,8 m/s² e um único μ — o atrito cinético é aproximado pelo estático máximo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "N = m·g · fat,máx = μ·N · se F ≤ μ·N: parado, a = 0 · se F > μ·N: a = (F − μ·N)/m (g = 9,8 m/s²)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -915,20 +915,20 @@
       "grupo": "Mecânica",
       "assunto": "Dinâmica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "N = m·g·cos θ · a = g·sen θ (sem atrito; independe da massa)",
+      "conceitoChave": "Na rampa, o peso se decompõe numa componente ao longo dela, que faz o bloco descer, e outra perpendicular, que a normal cancela exatamente. Sem atrito, sobra só a componente ao longo da rampa e a massa cancela na aceleração: bloco leve e pesado aceleram igual na mesma rampa. Cena sem atrito, g = 9,8 m/s².",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-plano-inclinado",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-plano-inclinado",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Na rampa, o peso se decompõe numa componente ao longo dela, que faz o bloco descer, e outra perpendicular, que a normal cancela exatamente. Sem atrito, sobra só a componente ao longo da rampa e a massa cancela na aceleração: bloco leve e pesado aceleram igual na mesma rampa. Cena sem atrito, g = 9,8 m/s².",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "N = m·g·cos θ · a = g·sen θ (sem atrito; independe da massa)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -949,20 +949,20 @@
       "grupo": "Mecânica",
       "assunto": "Cinemática",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "v = v₀ + a·t · Δs = v₀·t + a·t²/2 (a constante; queda livre: a = g = 9,8 m/s², sem ar)",
+      "conceitoChave": "Com aceleração constante, a velocidade ganha sempre o mesmo tanto a cada segundo e o deslocamento cresce com t² — trechos cada vez maiores em tempos iguais. Queda livre é esse mesmo MUV com a = g e sem resistência do ar: sem ar, objetos leves e pesados caem juntos. Cena com aceleração para baixo e g = 9,8 m/s²; altura da torre esquemática.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-muv-queda-livre",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-muv-queda-livre",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Com aceleração constante, a velocidade ganha sempre o mesmo tanto a cada segundo e o deslocamento cresce com t² — trechos cada vez maiores em tempos iguais. Queda livre é esse mesmo MUV com a = g e sem resistência do ar: sem ar, objetos leves e pesados caem juntos. Cena com aceleração para baixo e g = 9,8 m/s²; altura da torre esquemática.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "v = v₀ + a·t · Δs = v₀·t + a·t²/2 (a constante; queda livre: a = g = 9,8 m/s², sem ar)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -983,20 +983,20 @@
       "grupo": "Mecânica",
       "assunto": "Cinemática",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "vx = v₀·cos θ · vy = v₀·sen θ · H = vy²/(2g) · T = 2·vy/g · R = v₀²·sen(2θ)/g (sem ar, pouso na mesma altura)",
+      "conceitoChave": "Sem resistência do ar, o lançamento oblíquo separa em dois movimentos: horizontal com vx constante e vertical freado pela gravidade até vy zerar no topo. Com solo plano e pouso na mesma altura do lançamento, subir e descer levam o mesmo tempo e o alcance é máximo a 45° para a mesma v₀ — ângulos complementares dão o mesmo alcance. Cena com g = 9,8 m/s².",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lancamento-obliquo",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lancamento-obliquo",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Sem resistência do ar, o lançamento oblíquo separa em dois movimentos: horizontal com vx constante e vertical freado pela gravidade até vy zerar no topo. Com solo plano e pouso na mesma altura do lançamento, subir e descer levam o mesmo tempo e o alcance é máximo a 45° para a mesma v₀ — ângulos complementares dão o mesmo alcance. Cena com g = 9,8 m/s².",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "vx = v₀·cos θ · vy = v₀·sen θ · H = vy²/(2g) · T = 2·vy/g · R = v₀²·sen(2θ)/g (sem ar, pouso na mesma altura)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1017,20 +1017,20 @@
       "grupo": "Mecânica",
       "assunto": "Trabalho e energia",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "τ = F·d (F constante, a favor do deslocamento) · P_média = τ/t",
+      "conceitoChave": "Trabalho é força ao longo do deslocamento: na cena, força constante na mesma direção e sentido do movimento, e τ é o trabalho dessa força aplicada, sem descontar atrito. Potência média é a rapidez de transferir essa energia — o mesmo trabalho em menos tempo exige mais potência. Força sem deslocamento não realiza trabalho.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-trabalho-potencia",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-trabalho-potencia",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Trabalho é força ao longo do deslocamento: na cena, força constante na mesma direção e sentido do movimento, e τ é o trabalho dessa força aplicada, sem descontar atrito. Potência média é a rapidez de transferir essa energia — o mesmo trabalho em menos tempo exige mais potência. Força sem deslocamento não realiza trabalho.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "τ = F·d (F constante, a favor do deslocamento) · P_média = τ/t",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1051,20 +1051,20 @@
       "grupo": "Mecânica",
       "assunto": "Quantidade de movimento",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Q = m·v · Q_antes = Q_depois ⇒ v′ = (m₁·v₁ + m₂·v₂)/(m₁ + m₂) (colisão em que grudam; Ec não se conserva)",
+      "conceitoChave": "Quantidade de movimento é massa vezes velocidade, e o total do sistema se conserva na colisão sem impulso externo apreciável — mesmo na perfeitamente inelástica da cena, em que os carrinhos grudam e a energia cinética se perde em amassado, calor e som. Cena em pista horizontal, atrito desprezível durante o choque e os dois no mesmo sentido.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-quantidade-movimento",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-quantidade-movimento",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Quantidade de movimento é massa vezes velocidade, e o total do sistema se conserva na colisão sem impulso externo apreciável — mesmo na perfeitamente inelástica da cena, em que os carrinhos grudam e a energia cinética se perde em amassado, calor e som. Cena em pista horizontal, atrito desprezível durante o choque e os dois no mesmo sentido.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Q = m·v · Q_antes = Q_depois ⇒ v′ = (m₁·v₁ + m₂·v₂)/(m₁ + m₂) (colisão em que grudam; Ec não se conserva)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1085,20 +1085,20 @@
       "grupo": "Mecânica",
       "assunto": "Gravitação universal",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "F = G·m₁·m₂/r² · com massas fixas: F/F₀ = 1/r² (r em múltiplos da distância de referência)",
+      "conceitoChave": "A gravitação atrai as massas com força proporcional ao produto delas e inversamente proporcional ao quadrado da distância entre os centros: dobrar a distância divide a força por 4, triplicar, por 9 — enfraquece rápido, mas nunca chega a zero. A cena trabalha só com razões relativas a F₀ na distância de referência, massas fixas, sem valor numérico de G nem força absoluta.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-gravitacao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-gravitacao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "A gravitação atrai as massas com força proporcional ao produto delas e inversamente proporcional ao quadrado da distância entre os centros: dobrar a distância divide a força por 4, triplicar, por 9 — enfraquece rápido, mas nunca chega a zero. A cena trabalha só com razões relativas a F₀ na distância de referência, massas fixas, sem valor numérico de G nem força absoluta.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "F = G·m₁·m₂/r² · com massas fixas: F/F₀ = 1/r² (r em múltiplos da distância de referência)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1119,20 +1119,20 @@
       "grupo": "Mecânica",
       "assunto": "Mecânica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "τ = m·g·d; equilíbrio: m₁·d₁ = m₂·d₂ (comparar m·d, em kg·m; g cancela)",
+      "conceitoChave": "Numa gangorra, quem vence não é só a massa: o torque é massa vezes gravidade vezes distância ao fulcro. Como g é o mesmo dos dois lados, ele cancela na comparação — massa menor compensa com distância maior. A cena supõe prancha rígida de massa desprezível e fulcro fixo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-alavanca",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-alavanca",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Numa gangorra, quem vence não é só a massa: o torque é massa vezes gravidade vezes distância ao fulcro. Como g é o mesmo dos dois lados, ele cancela na comparação — massa menor compensa com distância maior. A cena supõe prancha rígida de massa desprezível e fulcro fixo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "τ = m·g·d; equilíbrio: m₁·d₁ = m₂·d₂ (comparar m·d, em kg·m; g cancela)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1153,20 +1153,20 @@
       "grupo": "Fluidos e energia",
       "assunto": "Hidrostática",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "p = p₀ + ρ·g·h (água: ρ = 1.000 kg/m³, g = 9,8 m/s², p₀ = 101,3 kPa; h = profundidade)",
+      "conceitoChave": "Descendo num líquido, a pressão cresce com a profundidade pelo peso da coluna acima: cada metro de água acrescenta ρ·g de pressão, somado à pressão atmosférica da superfície. Cena em água (ρ = 1.000 kg/m³), g = 9,8 m/s² e p₀ = 101,3 kPa.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-pressao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-pressao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Descendo num líquido, a pressão cresce com a profundidade pelo peso da coluna acima: cada metro de água acrescenta ρ·g de pressão, somado à pressão atmosférica da superfície. Cena em água (ρ = 1.000 kg/m³), g = 9,8 m/s² e p₀ = 101,3 kPa.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "p = p₀ + ρ·g·h (água: ρ = 1.000 kg/m³, g = 9,8 m/s², p₀ = 101,3 kPa; h = profundidade)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1187,20 +1187,20 @@
       "grupo": "Fluidos e energia",
       "assunto": "Energia mecânica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Ep = m·g·h · Ec = m·v²/2 · Ep + Ec = constante ⇒ v = √(2·g·h) na base (sem atrito, do repouso)",
+      "conceitoChave": "Sem atrito, a energia mecânica se conserva: descendo a rampa, a potencial gravitacional vira cinética sem perda, e na base toda ela é movimento. A velocidade final não depende da massa — ela cancela dos dois lados. Cena sem atrito, carrinho partindo do repouso, g = 9,8 m/s².",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-energia",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-energia",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Sem atrito, a energia mecânica se conserva: descendo a rampa, a potencial gravitacional vira cinética sem perda, e na base toda ela é movimento. A velocidade final não depende da massa — ela cancela dos dois lados. Cena sem atrito, carrinho partindo do repouso, g = 9,8 m/s².",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Ep = m·g·h · Ec = m·v²/2 · Ep + Ec = constante ⇒ v = √(2·g·h) na base (sem atrito, do repouso)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1221,20 +1221,20 @@
       "grupo": "Fluidos e energia",
       "assunto": "Propriedades da matéria",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "d = m/V (água: 1,0 g/cm³; flutua se d < 1,0 g/cm³, afunda se d > 1,0 g/cm³)",
+      "conceitoChave": "Densidade é massa por volume: quanta massa cabe em cada unidade de espaço do bloco, suposto maciço e homogêneo. Comparada à da água (1,0 g/cm³), ela decide: menor, flutua com fração submersa d/d_água; igual, equilíbrio totalmente submerso; maior, afunda.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-densidade",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-densidade",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Densidade é massa por volume: quanta massa cabe em cada unidade de espaço do bloco, suposto maciço e homogêneo. Comparada à da água (1,0 g/cm³), ela decide: menor, flutua com fração submersa d/d_água; igual, equilíbrio totalmente submerso; maior, afunda.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "d = m/V (água: 1,0 g/cm³; flutua se d < 1,0 g/cm³, afunda se d > 1,0 g/cm³)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1255,20 +1255,20 @@
       "grupo": "Fluidos e energia",
       "assunto": "Mecânica dos fluidos",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "E = ρ·V·g · peso aparente = P − E (V = volume submerso; água: ρ = 1.000 kg/m³, g = 9,8 m/s²)",
+      "conceitoChave": "Ao mergulhar, o bloco desloca um volume de água igual ao da parte submersa, e a água o empurra para cima com força igual ao peso dessa água deslocada. O dinamômetro marca o peso aparente, P − E — que fica negativo se o empuxo vencer o peso, e aí seria preciso segurar o bloco para baixo. Cena em água (ρ = 1.000 kg/m³), g = 9,8 m/s²: cada litro deslocado gera 9,8 N.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-empuxo",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-empuxo",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Ao mergulhar, o bloco desloca um volume de água igual ao da parte submersa, e a água o empurra para cima com força igual ao peso dessa água deslocada. O dinamômetro marca o peso aparente, P − E — que fica negativo se o empuxo vencer o peso, e aí seria preciso segurar o bloco para baixo. Cena em água (ρ = 1.000 kg/m³), g = 9,8 m/s²: cada litro deslocado gera 9,8 N.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "E = ρ·V·g · peso aparente = P − E (V = volume submerso; água: ρ = 1.000 kg/m³, g = 9,8 m/s²)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1289,20 +1289,20 @@
       "grupo": "Óptica",
       "assunto": "Óptica geométrica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "i = r (a partir da normal) · p′ = p (atrás do espelho) · A = +1 (virtual e direita)",
+      "conceitoChave": "No espelho plano ideal, o raio reflete com ângulo igual ao de incidência, medidos a partir da normal, e os prolongamentos dos raios refletidos formam imagem simétrica atrás do espelho: virtual, direita e do mesmo tamanho do objeto — só troca frente e trás. Na cena, p e p′ são as distâncias em módulo ao espelho.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelho-plano",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelho-plano",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "No espelho plano ideal, o raio reflete com ângulo igual ao de incidência, medidos a partir da normal, e os prolongamentos dos raios refletidos formam imagem simétrica atrás do espelho: virtual, direita e do mesmo tamanho do objeto — só troca frente e trás. Na cena, p e p′ são as distâncias em módulo ao espelho.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "i = r (a partir da normal) · p′ = p (atrás do espelho) · A = +1 (virtual e direita)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1323,20 +1323,20 @@
       "grupo": "Óptica",
       "assunto": "Óptica geométrica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "1/f = 1/p + 1/p′ · A = −p′/p (Gauss: f > 0 côncavo, f < 0 convexo; p = f no côncavo ⇒ imagem no infinito)",
+      "conceitoChave": "Espelhos esféricos obedecem à equação de Gauss no modelo paraxial, com a convenção da cena: distâncias à frente são positivas, f > 0 no côncavo e f < 0 no convexo, p′ > 0 é imagem real à frente e p′ < 0, virtual atrás. No côncavo com objeto sobre o foco (p = f), os refletidos saem paralelos e a imagem vai para o infinito; no convexo, a imagem é sempre virtual, direita e menor.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelhos-esfericos",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-espelhos-esfericos",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Espelhos esféricos obedecem à equação de Gauss no modelo paraxial, com a convenção da cena: distâncias à frente são positivas, f > 0 no côncavo e f < 0 no convexo, p′ > 0 é imagem real à frente e p′ < 0, virtual atrás. No côncavo com objeto sobre o foco (p = f), os refletidos saem paralelos e a imagem vai para o infinito; no convexo, a imagem é sempre virtual, direita e menor.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "1/f = 1/p + 1/p′ · A = −p′/p (Gauss: f > 0 côncavo, f < 0 convexo; p = f no côncavo ⇒ imagem no infinito)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1357,20 +1357,20 @@
       "grupo": "Óptica",
       "assunto": "Refração da luz",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "n₁·sen θ₁ = n₂·sen θ₂ · v = c/n · ângulo limite (meio 2 → ar, n₂ > n₁): sen L = n₁/n₂",
+      "conceitoChave": "Ao mudar de meio, a luz desvia porque sua velocidade muda: entrando num meio mais refringente, aproxima-se da normal — ângulos sempre medidos a partir da normal, nunca da superfície. No sentido inverso, do meio mais refringente para o ar, existe ângulo limite: acima dele não há refração, só reflexão total. Cena com n do ar = 1,0 declarado e interface plana.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-refracao-snell",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-refracao-snell",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Ao mudar de meio, a luz desvia porque sua velocidade muda: entrando num meio mais refringente, aproxima-se da normal — ângulos sempre medidos a partir da normal, nunca da superfície. No sentido inverso, do meio mais refringente para o ar, existe ângulo limite: acima dele não há refração, só reflexão total. Cena com n do ar = 1,0 declarado e interface plana.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "n₁·sen θ₁ = n₂·sen θ₂ · v = c/n · ângulo limite (meio 2 → ar, n₂ > n₁): sen L = n₁/n₂",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1391,20 +1391,20 @@
       "grupo": "Óptica",
       "assunto": "Lentes esféricas",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "1/f = 1/p + 1/p′ · A = −p′/p (Gauss: f > 0 convergente, f < 0 divergente; p = f na convergente ⇒ imagem no infinito)",
+      "conceitoChave": "Lente delgada ideal, raios paraxiais, equação de Gauss com a convenção da cena: f > 0 na convergente e f < 0 na divergente, objeto real com p > 0, p′ > 0 é imagem real do lado oposto e p′ < 0, virtual do mesmo lado. Na convergente com objeto sobre o foco (p = f), os raios saem paralelos e a imagem vai para o infinito; a divergente forma sempre imagem virtual, direita e menor.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lentes",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lentes",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Lente delgada ideal, raios paraxiais, equação de Gauss com a convenção da cena: f > 0 na convergente e f < 0 na divergente, objeto real com p > 0, p′ > 0 é imagem real do lado oposto e p′ < 0, virtual do mesmo lado. Na convergente com objeto sobre o foco (p = f), os raios saem paralelos e a imagem vai para o infinito; a divergente forma sempre imagem virtual, direita e menor.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "1/f = 1/p + 1/p′ · A = −p′/p (Gauss: f > 0 convergente, f < 0 divergente; p = f na convergente ⇒ imagem no infinito)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1425,20 +1425,20 @@
       "grupo": "Óptica",
       "assunto": "Defeitos da visão",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "miopia: foco antes da retina ⇒ lente divergente · hipermetropia: foco atrás da retina ⇒ lente convergente (modelo qualitativo)",
+      "conceitoChave": "Córnea e cristalino funcionam como lente convergente e a imagem de um objeto distante (raios praticamente paralelos) é nítida quando o foco cai exatamente sobre a retina. Na miopia o foco cai antes da retina e corrige-se com lente divergente; na hipermetropia, atrás dela, e corrige-se com lente convergente. Modelo qualitativo, sem dioptrias nem medidas do globo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-olho-humano",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-olho-humano",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Córnea e cristalino funcionam como lente convergente e a imagem de um objeto distante (raios praticamente paralelos) é nítida quando o foco cai exatamente sobre a retina. Na miopia o foco cai antes da retina e corrige-se com lente divergente; na hipermetropia, atrás dela, e corrige-se com lente convergente. Modelo qualitativo, sem dioptrias nem medidas do globo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "miopia: foco antes da retina ⇒ lente divergente · hipermetropia: foco atrás da retina ⇒ lente convergente (modelo qualitativo)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1459,20 +1459,20 @@
       "grupo": "Óptica",
       "assunto": "Dispersão e espectro",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "n_violeta > n_vermelho ⇒ desvio do violeta > desvio do vermelho (modelo qualitativo, sem valores de n)",
+      "conceitoChave": "A luz branca é mistura de cores, e o índice de refração do vidro depende da cor: maior para o violeta, menor para o vermelho. No prisma, cada cor desvia um ângulo diferente — violeta mais, vermelho menos — e o feixe se abre no espectro ordenado. Modelo qualitativo: a cena não usa valores numéricos de n nem de desvio, e a abertura do leque é recurso visual.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-dispersao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-dispersao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "A luz branca é mistura de cores, e o índice de refração do vidro depende da cor: maior para o violeta, menor para o vermelho. No prisma, cada cor desvia um ângulo diferente — violeta mais, vermelho menos — e o feixe se abre no espectro ordenado. Modelo qualitativo: a cena não usa valores numéricos de n nem de desvio, e a abertura do leque é recurso visual.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "n_violeta > n_vermelho ⇒ desvio do violeta > desvio do vermelho (modelo qualitativo, sem valores de n)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1493,20 +1493,20 @@
       "grupo": "Óptica",
       "assunto": "Óptica geométrica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "umbra = O + (O − S)·b/a · sombra total + penumbra = O + (O + S)·b/a (a = fonte–objeto, b = objeto–anteparo; umbra ≤ 0 ⇒ sem sombra total)",
+      "conceitoChave": "Fonte extensa projeta duas regiões: na umbra nenhum ponto da fonte é visível (sombra total) e na penumbra só parte dela aparece (sombra parcial), com tamanhos dados por semelhança de triângulos. Se a fonte for grande o bastante, a umbra pode desaparecer e sobrar só penumbra — é o cone de totalidade estreito do eclipse. Cena com fonte e objeto alinhados pelo centro, distância fonte–objeto fixa a = 40 cm e desenho esquemático.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-sombra-penumbra",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-sombra-penumbra",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Fonte extensa projeta duas regiões: na umbra nenhum ponto da fonte é visível (sombra total) e na penumbra só parte dela aparece (sombra parcial), com tamanhos dados por semelhança de triângulos. Se a fonte for grande o bastante, a umbra pode desaparecer e sobrar só penumbra — é o cone de totalidade estreito do eclipse. Cena com fonte e objeto alinhados pelo centro, distância fonte–objeto fixa a = 40 cm e desenho esquemático.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "umbra = O + (O − S)·b/a · sombra total + penumbra = O + (O + S)·b/a (a = fonte–objeto, b = objeto–anteparo; umbra ≤ 0 ⇒ sem sombra total)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1527,20 +1527,20 @@
       "grupo": "Óptica",
       "assunto": "Óptica geométrica",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "i/o = p′/p ⇒ i = o·p′/p (imagem invertida; p = objeto–orifício, p′ = profundidade da caixa)",
+      "conceitoChave": "Numa câmara escura de orifício pontual, os raios retos se cruzam no orifício: o topo do objeto projeta-se embaixo e a base, em cima — a imagem nasce invertida. Os triângulos objeto–orifício e orifício–imagem são semelhantes, e a razão das alturas é a razão das distâncias. Difração e tamanho real do orifício são desprezados.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-camara-escura",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-camara-escura",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Numa câmara escura de orifício pontual, os raios retos se cruzam no orifício: o topo do objeto projeta-se embaixo e a base, em cima — a imagem nasce invertida. Os triângulos objeto–orifício e orifício–imagem são semelhantes, e a razão das alturas é a razão das distâncias. Difração e tamanho real do orifício são desprezados.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "i/o = p′/p ⇒ i = o·p′/p (imagem invertida; p = objeto–orifício, p′ = profundidade da caixa)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1561,20 +1561,20 @@
       "grupo": "Eletricidade",
       "assunto": "Lei de Coulomb",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "F = k₀·|q₁·q₂|/d² (k₀ ≈ 9×10⁹ N·m²/C²; q em coulombs: 1 μC = 10⁻⁶ C)",
+      "conceitoChave": "Entre duas cargas puntiformes, a força é proporcional ao produto das cargas e cai com o quadrado da distância entre os centros: dobrar d divide F por 4. Os sinais decidem o sentido — opostos atraem, iguais repelem — e as forças sobre cada carga têm o mesmo módulo (ação e reação); carga nula não exerce nem sofre força. Cena no vácuo, k₀ = 9×10⁹ N·m²/C² (aproximação escolar).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-coulomb",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-coulomb",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Entre duas cargas puntiformes, a força é proporcional ao produto das cargas e cai com o quadrado da distância entre os centros: dobrar d divide F por 4. Os sinais decidem o sentido — opostos atraem, iguais repelem — e as forças sobre cada carga têm o mesmo módulo (ação e reação); carga nula não exerce nem sofre força. Cena no vácuo, k₀ = 9×10⁹ N·m²/C² (aproximação escolar).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "F = k₀·|q₁·q₂|/d² (k₀ ≈ 9×10⁹ N·m²/C²; q em coulombs: 1 μC = 10⁻⁶ C)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1595,20 +1595,20 @@
       "grupo": "Eletricidade",
       "assunto": "Campo elétrico",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "E = k₀·|Q|/d² · F = q·E (módulo |q|·E; k₀ ≈ 9×10⁹ N·m²/C², Q e q em coulombs)",
+      "conceitoChave": "Uma carga fonte puntiforme cria campo no espaço ao redor, exista ou não carga de prova: E aponta para fora se Q > 0 e para dentro se Q < 0, e cai com o quadrado da distância. A força sobre a prova é F = q·E — mesmo sentido de E se q > 0, oposto se q < 0, e nula se q = 0 ou Q = 0. Cena no vácuo, k₀ = 9×10⁹ N·m²/C² (aproximação escolar), prova ideal que não perturba o campo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-campo-eletrico",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-campo-eletrico",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Uma carga fonte puntiforme cria campo no espaço ao redor, exista ou não carga de prova: E aponta para fora se Q > 0 e para dentro se Q < 0, e cai com o quadrado da distância. A força sobre a prova é F = q·E — mesmo sentido de E se q > 0, oposto se q < 0, e nula se q = 0 ou Q = 0. Cena no vácuo, k₀ = 9×10⁹ N·m²/C² (aproximação escolar), prova ideal que não perturba o campo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "E = k₀·|Q|/d² · F = q·E (módulo |q|·E; k₀ ≈ 9×10⁹ N·m²/C², Q e q em coulombs)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1629,20 +1629,20 @@
       "grupo": "Eletricidade",
       "assunto": "Potencial elétrico e DDP",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "V = k₀·Q/d (V = 0 no infinito) · ΔV = VB − VA · τ_campo = q·(VA − VB) = −q·ΔV · U = q·V",
+      "conceitoChave": "O potencial de uma carga puntiforme carrega o sinal de Q e cai com a distância, com referencial V = 0 no infinito; pontos à mesma distância são equipotenciais, onde o campo não realiza trabalho. O que move cargas é a diferença de potencial: o trabalho do campo ao levar q de A para B é q·(VA − VB). Cena com k₀ = 9×10⁹ N·m²/C² (valor arredondado declarado).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencial-ddp",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencial-ddp",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "O potencial de uma carga puntiforme carrega o sinal de Q e cai com a distância, com referencial V = 0 no infinito; pontos à mesma distância são equipotenciais, onde o campo não realiza trabalho. O que move cargas é a diferença de potencial: o trabalho do campo ao levar q de A para B é q·(VA − VB). Cena com k₀ = 9×10⁹ N·m²/C² (valor arredondado declarado).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "V = k₀·Q/d (V = 0 no infinito) · ΔV = VB − VA · τ_campo = q·(VA − VB) = −q·ΔV · U = q·V",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1663,20 +1663,20 @@
       "grupo": "Eletricidade",
       "assunto": "Corrente elétrica e lei de Ohm",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "i = U/R · P = U·i (resistor ôhmico, R constante e > 0)",
+      "conceitoChave": "Num resistor ôhmico, a corrente é proporcional à tensão e inversamente proporcional à resistência: dobrar U dobra i, dobrar R corta i à metade. Cena de bateria ideal, fios sem resistência e R constante, com corrente no sentido convencional (fora da bateria, do + para o −); a lâmpada é só indicadora visual, sem resistência própria no cálculo, e o brilho é qualitativo.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-lei-de-ohm",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-lei-de-ohm",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Num resistor ôhmico, a corrente é proporcional à tensão e inversamente proporcional à resistência: dobrar U dobra i, dobrar R corta i à metade. Cena de bateria ideal, fios sem resistência e R constante, com corrente no sentido convencional (fora da bateria, do + para o −); a lâmpada é só indicadora visual, sem resistência própria no cálculo, e o brilho é qualitativo.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "i = U/R · P = U·i (resistor ôhmico, R constante e > 0)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1697,20 +1697,20 @@
       "grupo": "Eletricidade",
       "assunto": "Associação de resistores",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "série: Req = R₁ + R₂ (mesma i) · paralelo: 1/Req = 1/R₁ + 1/R₂ (mesma U) · i = U/Req",
+      "conceitoChave": "Na associação em série há um caminho só: a corrente é a mesma nos dois resistores e quem se divide é a tensão, com queda maior no resistor maior. No paralelo, a tensão é a mesma nos dois e quem se divide é a corrente entre os ramos. Cena de resistores ôhmicos ideais, fonte ideal e fios sem resistência, corrente no sentido convencional.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-resistores",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-resistores",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Na associação em série há um caminho só: a corrente é a mesma nos dois resistores e quem se divide é a tensão, com queda maior no resistor maior. No paralelo, a tensão é a mesma nos dois e quem se divide é a corrente entre os ramos. Cena de resistores ôhmicos ideais, fonte ideal e fios sem resistência, corrente no sentido convencional.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "série: Req = R₁ + R₂ (mesma i) · paralelo: 1/Req = 1/R₁ + 1/R₂ (mesma U) · i = U/Req",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1731,20 +1731,20 @@
       "grupo": "Eletricidade",
       "assunto": "Potência elétrica e consumo",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "E = P·t, com P em kW (W ÷ 1.000) e t em h ⇒ E em kWh (sem tarifa, sem custo estimado)",
+      "conceitoChave": "Consumo é potência vezes tempo: com P em quilowatt e t em horas, a energia sai direto em quilowatt-hora, a unidade do medidor. Aparelho de menor potência ou menos tempo de uso reduz o consumo na mesma proporção. Cena de aparelho genérico de potência constante, sem estimar custo em dinheiro — sem tarifa declarada, qualquer valor em reais seria inventado.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencia-consumo",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-potencia-consumo",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Consumo é potência vezes tempo: com P em quilowatt e t em horas, a energia sai direto em quilowatt-hora, a unidade do medidor. Aparelho de menor potência ou menos tempo de uso reduz o consumo na mesma proporção. Cena de aparelho genérico de potência constante, sem estimar custo em dinheiro — sem tarifa declarada, qualquer valor em reais seria inventado.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "E = P·t, com P em kW (W ÷ 1.000) e t em h ⇒ E em kWh (sem tarifa, sem custo estimado)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1765,20 +1765,20 @@
       "grupo": "Eletricidade",
       "assunto": "Capacitores",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Q = C·U · E = C·U²/2 (Q é o módulo em cada placa; C em μF e U em V ⇒ Q em μC)",
+      "conceitoChave": "Capacitor guarda energia separando cargas: uma placa fica com +Q e a outra com −Q (carga total zero), e a carga separada é proporcional à tensão. A energia fica no campo entre as placas e cresce com o quadrado da tensão — dobrar U quadruplica a energia. Cena de capacitor ideal, sem fuga; C já resume área, distância e dielétrico.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-capacitores",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-capacitores",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Capacitor guarda energia separando cargas: uma placa fica com +Q e a outra com −Q (carga total zero), e a carga separada é proporcional à tensão. A energia fica no campo entre as placas e cresce com o quadrado da tensão — dobrar U quadruplica a energia. Cena de capacitor ideal, sem fuga; C já resume área, distância e dielétrico.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Q = C·U · E = C·U²/2 (Q é o módulo em cada placa; C em μF e U em V ⇒ Q em μC)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1799,20 +1799,20 @@
       "grupo": "Eletricidade",
       "assunto": "Indução eletromagnética",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "|ε_média| = |ΔΦ|/Δt (ΔΦ em weber: 1 mWb = 10⁻³ Wb; sentido pela lei de Lenz)",
+      "conceitoChave": "O que induz corrente não é o fluxo magnético, é a variação dele: ímã parado, fluxo constante, nenhuma corrente. A força eletromotriz induzida média é a taxa de variação do fluxo, e pela lei de Lenz a corrente se opõe à variação — inverte de sentido entre o ímã entrar e sair. Na cena, ΔΦ é dado em mWb e convertido para weber; o sinal do ponteiro é convenção do desenho.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-inducao",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-inducao",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "O que induz corrente não é o fluxo magnético, é a variação dele: ímã parado, fluxo constante, nenhuma corrente. A força eletromotriz induzida média é a taxa de variação do fluxo, e pela lei de Lenz a corrente se opõe à variação — inverte de sentido entre o ímã entrar e sair. Na cena, ΔΦ é dado em mWb e convertido para weber; o sinal do ponteiro é convenção do desenho.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "|ε_média| = |ΔΦ|/Δt (ΔΦ em weber: 1 mWb = 10⁻³ Wb; sentido pela lei de Lenz)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1833,20 +1833,20 @@
       "grupo": "Termologia",
       "assunto": "Escalas termométricas",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "TF = 1,8·TC + 32 · TK = TC + 273 (aproximação escolar; preciso: 273,15) · zero absoluto: 0 K",
+      "conceitoChave": "Celsius, Fahrenheit e Kelvin são três réguas para a mesma temperatura: entre gelo e vapor vão 100 graus Celsius, 180 Fahrenheit (daí o fator 1,8) e 100 kelvins. Kelvin só desloca a Celsius e começa no zero absoluto, a menor temperatura possível — não existe temperatura abaixo de 0 K. A cena usa TK = TC + 273, aproximação escolar declarada (o valor mais preciso é 273,15).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-escalas-termometricas",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-escalas-termometricas",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Celsius, Fahrenheit e Kelvin são três réguas para a mesma temperatura: entre gelo e vapor vão 100 graus Celsius, 180 Fahrenheit (daí o fator 1,8) e 100 kelvins. Kelvin só desloca a Celsius e começa no zero absoluto, a menor temperatura possível — não existe temperatura abaixo de 0 K. A cena usa TK = TC + 273, aproximação escolar declarada (o valor mais preciso é 273,15).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "TF = 1,8·TC + 32 · TK = TC + 273 (aproximação escolar; preciso: 273,15) · zero absoluto: 0 K",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1867,20 +1867,20 @@
       "grupo": "Termologia",
       "assunto": "Dilatação linear",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "ΔL = L₀·α·ΔT (α do aço ≈ 12×10⁻⁶ /°C, valor típico de livro; resfriar contrai)",
+      "conceitoChave": "Ao aquecer, a barra cresce proporcionalmente ao comprimento inicial, ao aquecimento e ao coeficiente α do material — são milímetros numa barra de metros, por isso o crescimento desenhado é exagerado, sem escala. Cena de barra homogênea com α constante e uma extremidade livre; o α padrão, 12×10⁻⁶ /°C, é o valor típico de livro para o aço. É o motivo das juntas de dilatação.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-dilatacao-linear",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-dilatacao-linear",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Ao aquecer, a barra cresce proporcionalmente ao comprimento inicial, ao aquecimento e ao coeficiente α do material — são milímetros numa barra de metros, por isso o crescimento desenhado é exagerado, sem escala. Cena de barra homogênea com α constante e uma extremidade livre; o α padrão, 12×10⁻⁶ /°C, é o valor típico de livro para o aço. É o motivo das juntas de dilatação.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "ΔL = L₀·α·ΔT (α do aço ≈ 12×10⁻⁶ /°C, valor típico de livro; resfriar contrai)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1901,20 +1901,20 @@
       "grupo": "Termologia",
       "assunto": "Calorimetria",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Q = m·c·ΔT (só calor sensível, sem mudança de fase; água: c = 4.200 J/(kg·°C))",
+      "conceitoChave": "Calor sensível é a energia que muda a temperatura sem mudar a fase: proporcional à massa, ao calor específico e à variação de temperatura. Na cena, recipiente ideal sem perdas e água com c = 4.200 J/(kg·°C), valor de livro. Na mudança de fase o calor é latente, a temperatura fica em platô e esta fórmula não se aplica (tratado só conceitualmente, sem quantificar).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-calorimetria",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-calorimetria",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Calor sensível é a energia que muda a temperatura sem mudar a fase: proporcional à massa, ao calor específico e à variação de temperatura. Na cena, recipiente ideal sem perdas e água com c = 4.200 J/(kg·°C), valor de livro. Na mudança de fase o calor é latente, a temperatura fica em platô e esta fórmula não se aplica (tratado só conceitualmente, sem quantificar).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Q = m·c·ΔT (só calor sensível, sem mudança de fase; água: c = 4.200 J/(kg·°C))",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1935,20 +1935,20 @@
       "grupo": "Termologia",
       "assunto": "Gases",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "isotérmica: P₁·V₁ = P₂·V₂ (T constante, em kelvin; gás ideal: PV = nRT)",
+      "conceitoChave": "Para um gás ideal em quantidade fixa, PV = nRT amarra pressão, volume e temperatura absoluta. Na isotérmica da cena (T constante), o produto P·V não muda: pressão menor, volume maior, na mesma proporção inversa. Isobárica e isocórica aparecem só qualitativamente — e nelas T precisa estar em kelvin.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-gases-transformacoes",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-gases-transformacoes",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Para um gás ideal em quantidade fixa, PV = nRT amarra pressão, volume e temperatura absoluta. Na isotérmica da cena (T constante), o produto P·V não muda: pressão menor, volume maior, na mesma proporção inversa. Isobárica e isocórica aparecem só qualitativamente — e nelas T precisa estar em kelvin.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "isotérmica: P₁·V₁ = P₂·V₂ (T constante, em kelvin; gás ideal: PV = nRT)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -1969,20 +1969,20 @@
       "grupo": "Ondas e moderna",
       "assunto": "Ondas",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "v = λ·f · T = 1/f (v fixado pelo meio; amplitude não altera v neste modelo)",
+      "conceitoChave": "Numa onda, quem se propaga é a perturbação com a energia — cada ponto do meio só oscila no lugar. Em cada período a onda avança um comprimento de onda, daí v = λ·f; quem fixa v é o meio, e neste modelo mudar a amplitude não altera v (a amplitude desenhada é exagerada para leitura). Vale para a transversal da corda e para a longitudinal do som.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-ondas",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-ondas",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Numa onda, quem se propaga é a perturbação com a energia — cada ponto do meio só oscila no lugar. Em cada período a onda avança um comprimento de onda, daí v = λ·f; quem fixa v é o meio, e neste modelo mudar a amplitude não altera v (a amplitude desenhada é exagerada para leitura). Vale para a transversal da corda e para a longitudinal do som.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "v = λ·f · T = 1/f (v fixado pelo meio; amplitude não altera v neste modelo)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -2003,20 +2003,20 @@
       "grupo": "Ondas e moderna",
       "assunto": "Efeito Doppler",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "à frente: f′ = f·v/(v − vf) · atrás: f′ = f·v/(v + vf) (observadores parados; v ≈ 340 m/s)",
+      "conceitoChave": "Com a fonte em movimento e observadores parados, as frentes de onda ficam comprimidas à frente (frequência ouvida maior, som mais agudo) e espaçadas atrás (frequência menor, mais grave) — a velocidade do som não muda, quem muda é o espaçamento. Cena sem vento, fonte com velocidade constante bem abaixo da do som, adotada como v ≈ 340 m/s (aproximação).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-doppler",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-doppler",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "Com a fonte em movimento e observadores parados, as frentes de onda ficam comprimidas à frente (frequência ouvida maior, som mais agudo) e espaçadas atrás (frequência menor, mais grave) — a velocidade do som não muda, quem muda é o espaçamento. Cena sem vento, fonte com velocidade constante bem abaixo da do som, adotada como v ≈ 340 m/s (aproximação).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "à frente: f′ = f·v/(v − vf) · atrás: f′ = f·v/(v + vf) (observadores parados; v ≈ 340 m/s)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -2037,20 +2037,20 @@
       "grupo": "Ondas e moderna",
       "assunto": "Física moderna",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "Ec,máx = h·f − φ, só se f > f₀ = φ/h (h ≈ 4,14×10⁻¹⁵ eV·s; intensidade = nº de fótons)",
+      "conceitoChave": "A luz chega em fótons de energia h·f, e cada fóton entrega tudo a um único elétron: só há ejeção se h·f superar a função trabalho φ do metal, e a sobra é a energia cinética máxima. Abaixo da frequência de corte f₀ = φ/h, aumentar a intensidade (mais fótons) não ejeta nada; no corte, Ec,máx = 0. Cena com h ≈ 4,14×10⁻¹⁵ eV·s e metal-exemplo (φ padrão 2,07 eV, sem identificar um metal real).",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-fotoeletrico",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-efeito-fotoeletrico",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "A luz chega em fótons de energia h·f, e cada fóton entrega tudo a um único elétron: só há ejeção se h·f superar a função trabalho φ do metal, e a sobra é a energia cinética máxima. Abaixo da frequência de corte f₀ = φ/h, aumentar a intensidade (mais fótons) não ejeta nada; no corte, Ec,máx = 0. Cena com h ≈ 4,14×10⁻¹⁵ eV·s e metal-exemplo (φ padrão 2,07 eV, sem identificar um metal real).",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "Ec,máx = h·f − φ, só se f > f₀ = φ/h (h ≈ 4,14×10⁻¹⁵ eV·s; intensidade = nº de fótons)",
         "mediacao": {
           "status": "pendente",
           "campos": [
@@ -2071,20 +2071,20 @@
       "grupo": "Ondas e moderna",
       "assunto": "Física moderna",
       "totalPassos": 4,
-      "formulaPrincipal": null,
-      "conceitoChave": null,
+      "formulaPrincipal": "N = N₀·(1/2)^(t/T) (N = o que resta do isótopo original; lei estatística, em média)",
+      "conceitoChave": "A cada meia-vida T resta, em média, metade do isótopo original que havia — metade do que restou, não do valor inicial —, sem nunca chegar a zero de uma vez. É uma lei estatística: vale para um número enorme de átomos, sem prever qual núcleo decai nem dar metade exata para poucos átomos. O carbono-14 (T ≈ 5.730 anos, valor de livro) data materiais orgânicos, com calibração na prática.",
       "url": "https://prof-ale.github.io/mathlab-isolab/#fisica-decaimento-meia-vida",
       "urlCanonica": "https://prof-ale.github.io/mathlab-isolab/#fisica-decaimento-meia-vida",
       "curriculum": {
         "status": "sem-vinculo-aprovado"
       },
       "didatica": {
-        "status": "pendente",
-        "conceitoCentral": null,
+        "status": "rascunho",
+        "conceitoCentral": "A cada meia-vida T resta, em média, metade do isótopo original que havia — metade do que restou, não do valor inicial —, sem nunca chegar a zero de uma vez. É uma lei estatística: vale para um número enorme de átomos, sem prever qual núcleo decai nem dar metade exata para poucos átomos. O carbono-14 (T ≈ 5.730 anos, valor de livro) data materiais orgânicos, com calibração na prática.",
         "erroComum": null,
         "perguntaDisparadora": null,
         "suporteDUA": null,
-        "formulaPrincipal": null,
+        "formulaPrincipal": "N = N₀·(1/2)^(t/T) (N = o que resta do isótopo original; lei estatística, em média)",
         "mediacao": {
           "status": "pendente",
           "campos": [

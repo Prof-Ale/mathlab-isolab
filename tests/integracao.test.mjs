@@ -130,6 +130,7 @@ test("catalogo.json: contrato, versão e URL profunda por cena", () => {
 });
 
 const MATEMATICA = SCENES.filter(c => c.area === "Matemática").map(c => c.id);
+const FISICA = SCENES.filter(c => c.area === "Física").map(c => c.id);
 const PILOTO = [
   "matematica-fracoes",
   "matematica-porcentagem",
@@ -260,7 +261,7 @@ test("histórico (decisão revista 2026-12-13): push na cena, replace no passo",
   assert.match(app, /history\.replaceState/);
 });
 
-test("catalogo.json: Matemática com metadados, Física pendente explícita", () => {
+test("catalogo.json: metadados da cena nas 60 cenas, mediação só no piloto", () => {
   const catalog = JSON.parse(readFileSync(join(root, "catalogo.json"), "utf8"));
   // Os módulos estão definidos e não diminuem: as 60 cenas permanecem,
   // com o mesmo peso; pendente é faseamento, não redução de escopo.
@@ -268,8 +269,8 @@ test("catalogo.json: Matemática com metadados, Física pendente explícita", ()
   assert.equal(catalog.cenas.length, SCENES.length);
   assert.match(catalog.escopo, /não redução de escopo/);
   assert.deepEqual(catalog.resumo, {
-    didaticaRascunho: MATEMATICA.length,
-    didaticaPendente: SCENES.length - MATEMATICA.length,
+    didaticaRascunho: SCENES.length,
+    didaticaPendente: 0,
     fallbackVisual: PILOTO.length,
   });
   // Fronteira de metadados (2026-12-13): o catálogo declara no topo
@@ -286,7 +287,7 @@ test("catalogo.json: Matemática com metadados, Física pendente explícita", ()
     // (resto) — nunca verdade única; rascunho preservado, não apagado.
     assert.deepEqual(cena.didatica.mediacao.campos, MEDIACAO_FIELDS, cena.id);
     assert.match(cena.didatica.mediacao.nota, /ecossistema/, cena.id);
-    if (MATEMATICA.includes(cena.id)) {
+    {
       assert.equal(cena.didatica.status, "rascunho", cena.id);
       for (const field of ["conceitoCentral", "formulaPrincipal"])
         assert.ok(typeof cena.didatica[field] === "string" &&
@@ -303,12 +304,6 @@ test("catalogo.json: Matemática com metadados, Física pendente explícita", ()
           assert.equal(cena.didatica[field], null, `${cena.id}.${field}`);
         assert.equal(cena.fallbackVisual, null, cena.id);
       }
-    } else {
-      assert.equal(cena.didatica.status, "pendente", cena.id);
-      assert.equal(cena.didatica.mediacao.status, "pendente", cena.id);
-      for (const field of DIDATICA_FIELDS)
-        assert.equal(cena.didatica[field], null, `${cena.id}.${field}`);
-      assert.equal(cena.fallbackVisual, null, cena.id);
     }
   }
 });
@@ -316,8 +311,10 @@ test("catalogo.json: Matemática com metadados, Física pendente explícita", ()
 test("didatica.json: fonte editorial validada contra o manifesto", () => {
   const fonte = JSON.parse(
     readFileSync(join(root, "src/didatica.json"), "utf8"));
-  assert.deepEqual(Object.keys(fonte.cenas).sort(), [...MATEMATICA].sort());
+  assert.deepEqual(Object.keys(fonte.cenas).sort(),
+    SCENES.map(c => c.id).sort());
   assert.equal(MATEMATICA.length, 22);
+  assert.equal(FISICA.length, 38);
   assert.deepEqual(validateDidaticaSource(fonte.cenas, SCENES), []);
   // Erros que o gerador deve barrar:
   const completo = fonte.cenas[PILOTO[0]];
@@ -484,7 +481,7 @@ test("catalogo.json: esquema da spec nas 60 cenas, sem vínculo inventado", () =
       { status: "sem-vinculo-aprovado" }, cena.id);
     // Derivados da fonte didática: piloto rascunho preenchido; resto
     // null + status pendente (faseamento, as 60 permanecem).
-    if (MATEMATICA.includes(cena.id)) {
+    {
       assert.equal(cena.didatica.status, "rascunho", cena.id);
       assert.equal(cena.formulaPrincipal,
         cena.didatica.formulaPrincipal, cena.id);
@@ -492,10 +489,6 @@ test("catalogo.json: esquema da spec nas 60 cenas, sem vínculo inventado", () =
         cena.didatica.conceitoCentral, cena.id);
       assert.ok(cena.formulaPrincipal.length > 5, cena.id);
       assert.ok(cena.conceitoChave.length > 20, cena.id);
-    } else {
-      assert.equal(cena.didatica.status, "pendente", cena.id);
-      assert.equal(cena.formulaPrincipal, null, cena.id);
-      assert.equal(cena.conceitoChave, null, cena.id);
     }
   }
 });
